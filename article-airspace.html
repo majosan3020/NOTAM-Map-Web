@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOTAMの高度表記（FL・AMSL・AGL）と空域クラス（Class A〜G）の基礎知識｜NOTAM MAP View</title>
+    <meta name="description" content="NOTAMのF項・G項に記載される高度制限（SFC、AGL、AMSL、FLフライトレベル）の意味と、国際標準の空域クラス（Class A〜G）の仕組みを分かりやすく解説します。">
+    <link rel="canonical" href="https://www.majosystem.com/article-airspace.html" />
+    <link rel="icon" href="/icon.png" type="image/png" sizes="any">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9711360644462159" crossorigin="anonymous"></script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "NOTAMの高度表記（FL・AMSL・AGL）と空域クラス（Class A〜G）の基礎知識",
+      "author": { "@type": "Organization", "name": "NOTAM MAP View" },
+      "publisher": { "@type": "Organization", "name": "majo system", "url": "https://www.majosystem.com/" },
+      "mainEntityOfPage": "https://www.majosystem.com/article-airspace.html"
+    }
+    </script>
+    <style>
+        :root { --bg-color: #121212; --surface-color: #1e1e1e; --surface-variant: #2a2a2a; --primary-color: #d0bcff; --primary-dark: #381e72; --text-main: #ffffff; --text-sub: #cccccc; --orange-accent: #ff9800; }
+        body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--bg-color); color: var(--text-main); line-height: 1.8; }
+        header { background-color: var(--surface-color); padding: 14px 20px; border-bottom: 1px solid #333; display: flex; justify-content: space-between; align-items: center; }
+        header a { color: var(--primary-color); text-decoration: none; font-weight: bold; font-size: 16px; }
+        .container { max-width: 820px; margin: 30px auto; padding: 0 20px 60px; }
+        .article-card { background-color: var(--surface-color); border: 1px solid #333; border-radius: 12px; padding: 28px; }
+        h1 { color: var(--primary-color); font-size: 24px; margin-top: 0; border-bottom: 2px solid #333; padding-bottom: 12px; }
+        h2 { color: #ffffff; font-size: 18px; margin-top: 28px; border-left: 4px solid var(--orange-accent); padding-left: 10px; }
+        p { color: var(--text-sub); margin-bottom: 16px; }
+        ul { color: var(--text-sub); padding-left: 22px; margin-bottom: 18px; }
+        li { margin-bottom: 8px; }
+        .code-box { background-color: #161616; border: 1px solid #444; border-radius: 8px; padding: 14px; font-family: monospace; color: #ff9800; margin: 16px 0; overflow-x: auto; }
+        .cta-box { background-color: var(--surface-variant); border: 1px solid var(--primary-color); border-radius: 10px; padding: 20px; margin-top: 32px; text-align: center; }
+        .cta-btn { display: inline-block; background-color: var(--primary-color); color: var(--primary-dark); padding: 12px 24px; border-radius: 24px; text-decoration: none; font-weight: bold; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="https://www.majosystem.com/">← NOTAM MAP View</a>
+        <span style="font-size: 12px; color: #888;">Aviation Knowledge Column</span>
+    </header>
+    <div class="container">
+        <article class="article-card">
+            <h1 id="page-h1">NOTAMの高度表記（FL・AMSL・AGL）と空域クラス（Class A〜G）の基礎知識</h1>
+
+            <div id="content-ja">
+                <p>NOTAMを地図上で確認するとき、平面的な位置（緯度・経度）と同じくらい重要なのが「垂直方向の範囲（高度）」です。空域制限のNOTAMには必ず下限高度（F項）と上限高度（G項）が設定されており、自分の巡航高度がその範囲に含まれているかを正確に読み取る必要があります。</p>
+
+                <h2>1. F項・G項に出てくる4つの高度基準</h2>
+                <p>NOTAMのF項（Lower Limit）とG項（Upper Limit）には、基準面の異なる4種類の表記が使われます。</p>
+                <div class="code-box">F) SFC   G) 5000FT AMSL<br>F) FL100 G) FL240</div>
+                <ul>
+                    <li><strong>SFC / GND（Surface / Ground）</strong>：地表面または海面そのものを意味します。下限が「SFC」となっている場合、地表からの離陸や低空飛行、ドローン飛行もすべて制限対象に含まれます。</li>
+                    <li><strong>AGL（Above Ground Level）</strong>：その地点の「地上高」を基準とした高度（フィート）です。標高1,000フィートの山岳地帯で「500FT AGL」と記載されていれば、海抜1,500フィートに相当します。</li>
+                    <li><strong>AMSL / MSL（Above Mean Sea Level）</strong>：平均海面を基準とした「海抜高度（フィート）」です。高度計の気圧規正（QNH）を合わせた状態で読み取る高度に一致します。</li>
+                    <li><strong>FL（Flight Level：フライトレベル）</strong>：標準大気圧（1013.25 hPa / 29.92 inHg）を基準とした気圧高度を100フィート単位で表したものです。「FL100」は約10,000フィート、「FL350」は約35,000フィートを意味します。日本では原則として14,000フィート以上（転移高度以上）でFLが使用されます。</li>
+                </ul>
+
+                <h2>2. ICAO空域クラス（Class A〜G）の役割</h2>
+                <p>世界の空域は、航空交通管制（ATC）の提供レベルや飛行ルール（IFR：計器飛行方式、VFR：有視界飛行方式）に応じて、ICAO基準のClass AからClass Gまでの7段階に分類されています。</p>
+                <ul>
+                    <li><strong>Class A</strong>：高高度のエンルート空域（日本では主にFL140〜FL600の特別管制空域など）で、原則としてIFR機のみが飛行でき、すべての航空機に管制間隔が提供されます。</li>
+                    <li><strong>Class B・C・D</strong>：大規模空港や主要空港周辺の進入管制区・管制圏に割り当てられます。進入するには管制機関との無線交信や許可が必要です。</li>
+                    <li><strong>Class E</strong>：管制空域ですが、VFR機は天候条件を満たせば事前許可なしで飛行できる空域です。</li>
+                    <li><strong>Class G</strong>：非管制空域（Uncontrolled Airspace）であり、飛行情報や警急業務は提供されるものの、管制指示は行われない空域です。</li>
+                </ul>
+
+                <h2>3. 地図と詳細テキストを組み合わせて立体的に把握する</h2>
+                <p>平面の地図だけでは「地上から宇宙まで制限されているのか、それとも高高度だけの訓練空域なのか」までは区別できません。そのため、「NOTAM MAP View（NOTAM Map）」でポリゴンの広がりを視覚的に確認したうえで、該当エリアをクリックして詳細モーダル（F項・G項）を開き、SFC・AMSL・FLの数値を確認する手順が最も確実です。</p>
+
+                <div class="cta-box">
+                    <div style="font-weight: bold; color: #fff;">地図上のポリゴンをクリックしてF項・G項の高度を確認</div>
+                    <p style="font-size: 13px; margin: 8px 0;">NOTAM MAP View ならエリアの位置と詳細テキストをワンクリックで照合できます。</p>
+                    <a href="https://www.majosystem.com/" class="cta-btn">NOTAM MAP View を開く</a>
+                </div>
+            </div>
+
+            <div id="content-en" style="display: none;">
+                <p>When reviewing NOTAMs on a map, understanding vertical boundaries is just as vital as horizontal coordinates. Airspace NOTAMs specify a lower limit (Item F) and an upper limit (Item G), allowing pilots to determine whether their planned cruising altitude intersects an active restriction.</p>
+
+                <h2>1. Key Altitude References in Item F and Item G</h2>
+                <p>Four primary altitude references appear in ICAO NOTAMs:</p>
+                <div class="code-box">F) SFC   G) 5000FT AMSL<br>F) FL100 G) FL240</div>
+                <ul>
+                    <li><strong>SFC / GND (Surface / Ground)</strong>: Starts directly at the earth's surface or sea level, affecting takeoffs, low-level flights, and drone operations.</li>
+                    <li><strong>AGL (Above Ground Level)</strong>: Height measured directly above the underlying terrain in feet.</li>
+                    <li><strong>AMSL / MSL (Above Mean Sea Level)</strong>: True altitude above sea level, corresponding to local altimeter settings (QNH).</li>
+                    <li><strong>FL (Flight Level)</strong>: Pressure altitude referenced to standard atmospheric pressure (1013.25 hPa / 29.92 inHg) expressed in hundreds of feet (e.g., FL100 equals approximately 10,000 feet).</li>
+                </ul>
+
+                <h2>2. Overview of ICAO Airspace Classes (Class A to G)</h2>
+                <p>Global airspace is divided into seven classes based on air traffic control services and flight rules (IFR vs. VFR):</p>
+                <ul>
+                    <li><strong>Class A</strong>: High-altitude controlled airspace restricted exclusively to IFR flights under positive ATC separation.</li>
+                    <li><strong>Class B, C, and D</strong>: Controlled airspace surrounding busy terminal areas and towered airports, requiring two-way radio communication and clearances.</li>
+                    <li><strong>Class E</strong>: Controlled airspace where IFR traffic receives separation while VFR flights may operate without prior clearance in VMC.</li>
+                    <li><strong>Class G</strong>: Uncontrolled airspace where flight information services are available without ATC separation clearances.</li>
+                </ul>
+
+                <h2>3. Combining Horizontal Maps with Vertical Limits</h2>
+                <p>A two-dimensional map shows the lateral footprint of an airspace, while Item F and Item G define its vertical slice. In NOTAM MAP View, clicking any highlighted polygon opens the full NOTAM details modal so you can immediately verify both lateral and vertical limits.</p>
+
+                <div class="cta-box">
+                    <div style="font-weight: bold; color: #fff;">Inspect Lateral Boundaries and Altitude Limits Together</div>
+                    <p style="font-size: 13px; margin: 8px 0;">Click any polygon in NOTAM MAP View to read Item F and Item G altitude restrictions.</p>
+                    <a href="https://www.majosystem.com/" class="cta-btn">Open NOTAM MAP View</a>
+                </div>
+            </div>
+        </article>
+    </div>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const lang = (params.get('lang') || '').toLowerCase();
+        const isJa = lang === 'en' ? false : (lang === 'ja' ? true : (navigator.language || '').toLowerCase().startsWith('ja'));
+        document.documentElement.lang = isJa ? 'ja' : 'en';
+        if (!isJa) {
+            document.title = 'Understanding NOTAM Altitudes (FL, AMSL, AGL) and Airspace Classes A–G | NOTAM MAP View';
+            document.getElementById('page-h1').innerText = 'Understanding NOTAM Altitudes (FL, AMSL, AGL) and Airspace Classes A–G';
+            document.getElementById('content-ja').style.display = 'none';
+            document.getElementById('content-en').style.display = 'block';
+        }
+    </script>
+</body>
+</html>

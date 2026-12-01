@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qコード（Q-Code）とは？NOTAMの5文字の暗号を解読する方法｜NOTAM MAP View</title>
+    <meta name="description" content="NOTAMのQ行に記載される5文字のQコード（Q-Code）の仕組みと構造を徹底解説。2・3文字目の対象コードと4・5文字目の状態コードの読み方を学び、NOTAM MAP Viewでの地図確認に役立てましょう。">
+    <link rel="canonical" href="https://www.majosystem.com/article-qcode.html" />
+    <link rel="icon" href="/icon.png" type="image/png" sizes="any">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9711360644462159" crossorigin="anonymous"></script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Qコード（Q-Code）とは？NOTAMの5文字の暗号を解読する方法",
+      "author": { "@type": "Organization", "name": "NOTAM MAP View" },
+      "publisher": { "@type": "Organization", "name": "majo system", "url": "https://www.majosystem.com/" },
+      "mainEntityOfPage": "https://www.majosystem.com/article-qcode.html"
+    }
+    </script>
+    <style>
+        :root { --bg-color: #121212; --surface-color: #1e1e1e; --surface-variant: #2a2a2a; --primary-color: #d0bcff; --primary-dark: #381e72; --text-main: #ffffff; --text-sub: #cccccc; --orange-accent: #ff9800; }
+        body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--bg-color); color: var(--text-main); line-height: 1.8; }
+        header { background-color: var(--surface-color); padding: 14px 20px; border-bottom: 1px solid #333; display: flex; justify-content: space-between; align-items: center; }
+        header a { color: var(--primary-color); text-decoration: none; font-weight: bold; font-size: 16px; }
+        .container { max-width: 820px; margin: 30px auto; padding: 0 20px 60px; }
+        .article-card { background-color: var(--surface-color); border: 1px solid #333; border-radius: 12px; padding: 28px; }
+        h1 { color: var(--primary-color); font-size: 24px; margin-top: 0; border-bottom: 2px solid #333; padding-bottom: 12px; }
+        h2 { color: #ffffff; font-size: 18px; margin-top: 28px; border-left: 4px solid var(--orange-accent); padding-left: 10px; }
+        p { color: var(--text-sub); margin-bottom: 16px; }
+        ul { color: var(--text-sub); padding-left: 22px; margin-bottom: 18px; }
+        li { margin-bottom: 8px; }
+        .code-box { background-color: #161616; border: 1px solid #444; border-radius: 8px; padding: 14px; font-family: monospace; color: #ff9800; margin: 16px 0; overflow-x: auto; }
+        .cta-box { background-color: var(--surface-variant); border: 1px solid var(--primary-color); border-radius: 10px; padding: 20px; margin-top: 32px; text-align: center; }
+        .cta-btn { display: inline-block; background-color: var(--primary-color); color: var(--primary-dark); padding: 12px 24px; border-radius: 24px; text-decoration: none; font-weight: bold; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="https://www.majosystem.com/">← NOTAM MAP View</a>
+        <span style="font-size: 12px; color: #888;">Aviation Knowledge Column</span>
+    </header>
+    <div class="container">
+        <article class="article-card">
+            <h1 id="page-h1">Qコード（Q-Code）とは？NOTAMの5文字の暗号を解読する方法</h1>
+
+            <div id="content-ja">
+                <p>国際標準（ICAOフォーマット）のNOTAMを初めて見たとき、多くの人が戸惑うのが「Q)」から始まる行（クオリファイアーライン）に含まれる5文字のアルファベットです。例えば「QMRLC」や「QRTCA」といった文字列がそれにあたります。これは「Qコード（NOTAM Code）」と呼ばれ、そのNOTAMが「何についての情報か」と「どのような状態にあるか」を世界中の航空システムが瞬時に分類・フィルタリングするために設計された標準コードです。</p>
+
+                <h2>1. Qコードの基本構造：必ず「Q」から始まる5文字</h2>
+                <p>NOTAMで使われるQコードは、例外なく5文字の英大文字で構成されています。それぞれの文字位置には厳密な意味が割り当てられており、機械的な検索や地図システムへの自動マッピングにおいて極めて重要な役割を果たしています。</p>
+                <div class="code-box">Q) RJJJ/QMRLC/IV/NBO/A/000/999/3533N13946E005</div>
+                <p>上記の例における「QMRLC」を分解すると、以下の3つのパーツに分かれます。</p>
+                <ul>
+                    <li><strong>1文字目（Q）</strong>：NOTAMコードであることを示す固定の識別子です。</li>
+                    <li><strong>2・3文字目（MR）</strong>：対象（Subject）を表します。「MR」は滑走路（Runway）を意味します。</li>
+                    <li><strong>4・5文字目（LC）</strong>：状態・事象（Condition）を表します。「LC」は閉鎖（Closed）を意味します。</li>
+                </ul>
+                <p>つまり、「QMRLC」というたった5文字を見るだけで、E項の長い英文をすべて読む前から「滑走路が閉鎖されているNOTAMだ」と即座に判断できるのです。</p>
+
+                <h2>2. よく登場する対象コード（2・3文字目）</h2>
+                <p>2・3文字目の組み合わせは百種類以上定義されていますが、フライトプランニングや空域確認で頻繁に目にする代表的なコードを押さえておくと、情報収集のスピードが格段に上がります。</p>
+                <ul>
+                    <li><strong>MR（Runway）</strong>：滑走路に関する制限や閉鎖、工事情報です。</li>
+                    <li><strong>MX（Taxiway）</strong>：誘導路の閉鎖や通行制限を示します。</li>
+                    <li><strong>RT（Temporary Restricted Area）</strong>：一時的な制限空域（訓練空域やイベント規制など）を表します。地図上にポリゴンや円で描画されるケースが多いコードです。</li>
+                    <li><strong>RD（Danger Area）</strong>：危険空域（射撃訓練やロケット打上げ等）を示します。</li>
+                    <li><strong>FA（Aerodrome）</strong>：空港全体の運用制限や施設状況に関するコードです。</li>
+                    <li><strong>NV / NM / NI</strong>：VOR、DME、ILSといった無線航法援助施設の運用状況を表します。</li>
+                </ul>
+
+                <h2>3. 状態を表すコード（4・5文字目）と地図表示の関係</h2>
+                <p>4・5文字目は、対象が現在どのような状況にあるかを分類します。代表的なものとして、「LC（閉鎖）」「LI（運用停止・U/S）」「CA（有効化・設定）」「CH（変更）」「LT（制限）」などがあります。例えば「QRTCA」であれば、「一時制限空域（RT）が有効化（CA）される」という意味になり、該当する座標と高度範囲に進入できないことを示しています。</p>
+                <p>また、Q行の末尾には中心座標と影響半径（例：3533N13946E005＝北緯35度33分・東経139度46分を中心に半径5海里）が記録されています。当サイトの「NOTAM MAP View（NOTAM Map）」では、これらのQ行情報やE項のポリゴン座標を解析し、制限空域や影響範囲を地図上に視覚化しています。Qコードの意味を理解したうえで地図と照らし合わせることで、テキストだけの確認に比べて見落としを大幅に減らすことができます。</p>
+
+                <div class="cta-box">
+                    <div style="font-weight: bold; color: #fff;">実際のNOTAMを地図上で確認してみましょう</div>
+                    <p style="font-size: 13px; margin: 8px 0;">ICAOコードを入力すると、Q行や本文の座標を自動解析してNOTAM Mapに描画します。</p>
+                    <a href="https://www.majosystem.com/" class="cta-btn">NOTAM MAP View を開く</a>
+                </div>
+            </div>
+
+            <div id="content-en" style="display: none;">
+                <p>When reading an international ICAO-format NOTAM for the first time, one of the most cryptic elements is the five-letter code located in the "Q)" line (Qualifier Line), such as "QMRLC" or "QRTCA". Known as the Q-Code (or NOTAM Code), this standardized five-letter sequence allows aviation systems and pilots worldwide to immediately categorize what facility or airspace is affected and what its operational status is.</p>
+
+                <h2>1. Structure of a Five-Letter Q-Code</h2>
+                <p>Every NOTAM Q-code consists of exactly five uppercase letters, divided into three logical components that enable automated filtering and map visualization.</p>
+                <div class="code-box">Q) RJJJ/QMRLC/IV/NBO/A/000/999/3533N13946E005</div>
+                <ul>
+                    <li><strong>1st Letter (Q)</strong>: A fixed prefix indicating that this is a standard NOTAM code.</li>
+                    <li><strong>2nd & 3rd Letters (MR)</strong>: The Subject being reported. "MR" stands for Runway.</li>
+                    <li><strong>4th & 5th Letters (LC)</strong>: The Condition or status of the subject. "LC" stands for Closed.</li>
+                </ul>
+                <p>By decoding "QMRLC", a pilot immediately knows that a runway closure is in effect before even reading the full plain-text description in Item E.</p>
+
+                <h2>2. Common Subject Codes (2nd & 3rd Letters)</h2>
+                <p>While ICAO defines over a hundred subject combinations, mastering the most frequent codes streamlines pre-flight briefings:</p>
+                <ul>
+                    <li><strong>MR (Runway)</strong>: Runway closures, surface work, or operational restrictions.</li>
+                    <li><strong>MX (Taxiway)</strong>: Taxiway closures or routing limitations.</li>
+                    <li><strong>RT (Temporary Restricted Area)</strong>: Temporary airspace restrictions for exercises, VIP movements, or special events—frequently plotted as polygons or circles on a NOTAM Map.</li>
+                    <li><strong>RD (Danger Area)</strong>: Active danger areas involving live firing, unmanned operations, or hazardous activities.</li>
+                    <li><strong>FA (Aerodrome)</strong>: General airport operational restrictions or facility status.</li>
+                    <li><strong>NV / NM / NI</strong>: Navigation aids such as VOR, DME, and ILS outages or maintenance.</li>
+                </ul>
+
+                <h2>3. Condition Codes (4th & 5th Letters) and Map Visualization</h2>
+                <p>The fourth and fifth letters describe the current state of the subject—such as "LC" (Closed), "LI" (Unserviceable), "CA" (Activated), "CH" (Changed), or "LT" (Limited). For example, "QRTCA" indicates that a Temporary Restricted Area (RT) has been Activated (CA).</p>
+                <p>At the end of the Q-line, ICAO NOTAMs also provide a center coordinate and radius of influence (e.g., 3533N13946E005 for a 5 NM radius). NOTAM MAP View parses both Q-line parameters and detailed Item E polygon coordinates to display restricted zones visually on an interactive map, helping pilots and aviation enthusiasts verify airspace boundaries quickly.</p>
+
+                <div class="cta-box">
+                    <div style="font-weight: bold; color: #fff;">Visualize Real-Time NOTAMs on the Map</div>
+                    <p style="font-size: 13px; margin: 8px 0;">Enter any ICAO code to decode coordinates and display active areas on NOTAM MAP View.</p>
+                    <a href="https://www.majosystem.com/" class="cta-btn">Open NOTAM MAP View</a>
+                </div>
+            </div>
+        </article>
+    </div>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const lang = (params.get('lang') || '').toLowerCase();
+        const isJa = lang === 'en' ? false : (lang === 'ja' ? true : (navigator.language || '').toLowerCase().startsWith('ja'));
+        document.documentElement.lang = isJa ? 'ja' : 'en';
+        if (!isJa) {
+            document.title = 'What is a NOTAM Q-Code? How to Decode the 5-Letter Code | NOTAM MAP View';
+            document.getElementById('page-h1').innerText = 'What is a NOTAM Q-Code? How to Decode the 5-Letter Code';
+            document.getElementById('content-ja').style.display = 'none';
+            document.getElementById('content-en').style.display = 'block';
+        }
+    </script>
+</body>
+</html>

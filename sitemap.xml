@@ -48,4 +48,24 @@
     <loc>https://www.majosystem.com/article-faa.html</loc>
     <priority>0.9</priority>
   </url>
+  <url>
+    <loc>https://www.majosystem.com/article-qcode.html</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.majosystem.com/article-tfr.html</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.majosystem.com/article-airspace.html</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.majosystem.com/article-gps-jamming.html</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.majosystem.com/article-snowtam.html</loc>
+    <priority>0.9</priority>
+  </url>
 </urlset>
