@@ -134,11 +134,13 @@
             align-items: center;
             border-bottom: 1px solid #333;
             padding-bottom: 6px;
+            gap: 12px;
         }
         .brand-left {
             display: flex;
             align-items: center;
             gap: 10px;
+            flex-shrink: 0;
         }
         .brand-icon {
             width: 32px;
@@ -153,10 +155,50 @@
             color: var(--primary-color);
             line-height: 1.2;
         }
+
+        /* 🌟 共通ナビゲーションバー（PC表示） */
+        .top-common-nav {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .top-common-nav a,
+        .top-common-nav button {
+            background: none;
+            border: none;
+            color: var(--text-sub);
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 5px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: color 0.2s, background-color 0.2s;
+            white-space: nowrap;
+        }
+        .top-common-nav a:hover,
+        .top-common-nav button:hover {
+            color: var(--primary-color);
+            background-color: var(--surface-variant);
+        }
+        .top-common-nav a.active {
+            color: var(--primary-color);
+            background-color: var(--surface-color);
+            border: 1px solid #333;
+        }
+        @media (max-width: 900px) {
+            .top-common-nav {
+                display: none;
+            }
+        }
+
         .brand-right {
             display: flex;
             align-items: center;
             gap: 8px;
+            flex-shrink: 0;
         }
         
         /* 🌟 サーバー最新情報時刻 表示用のスタイル */
@@ -560,8 +602,8 @@
         .modal-content {
             background-color: var(--surface-variant);
             width: 85%;
-            max-width: 500px;
-            max-height: 80vh;
+            max-width: 560px;
+            max-height: 82vh;
             border-radius: 16px;
             display: flex;
             flex-direction: column;
@@ -570,12 +612,13 @@
         }
         .modal-header {
             padding: 20px 20px 10px 20px;
-            font-size: 20px;
+            font-size: 18px;
             font-weight: bold;
             color: var(--primary-color);
+            border-bottom: 1px solid #444;
         }
         .modal-body {
-            padding: 0 20px 20px 20px;
+            padding: 16px 20px 20px 20px;
             overflow-y: auto;
             flex: 1;
             font-size: 14px;
@@ -622,13 +665,13 @@
         .nav-link {
             display: flex;
             align-items: center;
-            padding: 14px 16px;
+            padding: 12px 14px;
             background-color: var(--surface-color);
             color: var(--text-main);
             text-decoration: none;
             border-radius: 8px;
             border: 1px solid #444;
-            font-size: 15px;
+            font-size: 14px;
             font-weight: bold;
             transition: background-color 0.2s;
         }
@@ -660,11 +703,21 @@
                 <img src="/icon.png" alt="NOTAM Map Logo" class="brand-icon">
                 <h1 class="brand-title">NOTAM MAP View</h1>
             </div>
+
+            <!-- 🌟 全ページ・全コラム共通ナビゲーション -->
+            <nav class="top-common-nav" aria-label="Global Navigation">
+                <a href="https://www.majosystem.com/" class="active" id="top-nav-home">🗺️ マップ (Home)</a>
+                <a href="https://www.majosystem.com/about.html" id="top-nav-about">ℹ️ 概要・使い方</a>
+                <button type="button" onclick="openMenuModal()" id="top-nav-columns">📖 全13コラム一覧 ▾</button>
+                <a href="https://www.majosystem.com/privacy.html" id="top-nav-privacy">🛡️ プライバシーポリシー</a>
+                <a href="https://www.majosystem.com/contact.html" id="top-nav-contact">✉️ お問い合わせ</a>
+            </nav>
+
             <div class="brand-right">
                 <div class="last-update-badge" id="last-update-container">
                     <span id="last-update-label">Data Time:</span> <span id="last-update-time">--/-- --:--</span>
                 </div>
-                <button class="menu-btn" onclick="openMenuModal()">Menu</button>
+                <button class="menu-btn" onclick="openMenuModal()" id="menu-btn-el">Menu / コラム</button>
             </div>
         </div>
 
@@ -730,26 +783,26 @@
                     <h3 style="color: #ffffff; font-size: 15px; border-bottom: 1px solid #444; padding-bottom: 4px;">基本的な使い方</h3>
                     <p>画面上部の検索バーに、確認したい空港や空域のICAOコード（例: <strong>RJTT</strong>（羽田）, <strong>EGLL</strong>（ヒースロー）, <strong>RJJJ</strong>（福岡FIR）など）を入力し、「Search」ボタンを押してください。最新のデータがサーバーから取得され、NOTAM Map上に規制エリアやルートがハイライト表示されます。複数のICAOコードをスペース区切りで同時検索することも可能です。</p>
                     
-                    <h3 style="color: #ffffff; font-size: 15px; border-bottom: 1px solid #444; padding-bottom: 4px;">関連ガイド・コラム</h3>
+                    <h3 style="color: #ffffff; font-size: 15px; border-bottom: 1px solid #444; padding-bottom: 4px;">関連ガイド・全13コラム一覧</h3>
                     <p>当ツールの詳しい活用方法やNOTAM・航空システムに関する解説については、以下のページをご参照ください。</p>
                     <ul style="padding-left: 20px; font-weight: bold;">
-                        <li><a href="/about.html" style="color: var(--orange-accent);" target="_blank">ℹ️ 当アプリの概要と詳細な使い方（About & Guide）</a></li>
-                        <li><a href="/privacy.html" style="color: var(--orange-accent);" target="_blank">🛡️ プライバシーポリシー (Privacy Policy)</a></li>
-                        <li><a href="/contact.html" style="color: var(--orange-accent);" target="_blank">✉️ お問い合わせ (Contact Us)</a></li>
+                        <li><a href="https://www.majosystem.com/about.html" style="color: var(--orange-accent);" target="_blank">ℹ️ 当アプリの概要と詳細な使い方（About & Guide）</a></li>
+                        <li><a href="https://www.majosystem.com/privacy.html" style="color: var(--orange-accent);" target="_blank">🛡️ プライバシーポリシー (Privacy Policy)</a></li>
+                        <li><a href="https://www.majosystem.com/contact.html" style="color: var(--orange-accent);" target="_blank">✉️ お問い合わせ (Contact Us)</a></li>
                         <br>
-                        <li><a href="/article-notam.html" style="color: var(--orange-accent);" target="_blank">📖 【コラム】初心者向け NOTAMの基礎知識と読み方</a></li>
-                        <li><a href="/article-icao.html" style="color: var(--orange-accent);" target="_blank">📖 【コラム】ICAOコードとは？空港を識別する4文字の秘密</a></li>
-                        <li><a href="/article-swim.html" style="color: var(--orange-accent);" target="_blank">📖 【コラム】AIS JapanからSWIMへ！日本の航空情報システムの進化</a></li>
-                        <li><a href="/article-fir.html" style="color: var(--orange-accent);" target="_blank">📖 【コラム】FIR（飛行情報区）とは？空の境界線と広域NOTAMの読み解き方</a></li>
-                        <li><a href="/article-drone.html" style="color: var(--orange-accent);" target="_blank">📖 【コラム】ドローンの法律改正（イエローゾーン1000m）とNOTAM表記</a></li>
-                        <li><a href="/article-military.html" style="color: var(--orange-accent);" target="_blank">📖 【コラム】民間と軍事で違う？特殊なNOTAMと空域制限</a></li>
-                        <li><a href="/article-weather.html" style="color: var(--orange-accent);" target="_blank">📖 【コラム】METAR・TAF（気象）とNOTAMの違いと組み合わせ方</a></li>
-                        <li><a href="/article-faa.html" style="color: var(--orange-accent);" target="_blank">📖 【コラム】海外のNOTAMはどう違う？FAAフォーマットの落とし穴</a></li>
-                        <li><a href="/article-qcode.html" style="color: var(--orange-accent);" target="_blank">📖 【コラム】Qコード（Q-Code）とは？NOTAMの5文字の暗号を解読する方法</a></li>
-                        <li><a href="/article-tfr.html" style="color: var(--orange-accent);" target="_blank">📖 【コラム】TFR（一時飛行制限空域）とは？VIP移動やイベント時の空域規制</a></li>
-                        <li><a href="/article-airspace.html" style="color: var(--orange-accent);" target="_blank">📖 【コラム】NOTAMの高度表記（FL・AMSL・AGL）と空域クラス（Class A〜G）</a></li>
-                        <li><a href="/article-gps-jamming.html" style="color: var(--orange-accent);" target="_blank">📖 【コラム】GNSS・GPS妨害（ジャミング・スプーフィング）NOTAMの読み方</a></li>
-                        <li><a href="/article-snowtam.html" style="color: var(--orange-accent);" target="_blank">📖 【コラム】SNOWTAM（スノーナム）とは？冬季の滑走路状態（RWYCC・GRF）</a></li>
+                        <li><a href="https://www.majosystem.com/article-notam.html" style="color: var(--orange-accent);" target="_blank">📖 【コラム】初心者向け NOTAMの基礎知識と読み方</a></li>
+                        <li><a href="https://www.majosystem.com/article-icao.html" style="color: var(--orange-accent);" target="_blank">📖 【コラム】ICAOコードとは？空港を識別する4文字の秘密</a></li>
+                        <li><a href="https://www.majosystem.com/article-swim.html" style="color: var(--orange-accent);" target="_blank">📖 【コラム】AIS JapanからSWIMへ！日本の航空情報システムの進化</a></li>
+                        <li><a href="https://www.majosystem.com/article-fir.html" style="color: var(--orange-accent);" target="_blank">📖 【コラム】FIR（飛行情報区）とは？空の境界線と広域NOTAMの読み解き方</a></li>
+                        <li><a href="https://www.majosystem.com/article-drone.html" style="color: var(--orange-accent);" target="_blank">📖 【コラム】ドローンの法律改正（イエローゾーン1000m）とNOTAM表記</a></li>
+                        <li><a href="https://www.majosystem.com/article-military.html" style="color: var(--orange-accent);" target="_blank">📖 【コラム】民間と軍事で違う？特殊なNOTAMと空域制限</a></li>
+                        <li><a href="https://www.majosystem.com/article-weather.html" style="color: var(--orange-accent);" target="_blank">📖 【コラム】METAR・TAF（気象）とNOTAMの違いと組み合わせ方</a></li>
+                        <li><a href="https://www.majosystem.com/article-faa.html" style="color: var(--orange-accent);" target="_blank">📖 【コラム】海外のNOTAMはどう違う？FAAフォーマットの落とし穴</a></li>
+                        <li><a href="https://www.majosystem.com/article-qcode.html" style="color: var(--orange-accent);" target="_blank">📖 【コラム】Qコード（Q-Code）とは？NOTAMの5文字の暗号を解読する方法</a></li>
+                        <li><a href="https://www.majosystem.com/article-tfr.html" style="color: var(--orange-accent);" target="_blank">📖 【コラム】TFR（一時飛行制限空域）とは？VIP移動やイベント時の空域規制</a></li>
+                        <li><a href="https://www.majosystem.com/article-airspace.html" style="color: var(--orange-accent);" target="_blank">📖 【コラム】NOTAMの高度表記（FL・AMSL・AGL）と空域クラス（Class A〜G）</a></li>
+                        <li><a href="https://www.majosystem.com/article-gps-jamming.html" style="color: var(--orange-accent);" target="_blank">📖 【コラム】GNSS・GPS妨害（ジャミング・スプーフィング）NOTAMの読み方</a></li>
+                        <li><a href="https://www.majosystem.com/article-snowtam.html" style="color: var(--orange-accent);" target="_blank">📖 【コラム】SNOWTAM（スノーナム）とは？冬季の滑走路状態（RWYCC・GRF）</a></li>
                     </ul>
                 </div>
                 
@@ -765,23 +818,23 @@
                     <h3 style="color: #ffffff; font-size: 15px; border-bottom: 1px solid #444; padding-bottom: 4px;">Related Columns and Guides</h3>
                     <p>For more detailed explanations on reading NOTAMs and ICAO codes, as well as how to use this NOTAM Map tool, please refer to the specialized columns and guide pages below.</p>
                     <ul style="padding-left: 20px; font-weight: bold;">
-                        <li><a href="/about.html" style="color: var(--orange-accent);" target="_blank">ℹ️ About & Guide</a></li>
-                        <li><a href="/privacy.html" style="color: var(--orange-accent);" target="_blank">🛡️ Privacy Policy</a></li>
-                        <li><a href="/contact.html" style="color: var(--orange-accent);" target="_blank">✉️ Contact Us</a></li>
+                        <li><a href="https://www.majosystem.com/about.html?lang=en" style="color: var(--orange-accent);" target="_blank">ℹ️ About & Guide</a></li>
+                        <li><a href="https://www.majosystem.com/privacy.html?lang=en" style="color: var(--orange-accent);" target="_blank">🛡️ Privacy Policy</a></li>
+                        <li><a href="https://www.majosystem.com/contact.html?lang=en" style="color: var(--orange-accent);" target="_blank">✉️ Contact Us</a></li>
                         <br>
-                        <li><a href="/article-notam.html" style="color: var(--orange-accent);" target="_blank">📖 [Guide] NOTAM Basics & How to Read</a></li>
-                        <li><a href="/article-icao.html" style="color: var(--orange-accent);" target="_blank">📖 [Guide] What is an ICAO Code?</a></li>
-                        <li><a href="/article-swim.html" style="color: var(--orange-accent);" target="_blank">📖 [Guide] Evolution of Japan Aeronautical Info: AIS Japan to SWIM</a></li>
-                        <li><a href="/article-fir.html" style="color: var(--orange-accent);" target="_blank">📖 [Guide] What is a FIR? Understanding Flight Information Regions</a></li>
-                        <li><a href="/article-drone.html" style="color: var(--orange-accent);" target="_blank">📖 [Guide] Drone Law Updates (1000m Yellow Zone) & NOTAM Terminology</a></li>
-                        <li><a href="/article-military.html" style="color: var(--orange-accent);" target="_blank">📖 [Guide] Civil vs. Military NOTAMs</a></li>
-                        <li><a href="/article-weather.html" style="color: var(--orange-accent);" target="_blank">📖 [Guide] METAR/TAF vs NOTAMs</a></li>
-                        <li><a href="/article-faa.html" style="color: var(--orange-accent);" target="_blank">📖 [Guide] FAA vs ICAO NOTAMs</a></li>
-                        <li><a href="/article-qcode.html" style="color: var(--orange-accent);" target="_blank">📖 [Guide] What is a NOTAM Q-Code? Decoding the 5-Letter Code</a></li>
-                        <li><a href="/article-tfr.html" style="color: var(--orange-accent);" target="_blank">📖 [Guide] What is a TFR (Temporary Flight Restriction)?</a></li>
-                        <li><a href="/article-airspace.html" style="color: var(--orange-accent);" target="_blank">📖 [Guide] NOTAM Altitudes (FL, AMSL, AGL) & Airspace Classes A–G</a></li>
-                        <li><a href="/article-gps-jamming.html" style="color: var(--orange-accent);" target="_blank">📖 [Guide] Reading GNSS/GPS Jamming & Spoofing NOTAMs</a></li>
-                        <li><a href="/article-snowtam.html" style="color: var(--orange-accent);" target="_blank">📖 [Guide] What is a SNOWTAM? Runway Condition Codes (RWYCC)</a></li>
+                        <li><a href="https://www.majosystem.com/article-notam.html?lang=en" style="color: var(--orange-accent);" target="_blank">📖 [Guide] NOTAM Basics & How to Read</a></li>
+                        <li><a href="https://www.majosystem.com/article-icao.html?lang=en" style="color: var(--orange-accent);" target="_blank">📖 [Guide] What is an ICAO Code?</a></li>
+                        <li><a href="https://www.majosystem.com/article-swim.html?lang=en" style="color: var(--orange-accent);" target="_blank">📖 [Guide] Evolution of Japan Aeronautical Info: AIS Japan to SWIM</a></li>
+                        <li><a href="https://www.majosystem.com/article-fir.html?lang=en" style="color: var(--orange-accent);" target="_blank">📖 [Guide] What is a FIR? Understanding Flight Information Regions</a></li>
+                        <li><a href="https://www.majosystem.com/article-drone.html?lang=en" style="color: var(--orange-accent);" target="_blank">📖 [Guide] Drone Law Updates (1000m Yellow Zone) & NOTAM Terminology</a></li>
+                        <li><a href="https://www.majosystem.com/article-military.html?lang=en" style="color: var(--orange-accent);" target="_blank">📖 [Guide] Civil vs. Military NOTAMs</a></li>
+                        <li><a href="https://www.majosystem.com/article-weather.html?lang=en" style="color: var(--orange-accent);" target="_blank">📖 [Guide] METAR/TAF vs NOTAMs</a></li>
+                        <li><a href="https://www.majosystem.com/article-faa.html?lang=en" style="color: var(--orange-accent);" target="_blank">📖 [Guide] FAA vs ICAO NOTAMs</a></li>
+                        <li><a href="https://www.majosystem.com/article-qcode.html?lang=en" style="color: var(--orange-accent);" target="_blank">📖 [Guide] What is a NOTAM Q-Code? Decoding the 5-Letter Code</a></li>
+                        <li><a href="https://www.majosystem.com/article-tfr.html?lang=en" style="color: var(--orange-accent);" target="_blank">📖 [Guide] What is a TFR (Temporary Flight Restriction)?</a></li>
+                        <li><a href="https://www.majosystem.com/article-airspace.html?lang=en" style="color: var(--orange-accent);" target="_blank">📖 [Guide] NOTAM Altitudes (FL, AMSL, AGL) & Airspace Classes A–G</a></li>
+                        <li><a href="https://www.majosystem.com/article-gps-jamming.html?lang=en" style="color: var(--orange-accent);" target="_blank">📖 [Guide] Reading GNSS/GPS Jamming & Spoofing NOTAMs</a></li>
+                        <li><a href="https://www.majosystem.com/article-snowtam.html?lang=en" style="color: var(--orange-accent);" target="_blank">📖 [Guide] What is a SNOWTAM? Runway Condition Codes (RWYCC)</a></li>
                     </ul>
                 </div>
             </div>
@@ -816,7 +869,7 @@
         </div>
     </div>
 
-    <!-- 🌟 3回検索時のポップアップ広告枠 -->
+    <!-- POPUP_AD_OFF: 3回検索時のポップアップ広告枠を一時停止中
     <div id="fullscreen-ad-overlay" class="overlay">
         <div style="background:#1e1e1e; color:#fff; padding:20px; border-radius:12px; text-align:center; width:90%; max-width:400px; border:1px solid #444;">
             <h3 style="margin-top:0; color:var(--primary-color);">Advertisement</h3>
@@ -831,36 +884,38 @@
             <button onclick="closeFullScreenAd()" style="padding:10px 24px; background:var(--primary-color); color:var(--primary-dark); font-weight:bold; border:none; border-radius:8px; cursor:pointer;">Close</button>
         </div>
     </div>
+    -->
 
-    <!-- 🌟 メニューモーダル -->
+    <!-- 🌟 共通ナビゲーション＆全コラム一覧モーダル -->
     <div id="menu-modal" class="overlay" style="z-index: 4000;">
         <div class="modal-content">
-            <div class="modal-header" id="menu-header-title">Menu / Navigation</div>
-            <div class="modal-body" style="display: flex; flex-direction: column; gap: 12px;">
+            <div class="modal-header" id="menu-header-title">共通ナビゲーション / 全13コラム一覧</div>
+            <div class="modal-body" style="display: flex; flex-direction: column; gap: 10px;">
                 <!-- GOOGLE_PLAY_OFF: メニュー内Google Playリンクを一時停止中
                 <a href="https://play.google.com/store/apps/details?id=com.majo.notammapview" class="nav-link" target="_blank" style="background-color: var(--primary-dark); color: var(--primary-color); border-color: var(--primary-color);">
                     📱 Android公式アプリ版をインストール (Google Play)
                 </a>
                 <hr style="border: 0; border-top: 1px solid #444; margin: 2px 0;">
                 -->
-                <a href="/about.html" class="nav-link" target="_blank" id="menu-about">ℹ️ About & Guide (概要・使い方)</a>
-                <a href="/privacy.html" class="nav-link" target="_blank" id="menu-privacy">🛡️ Privacy Policy (プライバシーポリシー)</a>
-                <a href="/contact.html" class="nav-link" target="_blank" id="menu-contact">✉️ Contact Us (お問い合わせ)</a>
+                <a href="https://www.majosystem.com/" class="nav-link" id="menu-home">🗺️ NOTAM MAP View トップページ (Map Home)</a>
+                <a href="https://www.majosystem.com/about.html" class="nav-link" target="_blank" id="menu-about">ℹ️ About & Guide (概要・使い方)</a>
+                <a href="https://www.majosystem.com/privacy.html" class="nav-link" target="_blank" id="menu-privacy">🛡️ Privacy Policy (プライバシーポリシー)</a>
+                <a href="https://www.majosystem.com/contact.html" class="nav-link" target="_blank" id="menu-contact">✉️ Contact Us (お問い合わせ)</a>
                 <hr style="border: 0; border-top: 1px solid #444; margin: 4px 0;">
-                <a href="/article-notam.html" class="nav-link" target="_blank" id="menu-notam">📖 【コラム】初心者向け NOTAMの基礎知識と読み方</a>
-                <a href="/article-icao.html" class="nav-link" target="_blank" id="menu-icao">📖 【コラム】ICAOコードとは？空港を識別する4文字の秘密</a>
-                <a href="/article-swim.html" class="nav-link" target="_blank" id="menu-swim">📖 【コラム】AIS JapanからSWIMへ！日本の航空情報システムの進化</a>
-                <a href="/article-fir.html" class="nav-link" target="_blank" id="menu-fir">📖 【コラム】FIR（飛行情報区）とは？空の境界線と広域NOTAMの読み解き方</a>
-                <a href="/article-drone.html" class="nav-link" target="_blank" id="menu-drone">📖 【コラム】ドローンの法律改正（イエローゾーン1000m）とNOTAM表記</a>
-                <a href="/article-military.html" class="nav-link" target="_blank" id="menu-military">📖 【コラム】民間と軍事で違う？特殊なNOTAMと空域制限</a>
-                <a href="/article-weather.html" class="nav-link" target="_blank" id="menu-weather">📖 【コラム】METAR・TAF（気象）とNOTAMの違いと組み合わせ方</a>
-                <a href="/article-faa.html" class="nav-link" target="_blank" id="menu-faa">📖 【コラム】海外のNOTAMはどう違う？FAAフォーマットの落とし穴</a>
-                <a href="/article-qcode.html" class="nav-link" target="_blank" id="menu-qcode">📖 【コラム】Qコード（Q-Code）とは？NOTAMの5文字の暗号を解読する方法</a>
-                <a href="/article-tfr.html" class="nav-link" target="_blank" id="menu-tfr">📖 【コラム】TFR（一時飛行制限空域）とは？VIP移動やイベント時の空域規制</a>
-                <a href="/article-airspace.html" class="nav-link" target="_blank" id="menu-airspace">📖 【コラム】NOTAMの高度表記（FL・AMSL・AGL）と空域クラス（Class A〜G）</a>
-                <a href="/article-gps-jamming.html" class="nav-link" target="_blank" id="menu-gps-jamming">📖 【コラム】GNSS・GPS妨害（ジャミング・スプーフィング）NOTAMの読み方</a>
-                <a href="/article-snowtam.html" class="nav-link" target="_blank" id="menu-snowtam">📖 【コラム】SNOWTAM（スノーナム）とは？冬季の滑走路状態（RWYCC・GRF）</a>
-                <button onclick="closeMenuModal()" class="nav-link" id="menu-close" style="margin-top: 10px; justify-content: center; background-color: var(--surface-variant); color: white; border: 1px solid #444; cursor: pointer;">
+                <a href="https://www.majosystem.com/article-notam.html" class="nav-link" target="_blank" id="menu-notam">📖 【コラム】初心者向け NOTAMの基礎知識と読み方</a>
+                <a href="https://www.majosystem.com/article-icao.html" class="nav-link" target="_blank" id="menu-icao">📖 【コラム】ICAOコードとは？空港を識別する4文字の秘密</a>
+                <a href="https://www.majosystem.com/article-swim.html" class="nav-link" target="_blank" id="menu-swim">📖 【コラム】AIS JapanからSWIMへ！日本の航空情報システムの進化</a>
+                <a href="https://www.majosystem.com/article-fir.html" class="nav-link" target="_blank" id="menu-fir">📖 【コラム】FIR（飛行情報区）とは？空の境界線と広域NOTAMの読み解き方</a>
+                <a href="https://www.majosystem.com/article-drone.html" class="nav-link" target="_blank" id="menu-drone">📖 【コラム】ドローンの法律改正（イエローゾーン1000m）とNOTAM表記</a>
+                <a href="https://www.majosystem.com/article-military.html" class="nav-link" target="_blank" id="menu-military">📖 【コラム】民間と軍事で違う？特殊なNOTAMと空域制限</a>
+                <a href="https://www.majosystem.com/article-weather.html" class="nav-link" target="_blank" id="menu-weather">📖 【コラム】METAR・TAF（気象）とNOTAMの違いと組み合わせ方</a>
+                <a href="https://www.majosystem.com/article-faa.html" class="nav-link" target="_blank" id="menu-faa">📖 【コラム】海外のNOTAMはどう違う？FAAフォーマットの落とし穴</a>
+                <a href="https://www.majosystem.com/article-qcode.html" class="nav-link" target="_blank" id="menu-qcode">📖 【コラム】Qコード（Q-Code）とは？NOTAMの5文字の暗号を解読する方法</a>
+                <a href="https://www.majosystem.com/article-tfr.html" class="nav-link" target="_blank" id="menu-tfr">📖 【コラム】TFR（一時飛行制限空域）とは？VIP移動やイベント時の空域規制</a>
+                <a href="https://www.majosystem.com/article-airspace.html" class="nav-link" target="_blank" id="menu-airspace">📖 【コラム】NOTAMの高度表記（FL・AMSL・AGL）と空域クラス（Class A〜G）</a>
+                <a href="https://www.majosystem.com/article-gps-jamming.html" class="nav-link" target="_blank" id="menu-gps-jamming">📖 【コラム】GNSS・GPS妨害（ジャミング・スプーフィング）NOTAMの読み方</a>
+                <a href="https://www.majosystem.com/article-snowtam.html" class="nav-link" target="_blank" id="menu-snowtam">📖 【コラム】SNOWTAM（スノーナム）とは？冬季の滑走路状態（RWYCC・GRF）</a>
+                <button onclick="closeMenuModal()" class="nav-link" id="menu-close" style="margin-top: 8px; justify-content: center; background-color: var(--surface-variant); color: white; border: 1px solid #444; cursor: pointer;">
                     ⬅ マップ画面に戻る (Close Menu)
                 </button>
             </div>
@@ -1083,6 +1138,18 @@
             if (!isJa) {
                 document.title = 'NOTAM MAP View | Real-Time NOTAM Map & ICAO Search Tool';
 
+                // 共通ナビゲーション（PC上部）の英語切り替え
+                document.getElementById('top-nav-home').innerText = '🗺️ Map Home';
+                document.getElementById('top-nav-about').innerText = 'ℹ️ About & Guide';
+                document.getElementById('top-nav-about').href = 'https://www.majosystem.com/about.html?lang=en';
+                document.getElementById('top-nav-columns').innerText = '📖 All 13 Guides ▾';
+                document.getElementById('top-nav-privacy').innerText = '🛡️ Privacy Policy';
+                document.getElementById('top-nav-privacy').href = 'https://www.majosystem.com/privacy.html?lang=en';
+                document.getElementById('top-nav-contact').innerText = '✉️ Contact';
+                document.getElementById('top-nav-contact').href = 'https://www.majosystem.com/contact.html?lang=en';
+                document.getElementById('menu-btn-el').innerText = 'Menu / Guides';
+                document.getElementById('menu-header-title').innerText = 'Navigation & All 13 Aviation Guides';
+
                 // GOOGLE_PLAY_OFF: バナー文言切り替えを一時停止中
                 // document.getElementById('banner-text').innerText = 'Official Android App Available!';
                 // document.getElementById('banner-install-btn').innerText = 'Install';
@@ -1090,22 +1157,40 @@
                 document.getElementById('intro-ja').style.display = 'none';
                 document.getElementById('intro-en').style.display = 'block';
 
+                document.getElementById('menu-home').innerHTML = '🗺️ NOTAM MAP View Map Home';
                 document.getElementById('menu-about').innerHTML = 'ℹ️ About & Guide';
+                document.getElementById('menu-about').href = 'https://www.majosystem.com/about.html?lang=en';
                 document.getElementById('menu-privacy').innerHTML = '🛡️ Privacy Policy';
+                document.getElementById('menu-privacy').href = 'https://www.majosystem.com/privacy.html?lang=en';
                 document.getElementById('menu-contact').innerHTML = '✉️ Contact Us';
+                document.getElementById('menu-contact').href = 'https://www.majosystem.com/contact.html?lang=en';
+
                 document.getElementById('menu-notam').innerHTML = '📖 [Guide] NOTAM Basics & How to Read';
+                document.getElementById('menu-notam').href = 'https://www.majosystem.com/article-notam.html?lang=en';
                 document.getElementById('menu-icao').innerHTML = '📖 [Guide] What is an ICAO Code?';
+                document.getElementById('menu-icao').href = 'https://www.majosystem.com/article-icao.html?lang=en';
                 document.getElementById('menu-swim').innerHTML = '📖 [Guide] Evolution of Japan Aeronautical Info: AIS Japan to SWIM';
+                document.getElementById('menu-swim').href = 'https://www.majosystem.com/article-swim.html?lang=en';
                 document.getElementById('menu-fir').innerHTML = '📖 [Guide] What is a FIR? Understanding Flight Information Regions';
+                document.getElementById('menu-fir').href = 'https://www.majosystem.com/article-fir.html?lang=en';
                 document.getElementById('menu-drone').innerHTML = '📖 [Guide] Drone Law Updates (1000m Yellow Zone) & NOTAM Terminology';
+                document.getElementById('menu-drone').href = 'https://www.majosystem.com/article-drone.html?lang=en';
                 document.getElementById('menu-military').innerHTML = '📖 [Guide] Civil vs. Military NOTAMs';
+                document.getElementById('menu-military').href = 'https://www.majosystem.com/article-military.html?lang=en';
                 document.getElementById('menu-weather').innerHTML = '📖 [Guide] METAR/TAF vs NOTAMs';
+                document.getElementById('menu-weather').href = 'https://www.majosystem.com/article-weather.html?lang=en';
                 document.getElementById('menu-faa').innerHTML = '📖 [Guide] FAA vs ICAO NOTAMs';
+                document.getElementById('menu-faa').href = 'https://www.majosystem.com/article-faa.html?lang=en';
                 document.getElementById('menu-qcode').innerHTML = '📖 [Guide] What is a NOTAM Q-Code? Decoding the 5-Letter Code';
+                document.getElementById('menu-qcode').href = 'https://www.majosystem.com/article-qcode.html?lang=en';
                 document.getElementById('menu-tfr').innerHTML = '📖 [Guide] What is a TFR (Temporary Flight Restriction)?';
+                document.getElementById('menu-tfr').href = 'https://www.majosystem.com/article-tfr.html?lang=en';
                 document.getElementById('menu-airspace').innerHTML = '📖 [Guide] NOTAM Altitudes (FL, AMSL, AGL) & Airspace Classes A–G';
+                document.getElementById('menu-airspace').href = 'https://www.majosystem.com/article-airspace.html?lang=en';
                 document.getElementById('menu-gps-jamming').innerHTML = '📖 [Guide] Reading GNSS/GPS Jamming & Spoofing NOTAMs';
+                document.getElementById('menu-gps-jamming').href = 'https://www.majosystem.com/article-gps-jamming.html?lang=en';
                 document.getElementById('menu-snowtam').innerHTML = '📖 [Guide] What is a SNOWTAM? Runway Condition Codes (RWYCC)';
+                document.getElementById('menu-snowtam').href = 'https://www.majosystem.com/article-snowtam.html?lang=en';
                 document.getElementById('menu-close').innerHTML = '⬅ Return to Map (Close Menu)';
             }
 
@@ -1411,13 +1496,14 @@
             renderUI(false);
         }
 
-        function showFullScreenAd() { 
-            document.getElementById('fullscreen-ad-overlay').style.display = 'flex'; 
-            try {
-                (adsbygoogle = window.adsbygoogle || []).push({});
-            } catch (e) {}
-        }
-        function closeFullScreenAd() { document.getElementById('fullscreen-ad-overlay').style.display = 'none'; }
+        // POPUP_AD_OFF: ポップアップ広告の制御を一時停止中
+        // function showFullScreenAd() { 
+        //     document.getElementById('fullscreen-ad-overlay').style.display = 'flex'; 
+        //     try {
+        //         (adsbygoogle = window.adsbygoogle || []).push({});
+        //     } catch (e) {}
+        // }
+        // function closeFullScreenAd() { document.getElementById('fullscreen-ad-overlay').style.display = 'none'; }
 
         async function fetchNotams(isAutoLoad = false) {
             let rawInput = document.getElementById('search-input').value.trim().toUpperCase();
@@ -1434,9 +1520,10 @@
             if (!isAutoLoad) {
                 icaos.forEach(icao => saveToHistory(icao));
                 searchCount++;
-                if (searchCount % 3 === 0) {
-                    showFullScreenAd();
-                }
+                // POPUP_AD_OFF: 3回検索時のポップアップ広告表示を一時停止中
+                // if (searchCount % 3 === 0) {
+                //     showFullScreenAd();
+                // }
             }
             
             document.getElementById('loading').style.display = 'flex';
