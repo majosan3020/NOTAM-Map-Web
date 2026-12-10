@@ -412,9 +412,6 @@
 
         /* 🌟 スマホとPCの表示切り替え */
         @media (max-width: 768px) {
-            #fixed-ad-banner {
-                display: none !important; /* 携帯ではボトム広告を非表示 */
-            }
             #map {
                 right: 0;
                 bottom: 30.4vh; /* 🌟 リストの高さ（30.4vh）に合わせて調整 */
@@ -435,9 +432,6 @@
             }
         }
         @media (min-width: 769px) {
-            #fixed-ad-banner {
-                display: flex !important; /* PCではボトム広告を表示 */
-            }
             #map {
                 right: 400px;
                 bottom: 0;
@@ -565,7 +559,7 @@
         }
         .details-btn:hover { text-decoration: underline; }
 
-        /* 🌟 画面最下部に固定表示するバナー広告（PC専用） */
+        /* FIXED_AD_OFF: 手動固定バナー広告を一時停止中
         #fixed-ad-banner {
             flex-shrink: 0;
             width: 100%;
@@ -577,6 +571,7 @@
             z-index: 2000; 
             overflow: hidden;
         }
+        */
 
         .overlay {
             position: absolute;
@@ -848,7 +843,7 @@
         </div>
     </div>
 
-    <!-- 🌟 画面最下部に固定表示するバナー広告（PC専用） -->
+    <!-- FIXED_AD_OFF: 手動バナー広告枠を一時停止中（<head>の自動広告スクリプトは有効）
     <div id="fixed-ad-banner">
         <ins class="adsbygoogle"
              style="display:block; width:100%; height:50px;"
@@ -857,6 +852,7 @@
              data-format="auto"
              data-full-width-responsive="true"></ins>
     </div>
+    -->
 
     <div id="details-modal" class="overlay" style="z-index: 3500;">
         <div class="modal-content">
@@ -1194,11 +1190,12 @@
                 document.getElementById('menu-close').innerHTML = '⬅ Return to Map (Close Menu)';
             }
 
-            try {
-                (adsbygoogle = window.adsbygoogle || []).push({});
-            } catch (e) {
-                console.error("AdSense push error", e);
-            }
+            // FIXED_AD_OFF: 表示中の手動広告枠がないため push({}) を停止中
+            // try {
+            //     (adsbygoogle = window.adsbygoogle || []).push({});
+            // } catch (e) {
+            //     console.error("AdSense push error", e);
+            // }
 
             document.getElementById('toggle-panel-btn').innerHTML = isJa ? '⛶ 画面を広く' : '⛶ Expand Map';
             document.getElementById('opt-sort-id').innerText = isJa ? '番号順' : 'By ID';
