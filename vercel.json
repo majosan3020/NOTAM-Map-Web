@@ -1,0 +1,15 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "notam-map-web.vercel.app"
+        }
+      ],
+      "destination": "https://www.majosystem.com/:path*",
+      "permanent": true
+    }
+  ]
+}
