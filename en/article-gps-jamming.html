@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GNSS Jamming Map Guide: How to Read GPS Jamming and Spoofing NOTAMs | NOTAM MAP View</title>
+    <meta name="description" content="How to read GNSS/GPS jamming and spoofing NOTAMs: Q-codes (QGA/QGW), abbreviations such as GNSS UNREL and RAIM NOT AVBL, a worked example, and how to check affected areas on a NOTAM map by FIR.">
+    <link rel="canonical" href="https://www.majosystem.com/en/article-gps-jamming.html">
+    <link rel="alternate" hreflang="ja" href="https://www.majosystem.com/article-gps-jamming.html">
+    <link rel="alternate" hreflang="en" href="https://www.majosystem.com/en/article-gps-jamming.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.majosystem.com/article-gps-jamming.html">
+    <link rel="icon" href="/icon.png" type="image/png" sizes="any">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <meta property="og:title" content="GNSS Jamming Map Guide: How to Read GPS Jamming and Spoofing NOTAMs">
+    <meta property="og:description" content="Q-codes, abbreviations, a worked NOTAM example, and how to check GNSS interference areas on a map by FIR.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.majosystem.com/en/article-gps-jamming.html">
+    <meta property="og:image" content="https://www.majosystem.com/icon.png">
+    <meta property="og:locale" content="en_US">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9711360644462159" crossorigin="anonymous"></script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "GNSS Jamming Map Guide: How to Read GPS Jamming and Spoofing NOTAMs",
+      "description": "How to read GNSS/GPS jamming and spoofing NOTAMs, with Q-codes, abbreviations, a worked example, and map-checking steps.",
+      "author": { "@type": "Person", "name": "Majo" },
+      "publisher": { "@type": "Organization", "name": "majosystem", "url": "https://www.majosystem.com/" },
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-20",
+      "image": "https://www.majosystem.com/icon.png",
+      "inLanguage": "en",
+      "mainEntityOfPage": "https://www.majosystem.com/en/article-gps-jamming.html"
+    }
+    </script>
+    <style>
+        :root { --bg-color: #121212; --surface-color: #1e1e1e; --surface-variant: #2a2a2a; --primary-color: #d0bcff; --primary-dark: #381e72; --text-main: #ffffff; --text-sub: #cccccc; --orange-accent: #ff9800; }
+        body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--bg-color); color: var(--text-main); line-height: 1.8; }
+        header { background-color: var(--surface-color); padding: 10px 16px; border-bottom: 1px solid #333; display: flex; justify-content: space-between; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 1000; }
+        .brand-link { display: flex; align-items: center; gap: 8px; color: var(--primary-color); text-decoration: none; font-weight: bold; font-size: 16px; flex-shrink: 0; }
+        .brand-link img { width: 28px; height: 28px; border-radius: 6px; }
+        .header-right { display: flex; align-items: center; gap: 8px; }
+        .top-common-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .top-common-nav a { color: #aaaaaa; text-decoration: none; font-size: 12px; font-weight: bold; padding: 6px 10px; border-radius: 6px; white-space: nowrap; }
+        .top-common-nav a:hover { color: var(--primary-color); background-color: var(--surface-variant); }
+        .lang-link { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 12px; border: 1px solid #444; border-radius: 16px; background-color: var(--surface-variant); color: var(--text-main); font-size: 13px; font-weight: bold; text-decoration: none; white-space: nowrap; flex-shrink: 0; }
+        .lang-link:hover { border-color: var(--primary-color); color: var(--primary-color); }
+        @media (max-width: 820px) { .top-common-nav { display: none; } }
+        .container { max-width: 820px; margin: 28px auto; padding: 0 20px 60px; }
+        .article-card { background-color: var(--surface-color); border: 1px solid #333; border-radius: 12px; padding: 28px; }
+        @media (max-width: 560px) { .article-card { padding: 20px 16px; } }
+        h1 { color: var(--primary-color); font-size: 24px; margin-top: 0; border-bottom: 2px solid #333; padding-bottom: 12px; }
+        h2 { color: #ffffff; font-size: 18px; margin-top: 32px; border-left: 4px solid var(--orange-accent); padding-left: 10px; }
+        h3 { color: var(--primary-color); font-size: 15px; margin-top: 22px; }
+        p { color: var(--text-sub); margin-bottom: 16px; }
+        ul, ol { color: var(--text-sub); padding-left: 22px; margin-bottom: 18px; }
+        li { margin-bottom: 8px; }
+        a { color: var(--primary-color); }
+        .article-meta { color: #999; font-size: 13px; margin-bottom: 20px; }
+        .table-wrap { overflow-x: auto; margin: 16px 0 20px; }
+        table { border-collapse: collapse; width: 100%; font-size: 14px; }
+        th, td { border: 1px solid #444; padding: 8px 10px; text-align: left; vertical-align: top; }
+        th { background-color: var(--surface-variant); color: var(--primary-color); white-space: nowrap; }
+        td { color: var(--text-sub); }
+        .code-box { background-color: #161616; border: 1px solid #444; border-radius: 8px; padding: 14px; font-family: monospace; font-size: 13px; color: #ff9800; margin: 16px 0; overflow-x: auto; white-space: pre-wrap; word-break: break-all; }
+        .note-box { background-color: #231d33; border: 1px solid var(--primary-color); border-radius: 8px; padding: 14px 16px; margin: 16px 0; font-size: 14px; color: var(--text-sub); }
+        .cta-box { background-color: var(--surface-variant); border: 1px solid var(--primary-color); border-radius: 10px; padding: 20px; margin-top: 32px; text-align: center; }
+        .cta-btn { display: inline-block; background-color: var(--primary-color); color: var(--primary-dark); padding: 12px 24px; border-radius: 24px; text-decoration: none; font-weight: bold; margin-top: 10px; }
+        .related-box { margin-top: 36px; padding-top: 24px; border-top: 1px solid #333; }
+        .related-box h2 { border-left: none; padding-left: 0; margin-top: 0; font-size: 16px; color: var(--primary-color); }
+        .column-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr; gap: 8px; }
+        .column-grid a { display: block; padding: 10px 14px; background-color: #161616; border: 1px solid #333; border-radius: 8px; color: var(--orange-accent); text-decoration: none; font-size: 13px; font-weight: bold; }
+        .column-grid a:hover { background-color: var(--surface-variant); border-color: var(--primary-color); }
+        footer { background-color: var(--surface-color); border-top: 1px solid #333; padding: 24px 20px; text-align: center; font-size: 13px; color: #888; }
+        .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-bottom: 12px; }
+        .footer-links a { color: var(--text-sub); text-decoration: none; font-weight: bold; }
+        .footer-links a:hover { color: var(--primary-color); }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="https://www.majosystem.com/en/" class="brand-link">
+            <img src="/icon.png" alt="NOTAM MAP View">
+            <span>NOTAM MAP View</span>
+        </a>
+        <div class="header-right">
+            <nav class="top-common-nav" aria-label="Main navigation">
+                <a href="https://www.majosystem.com/en/">🗺️ Map</a>
+                <a href="https://www.majosystem.com/about.html?lang=en">ℹ️ About &amp; Guide</a>
+                <a href="https://www.majosystem.com/privacy.html?lang=en">🛡️ Privacy Policy</a>
+                <a href="https://www.majosystem.com/contact.html?lang=en">✉️ Contact</a>
+            </nav>
+            <a class="lang-link" href="https://www.majosystem.com/article-gps-jamming.html" hreflang="ja" lang="ja">日本語</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <article class="article-card">
+            <h1>GNSS Jamming Map Guide: How to Read GPS Jamming and Spoofing NOTAMs</h1>
+            <p class="article-meta">By Majo ／ Published: December 10, 2026 ／ Updated: December 20, 2026</p>
+
+            <p>Modern aircraft depend heavily on Global Navigation Satellite Systems (GNSS) — GPS, Galileo, GLONASS and BeiDou — for en-route navigation and instrument approaches. In recent years, however, NOTAMs warning of GNSS interference have become a regular feature of flight information regions (FIRs) near conflict zones and contested borders. The European Union Aviation Safety Agency (EASA) reports that jamming and spoofing incidents have increased in severity and sophistication since February 2022, particularly around the Mediterranean, the Black Sea, the Middle East, the Baltic Sea and the Arctic.</p>
+            <p>Many people search for a "GNSS jamming map" to see where interference is being reported. In practice, the authoritative source of that information is the NOTAM system itself: interference warnings are published as ordinary NOTAMs, usually covering a large polygon or radius within an FIR. This guide explains how to read those NOTAMs — the Q-codes, the abbreviations, and the full message format — and how to check the affected area on a map. If the basic NOTAM format is new to you, our <a href="https://www.majosystem.com/article-notam.html?lang=en">NOTAM basics guide</a> is a good starting point.</p>
+
+            <h2>1. Jamming vs. Spoofing</h2>
+            <p>GNSS signals arriving at an aircraft are extremely weak, which makes them vulnerable to radio-frequency interference from the ground. That interference comes in two forms.</p>
+            <div class="table-wrap">
+            <table>
+                <tr><th>Aspect</th><th>Jamming</th><th>Spoofing</th></tr>
+                <tr><td>Mechanism</td><td>Strong noise on the GNSS frequencies prevents the receiver from locking onto satellite signals</td><td>Counterfeit satellite signals deceive the receiver into computing a false position, speed or time</td></tr>
+                <tr><td>Receiver state</td><td>Position is lost (e.g. "GPS Lost")</td><td>Position continues to be displayed, but it is wrong</td></tr>
+                <tr><td>Detectability</td><td>Usually immediately noticeable</td><td>Harder to notice, and therefore considered the greater safety risk</td></tr>
+                <tr><td>Typical symptoms</td><td>Loss of GNSS position, degraded RNAV/RNP capability, RAIM unavailable</td><td>Position disagreement with inertial systems, abnormal ground-speed vs. true-airspeed differences, time shifts, spurious EGPWS/TAWS terrain alerts</td></tr>
+            </table>
+            </div>
+            <p>The critical difference is that under spoofing, the aircraft's systems believe a false position. Terrain awareness systems use GNSS position to judge proximity to terrain, so a spoofed position can trigger unwarranted pull-up warnings or suppress needed ones. The position broadcast by ADS-B can also be corrupted, affecting the surveillance picture seen by air traffic control. This is why EASA and the U.S. Federal Aviation Administration (FAA) have issued repeated guidance on recognising and mitigating GNSS disruptions.</p>
+
+            <h3>Why GNSS Signals Are So Easy to Overwhelm</h3>
+            <p>The root cause is physics. GNSS satellites orbit roughly 20,000 km above the Earth and transmit with modest power, so by the time the signal reaches an aircraft it is extraordinarily faint — on the order of -130 dBm, weaker than the thermal noise in the receiver itself. Receivers recover it only because the signal carries a known spreading code that can be correlated over time. A ground-based transmitter, even a relatively low-power one, is many orders of magnitude closer to the aircraft than the satellite, so raising the noise level on the GNSS frequencies enough to bury the satellite signal is comparatively easy. At cruise level, line of sight to a ground transmitter extends hundreds of kilometres, which is why interference NOTAMs describe such large areas.</p>
+            <p>Civil aviation signals sit in protected L-band spectrum. For GPS, the legacy civil signal is L1 C/A at 1575.42 MHz, joined by L2C at 1227.60 MHz and the safety-of-life L5 signal at 1176.45 MHz, which lies in a band reserved for aeronautical radionavigation. Galileo, GLONASS and BeiDou use nearby frequencies, and many modern receivers track several constellations and frequencies at once. Multi-constellation, multi-frequency reception improves resilience — interference confined to one band may leave another usable — but it is not immunity: broadband interference can affect several bands simultaneously, and most aircraft GNSS installations were certified around single-frequency L1 operation.</p>
+
+            <h2>2. Where Interference Is Reported</h2>
+            <p>Interference can in principle occur anywhere, but official guidance consistently names the same broad regions. EASA's Safety Information Bulletin 2022-02, first issued in March 2022 and revised several times since, identifies the areas surrounding conflict zones, the south and eastern Mediterranean, the Black Sea, the Middle East, the Baltic Sea and the Arctic as the most affected, and EASA maintains a current list of affected FIRs on its GNSS outages page. The FIRs named in that guidance include, among others, Istanbul (LTBB) and Ankara (LTAA) around the Black Sea; Nicosia (LCCC), Beirut (OLBB), Damascus (OSTT), Tel Aviv (LLLL) and Amman (OJAC) in the eastern Mediterranean; Baghdad (ORBB) and Tehran (OIIX) in the Middle East; and the FIRs around the Baltic Sea such as Vilnius (EYVL), Warszawa (EPWW) and Riga (EVRR), plus northern Finland (EFIN) and northern Norway (ENOR) in the Arctic.</p>
+            <p>Asia has its own long-running case. ICAO's Council and Assembly have repeatedly addressed recurring GNSS radio-frequency interference on the Korean Peninsula affecting the Incheon FIR (RKRR); in October 2025 the ICAO Assembly endorsed the Council's determination that such interference originating from the Democratic People's Republic of Korea — and, separately, interference in the Baltic and eastern and northern European regions originating from the territory of the Russian Federation — constitute infractions of the Chicago Convention. Planned interference is a different category again: several states, notably the United States, conduct scheduled GPS interference testing for military exercises and announce it in advance by NOTAM, typically with an affected radius that grows with altitude.</p>
+            <p>Such lists are snapshots: the pattern shifts with events on the ground, and absence from a list does not mean a region is interference-free. Treat the regions above as places where GNSS NOTAMs deserve particular attention during briefing, and always check the FIRs along your actual route.</p>
+
+            <h2>3. Q-Codes and Abbreviations in GNSS NOTAMs</h2>
+            <p>In the Q-line of a GNSS NOTAM, the second and third letters of the NOTAM code are either "GA" (GNSS airfield-specific operations) or "GW" (GNSS area-wide operations). The fourth and fifth letters describe the condition: "LF" for interference, "AU" for not available, and "AK" for resumed normal operation. So "QGWLF" reads as "GNSS interference over a wide area", while "QGWAU" means GNSS is not available area-wide.</p>
+            <div class="table-wrap">
+            <table>
+                <tr><th>Text</th><th>Meaning</th><th>What to take from it</th></tr>
+                <tr><td>QGA / QGW</td><td>GNSS, airfield-specific / area-wide</td><td>GW usually means an FIR-scale warning, not a single airport</td></tr>
+                <tr><td>LF / AU / AK</td><td>Interference / not available / resumed normal operation</td><td>The last two Q-code letters give the status at a glance</td></tr>
+                <tr><td>GNSS UNREL</td><td>GNSS unreliable</td><td>Positioning accuracy and integrity cannot be trusted</td></tr>
+                <tr><td>GPS UNREL / GPS NOT AVBL</td><td>GPS unreliable / not available</td><td>Some states write GPS instead of GNSS</td></tr>
+                <tr><td>RAIM NOT AVBL</td><td>Receiver Autonomous Integrity Monitoring not available</td><td>The receiver cannot verify satellite signal integrity</td></tr>
+                <tr><td>RNP APCH NOT AUTHORIZED</td><td>RNP approaches not authorized</td><td>GNSS-based approaches are suspended; alternatives required</td></tr>
+                <tr><td>WI AREA BOUNDED BY ...</td><td>Within the area bounded by ...</td><td>The following coordinates define the affected polygon</td></tr>
+                <tr><td>EXER / MIL EXER</td><td>Exercise / military exercise</td><td>May indicate planned interference testing</td></tr>
+            </table>
+            </div>
+            <p>Wording varies by country. In the United States, planned GPS interference testing is announced in advance through NOTAMs and flight advisories, with affected radii that grow with altitude. Near conflict zones, warnings are often based on pilot reports and may not identify a cause at all. When the free text in item E is short, the Q-code, the validity period and the coordinates carry most of the information.</p>
+
+            <h2>4. Worked Example: Decoding a Full NOTAM</h2>
+            <p>The following is an <strong>illustrative example</strong> in the typical format of a GNSS interference NOTAM. It is not a real NOTAM; it was created to explain the format.</p>
+            <div class="code-box">A1234/26 NOTAMN
+Q) RJJJ/QGWLF/IV/NBO/E/000/999/3600N13800E300
+A) RJJJ B) 2612200000 C) 2612272359
+E) GNSS INTERFERENCE REPORTED WI AREA BOUNDED BY
+3500N13700E 3700N13700E 3700N13900E 3500N13900E 3500N13700E.
+GPS/GNSS UNREL. RAIM NOT AVBL. RNP APCH NOT AUTHORIZED.
+ACFT SHOULD BE PREPARED TO REVERT TO CONVENTIONAL NAVIGATION.
+F) SFC G) UNL</div>
+            <div class="table-wrap">
+            <table>
+                <tr><th>Item</th><th>Content</th><th>Decoded</th></tr>
+                <tr><td>Q-line</td><td>RJJJ/QGWLF/IV/NBO/E/000/999/3600N13800E300</td><td>Fukuoka FIR (RJJJ), area-wide GNSS interference (QGWLF), IFR and VFR traffic, en-route scope, no vertical limit, centred on 36°N 138°E with a 300 NM radius of influence</td></tr>
+                <tr><td>A)</td><td>RJJJ</td><td>The affected FIR is Fukuoka</td></tr>
+                <tr><td>B) / C)</td><td>2612200000 / 2612272359</td><td>Valid from 00:00 UTC on 20 Dec 2026 to 23:59 UTC on 27 Dec 2026</td></tr>
+                <tr><td>E)</td><td>GNSS INTERFERENCE REPORTED ...</td><td>Interference reported within the bounded area; GPS/GNSS unreliable, RAIM not available, RNP approaches not authorized; be prepared to revert to conventional navigation</td></tr>
+                <tr><td>F) / G)</td><td>SFC / UNL</td><td>From the surface to unlimited altitude</td></tr>
+            </table>
+            </div>
+            <p>Three things matter when reading such a NOTAM. First, use the Q-code to grasp what is affected and how. Second, check the validity period in items B and C (always UTC), including any daily schedule in item D if present. Third, work out the geographic extent from the coordinates or radius in item E. A list of coordinates is hard to interpret at a glance, which is exactly where plotting the area on a map helps.</p>
+
+            <h3>Reading the Vertical Limits and the Schedule</h3>
+            <p>Items F and G give the lower and upper limits of the affected airspace. Common entries are "SFC" (surface), "GND" (ground), "UNL" (unlimited) and flight levels such as "FL245". A GNSS warning reading "F) SFC G) UNL" applies at every altitude, which is typical for wide-area interference; one capped at a flight level may matter only to traffic below it — although, because a jammer's effective range grows with altitude, a low upper limit does not always mean the signal environment above is clean. The Q-line carries the same information in hundreds of feet (for example "000/999" for surface to unlimited), so the two should agree.</p>
+            <p>Timing needs equal care. Items B and C bound the overall validity in UTC, but item D, when present, narrows it to a schedule — for example "D) DAILY 0200-0600" or specific dates and times. Two abbreviations in item C are worth knowing: "EST" means the end time is estimated and the NOTAM may be extended or cancelled by a later message, while "PERM" means the condition is permanent and will eventually be incorporated into the AIP. A long B-to-C window with no item D, common near conflict zones, means "interference may occur at any time in this period", not that it is continuously present. When checking a NOTAM against a planned flight, compare all three: the dates, the daily schedule if any, and the vertical band against your cruising level.</p>
+
+            <h2>5. Checking the Affected Area on the Map</h2>
+            <p>GNSS interference NOTAMs are usually issued for an entire FIR or a polygon spanning hundreds of nautical miles, not for a single airport. That means you should search by FIR code rather than airport code: "RJJJ" for the Fukuoka FIR covering Japan, "KZLA" for Los Angeles or "KZNY" for New York in the United States, and so on. Searching by airport code can miss wide-area warnings entirely, because they are addressed to the FIR.</p>
+            <ol>
+                <li>Enter an FIR code (for example RJJJ) in the search box</li>
+                <li>Switch the keyword filter on and type "GNSS". If nothing matches, also try "GPS", "JAMMING" and "INTERFERENCE"</li>
+                <li>Check whether the polygons and circles drawn on the map overlap your planned route or destination</li>
+                <li>Open the NOTAM details from the list and confirm the validity period (items B/C) and vertical limits (items F/G)</li>
+                <li>Use the date filter to show only NOTAMs active on your planned date of flight</li>
+            </ol>
+            <p>The button below opens the map with RJJJ already searched and filtered by the keyword "GNSS". To examine another region, simply change the code in the search box once the map opens.</p>
+            <h3>Keyword Variants Worth Trying</h3>
+            <p>There is no single standard wording for GNSS interference, so one keyword rarely catches everything. If "GNSS" returns nothing, work through the variants below; states differ in whether they write GNSS or GPS, and some NOTAMs never use either word, describing only the operational effect.</p>
+            <div class="table-wrap">
+            <table>
+                <tr><th>Keyword</th><th>What it catches</th></tr>
+                <tr><td>GNSS</td><td>The generic term used by most states and in QGW/QGA NOTAM text</td></tr>
+                <tr><td>GPS</td><td>States and older NOTAMs that name GPS specifically, including U.S. testing notices</td></tr>
+                <tr><td>JAMMING / SPOOFING</td><td>NOTAMs that identify the interference type explicitly</td></tr>
+                <tr><td>INTERFERENCE / RFI</td><td>Neutral wording that avoids naming a cause</td></tr>
+                <tr><td>UNREL</td><td>"Unreliable" — catches GNSS UNREL and GPS UNREL phrasing</td></tr>
+                <tr><td>RAIM</td><td>RAIM availability NOTAMs, including predicted outages unrelated to interference</td></tr>
+                <tr><td>RNP</td><td>Suspended RNP approaches, sometimes the only visible symptom in the text</td></tr>
+                <tr><td>QGW / QGA</td><td>The Q-code itself, where the search index includes the Q-line</td></tr>
+            </table>
+            </div>
+            <p>Finding the right FIR code is the other half of the search. FIR codes are four-letter ICAO location indicators, often resembling a major airport code in the same country but not identical to it: RJJJ (Fukuoka) rather than RJTT (Tokyo Haneda), RKRR (Incheon) rather than RKSI (Incheon airport), LTBB (Istanbul FIR) rather than LTFM. If you do not know the code, search a nearby airport first and look at which FIR the en-route NOTAMs are addressed to, or consult the FIR list in the relevant AIP. For a long route, repeat the check for each FIR crossed — a single search covers one FIR at a time, and interference warnings do not follow you across boundaries.</p>
+            <div class="cta-box">
+                <div style="font-weight: bold; color: #fff;">See GNSS NOTAMs on the Map</div>
+                <p style="font-size: 13px; margin: 8px 0;">Opens RJJJ (Fukuoka FIR) NOTAMs pre-filtered by the keyword "GNSS".</p>
+                <a href="https://www.majosystem.com/en/?icao=RJJJ&amp;keyword=GNSS&amp;filter=1" class="cta-btn">Open the Filtered Map</a>
+            </div>
+
+            <h2>6. How Crews and Systems Detect Interference</h2>
+            <p>Jamming usually announces itself: the receiver loses lock, position sources drop out, and the flight management system (FMS) reverts to inertial or radio updating with corresponding messages. Spoofing is subtler, because the receiver keeps producing a position — just a wrong one. Official guidance therefore emphasises cross-checking independent sources. A growing disagreement between the GNSS position and the inertial reference system (IRS) position is a classic cue, as is a ground speed that no longer matches true airspeed and wind, or a sudden jump in the FMS position or in the aircraft clock, since GNSS is also a time reference and spoofed signals can drag the receiver's clock with them.</p>
+            <p>Integrity monitoring helps within limits. RAIM uses redundant satellite measurements to detect a faulty signal, and "RAIM NOT AVBL" in a NOTAM means that protection is degraded or unavailable. But RAIM was designed for satellite faults, not for a coherent counterfeit constellation: a well-formed spoof can satisfy the receiver's consistency checks, which is why guidance treats RAIM as one layer rather than a guarantee. Downstream systems inherit whatever position the GNSS provides. Terrain awareness and warning systems (EGPWS/TAWS) compare GNSS position against a terrain database, so a spoofed position can produce spurious terrain alerts — or mask real ones — and the position broadcast by ADS-B, which air traffic control and other aircraft use for surveillance, can be corrupted in the same way.</p>
+            <p>For crews, the published advice is consistent across EASA and FAA guidance: brief the known interference areas before flight, know the conventional-navigation fallback for the route and destination, monitor position-source agreement in flight, and report suspected interference to ATC promptly so that warnings can be issued for following traffic.</p>
+
+            <h2>7. Operational Impact and Cautions</h2>
+            <p>When GNSS is unavailable, RNAV/RNP routes and GNSS-based approaches (RNP APCH) may be suspended, and crews must revert to ground-based navigation aids such as VOR/DME and ILS. ICAO has urged states to maintain conventional navigation infrastructure and interference reporting mechanisms as a contingency, and the FAA published Safety Alert for Operators SAFO 24002 in 2024 on recognising and mitigating GPS/GNSS disruptions.</p>
+            <p>For operators, the practical points are to check GNSS-related NOTAMs for every FIR along the route during pre-flight briefing, to ensure alternative navigation means are available, and to report suspected interference to air traffic control. For drone and light-aircraft operations, loss of GNSS can trigger failsafe behaviours such as automatic return-to-home, so checking NOTAMs for the operating area matters just as much.</p>
+            <div class="note-box">
+                <strong>Limits of this tool:</strong> NOTAM MAP View plots published NOTAM information on a map for study and situational awareness. The areas drawn come from the coordinates in the NOTAM text; they are not measurements of actual interference. The absence of a NOTAM does not guarantee interference-free airspace, and interference may not be present throughout a NOTAM's validity period. For operational decisions, always use the official NOTAM briefing from the relevant aeronautical information service.
+            </div>
+
+            <h2>8. Frequently Asked Questions</h2>
+            <h3>Can I tell jamming from spoofing by the NOTAM wording?</h3>
+            <p>Sometimes the text says "JAMMING" or "SPOOFING" explicitly, but many NOTAMs use neutral wording such as "GNSS UNREL" or "INTERFERENCE REPORTED" without identifying a cause. It is prudent to be prepared for either.</p>
+            <h3>Why does an airport-code search show no GNSS NOTAMs?</h3>
+            <p>Wide-area interference warnings are addressed to the FIR, so an airport search may not retrieve them. Search by FIR code (such as RJJJ) and use the keyword filter with "GNSS" or "GPS".</p>
+            <h3>Why do some of these NOTAMs stay valid for weeks?</h3>
+            <p>Near conflict zones, interference tends to recur intermittently, so warnings are issued with long validity periods. Read them as "interference may occur" rather than "interference is continuously present".</p>
+            <h3>Are GNSS interference NOTAMs issued for Japan?</h3>
+            <p>Yes, GNSS-related NOTAMs are occasionally issued around Japan in connection with exercises and testing. Searching RJJJ with the keyword filter shows the current situation.</p>
+            <h3>Is it safe outside the polygon drawn on the map?</h3>
+            <p>The polygon is a drawing of the area stated in the NOTAM, not a measurement of where radio interference actually reaches, and the affected area can vary with altitude. Treat the boundary as indicative, not as a guarantee.</p>
+
+            <h3>Does a multi-constellation receiver solve the problem?</h3>
+            <p>It helps but does not solve it. Tracking GPS, Galileo and other constellations across several frequencies means interference in one band may leave another usable, and newer signals such as L5 were designed with aviation robustness in mind. However, broadband interference can affect multiple bands at once, and aircraft installations and approvals do not always exploit every signal the receiver could track. Treat multi-constellation capability as added resilience, not immunity.</p>
+            <h3>What should I do if I suspect interference in flight?</h3>
+            <p>Follow your operator's procedures and the aircraft flight manual. In general terms, official guidance advises cross-checking position sources, reverting to conventional navigation aids where required, and informing ATC promptly, including the position, altitude and time of the event. A timely report helps controllers warn other aircraft and supports the issue of NOTAMs.</p>
+            <h3>Why is there no official live "jamming map"?</h3>
+            <p>Interference is transient and its source is often unconfirmed, so authorities communicate it through NOTAMs and safety bulletins rather than a real-time measurement map. Third-party maps built from ADS-B data can be useful indicators, but they infer interference from aircraft reports and signal-quality flags; they are not measurements of a transmitter and should not be used for operational decisions.</p>
+
+            <h2>Sources and Further Reading</h2>
+            <ul>
+                <li><a href="https://www.easa.europa.eu/en/domains/air-operations/global-navigation-satellite-system-outages-and-alterations" target="_blank" rel="noopener">EASA: Global Navigation Satellite System (GNSS) Outages and Alterations</a> — background to Safety Information Bulletin 2022-02, affected FIRs, symptoms and recommendations</li>
+                <li><a href="http://www.icao.int/news/protect-satellite-navigation-interference-un-agencies-urge" target="_blank" rel="noopener">ICAO: Protect satellite navigation from interference, UN agencies urge</a> — joint ICAO/IMO/ITU statement</li>
+                <li><a href="https://www.faa.gov/other_visit/aviation_industry/airline_operators/airline_safety/safo/all_safos" target="_blank" rel="noopener">FAA: Safety Alerts for Operators (SAFO)</a> — including SAFO 24002, "Recognizing and Mitigating GPS/GNSS Disruptions"</li>
+                <li><a href="http://www.icao.int/news/icao-assembly-condemns-gnss-radio-frequency-interference-originating-dprk-and-russian" target="_blank" rel="noopener">ICAO: Assembly condemns GNSS Radio Frequency Interference originating from the DPRK and the Russian Federation</a> — recurring interference on the Korean Peninsula and in the Baltic and eastern/northern European regions</li>
+                <li><a href="https://archive.gps.gov/systems/gps/modernization/civilsignals/" target="_blank" rel="noopener">GPS.gov: New Civil Signals</a> — L1 C/A, L2C, L5 and L1C frequencies and roles</li>
+                <li><a href="https://www.faa.gov/air_traffic/publications/atpubs/Notam_html/appendix_b.html" target="_blank" rel="noopener">FAA: International NOTAM (Q) Codes</a> — Q-code decoding tables</li>
+            </ul>
+
+            <div class="related-box">
+                <h2>Related Guides</h2>
+                <ul class="column-grid">
+                    <li><a href="https://www.majosystem.com/article-notam.html?lang=en">📖 [Guide] NOTAM Basics &amp; How to Read Them</a></li>
+                    <li><a href="https://www.majosystem.com/article-fir.html?lang=en">📖 [Guide] What Is a FIR? Flight Information Regions Explained</a></li>
+                    <li><a href="https://www.majosystem.com/article-qcode.html?lang=en">📖 [Guide] NOTAM Q-Codes: Decoding the Five-Letter Code</a></li>
+                    <li><a href="https://www.majosystem.com/article-tfr.html?lang=en">📖 [Guide] What Is a TFR (Temporary Flight Restriction)?</a></li>
+                </ul>
+            </div>
+        </article>
+    </div>
+
+    <footer>
+        <div class="footer-links">
+            <a href="https://www.majosystem.com/en/">🗺️ NOTAM MAP View (Map)</a>
+            <a href="https://www.majosystem.com/about.html?lang=en">ℹ️ About &amp; Guide</a>
+            <a href="https://www.majosystem.com/privacy.html?lang=en">🛡️ Privacy Policy</a>
+            <a href="https://www.majosystem.com/contact.html?lang=en">✉️ Contact</a>
+        </div>
+        <div>&copy; 2026 NOTAM MAP View. All rights reserved.</div>
+    </footer>
+</body>
+</html>
