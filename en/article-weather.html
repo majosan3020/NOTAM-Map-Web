@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aviation Weather (METAR, TAF, SIGMET) vs NOTAMs: Roles and How to Combine Them｜NOTAM MAP View</title>
+<meta name="description" content="How METAR, TAF, and SIGMET differ from NOTAMs, with a comparison table and a decoded sample METAR. Includes SIGMET and AIRMET roles and a step-by-step way to combine weather and NOTAMs in flight decisions.">
+<link rel="canonical" href="https://www.majosystem.com/en/article-weather.html">
+<link rel="alternate" hreflang="ja" href="https://www.majosystem.com/article-weather.html">
+<link rel="alternate" hreflang="en" href="https://www.majosystem.com/en/article-weather.html">
+<link rel="alternate" hreflang="x-default" href="https://www.majosystem.com/article-weather.html">
+<link rel="icon" href="/icon.png" type="image/png" sizes="any">
+<link rel="apple-touch-icon" href="/icon.png">
+<meta property="og:title" content="Aviation Weather (METAR, TAF, SIGMET) vs NOTAMs: Roles and How to Combine Them">
+<meta property="og:description" content="A comparison table and a decoded sample METAR explain how weather products and NOTAMs divide the work, and how to combine them.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.majosystem.com/en/article-weather.html">
+<meta property="og:image" content="https://www.majosystem.com/icon.png">
+<meta property="og:locale" content="en_US">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9711360644462159" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Aviation Weather (METAR, TAF, SIGMET) vs NOTAMs: Roles and How to Combine Them",
+ "description": "How METAR, TAF, and SIGMET differ from NOTAMs, with a comparison table and a decoded sample METAR. Includes SIGMET and AIRMET roles and a step-by-step way to combine weather and NOTAMs in flight decisions.",
+ "author": {
+  "@type": "Person",
+  "name": "Majo"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "majosystem",
+  "url": "https://www.majosystem.com/"
+ },
+ "datePublished": "2026-12-10",
+ "dateModified": "2026-12-20",
+ "image": "https://www.majosystem.com/icon.png",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://www.majosystem.com/en/article-weather.html"
+}
+</script>
+<style>
+:root { --bg-color: #121212; --surface-color: #1e1e1e; --surface-variant: #2a2a2a; --primary-color: #d0bcff; --primary-dark: #381e72; --text-main: #ffffff; --text-sub: #cccccc; --orange-accent: #ff9800;}
+body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--bg-color); color: var(--text-main); line-height: 1.8;}
+header { background-color: var(--surface-color); padding: 10px 16px; border-bottom: 1px solid #333; display: flex; justify-content: space-between; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 1000;}
+.brand-link { display: flex; align-items: center; gap: 8px; color: var(--primary-color); text-decoration: none; font-weight: bold; font-size: 16px; flex-shrink: 0;}
+.brand-link img { width: 28px; height: 28px; border-radius: 6px;}
+.header-right { display: flex; align-items: center; gap: 8px;}
+.top-common-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap;}
+.top-common-nav a { color: #aaaaaa; text-decoration: none; font-size: 12px; font-weight: bold; padding: 6px 10px; border-radius: 6px; white-space: nowrap;}
+.top-common-nav a:hover { color: var(--primary-color); background-color: var(--surface-variant);}
+.lang-link { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 12px; border: 1px solid #444; border-radius: 16px; background-color: var(--surface-variant); color: var(--text-main); font-size: 13px; font-weight: bold; text-decoration: none; white-space: nowrap; flex-shrink: 0;}
+.lang-link:hover { border-color: var(--primary-color); color: var(--primary-color);}
+@media (max-width: 820px) {.top-common-nav { display: none;}}
+.container { max-width: 820px; margin: 28px auto; padding: 0 20px 60px;}
+.article-card { background-color: var(--surface-color); border: 1px solid #333; border-radius: 12px; padding: 28px;}
+@media (max-width: 560px) {.article-card { padding: 20px 16px;}}
+h1 { color: var(--primary-color); font-size: 24px; margin-top: 0; border-bottom: 2px solid #333; padding-bottom: 12px;}
+h2 { color: #ffffff; font-size: 18px; margin-top: 32px; border-left: 4px solid var(--orange-accent); padding-left: 10px;}
+h3 { color: var(--primary-color); font-size: 15px; margin-top: 22px;}
+p { color: var(--text-sub); margin-bottom: 16px;}
+ul, ol { color: var(--text-sub); padding-left: 22px; margin-bottom: 18px;}
+li { margin-bottom: 8px;}
+a { color: var(--primary-color);}
+.article-meta { color: #999; font-size: 13px; margin-bottom: 20px;}
+.table-wrap { overflow-x: auto; margin: 16px 0 20px;}
+table { border-collapse: collapse; width: 100%; font-size: 14px;}
+th, td { border: 1px solid #444; padding: 8px 10px; text-align: left; vertical-align: top;}
+th { background-color: var(--surface-variant); color: var(--primary-color); white-space: nowrap;}
+td { color: var(--text-sub);}
+.code-box { background-color: #161616; border: 1px solid #444; border-radius: 8px; padding: 14px; font-family: monospace; font-size: 13px; color: #ff9800; margin: 16px 0; overflow-x: auto; white-space: pre-wrap; word-break: break-all;}
+.note-box { background-color: #231d33; border: 1px solid var(--primary-color); border-radius: 8px; padding: 14px 16px; margin: 16px 0; font-size: 14px; color: var(--text-sub);}
+.cta-box { background-color: var(--surface-variant); border: 1px solid var(--primary-color); border-radius: 10px; padding: 20px; margin-top: 32px; text-align: center;}
+.cta-btn { display: inline-block; background-color: var(--primary-color); color: var(--primary-dark); padding: 12px 24px; border-radius: 24px; text-decoration: none; font-weight: bold; margin-top: 10px;}
+.related-box { margin-top: 36px; padding-top: 24px; border-top: 1px solid #333;}
+.related-box h2 { border-left: none; padding-left: 0; margin-top: 0; font-size: 16px; color: var(--primary-color);}
+.column-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr; gap: 8px;}
+.column-grid a { display: block; padding: 10px 14px; background-color: #161616; border: 1px solid #333; border-radius: 8px; color: var(--orange-accent); text-decoration: none; font-size: 13px; font-weight: bold;}
+.column-grid a:hover { background-color: var(--surface-variant); border-color: var(--primary-color);}
+footer { background-color: var(--surface-color); border-top: 1px solid #333; padding: 24px 20px; text-align: center; font-size: 13px; color: #888;}
+.footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-bottom: 12px;}
+.footer-links a { color: var(--text-sub); text-decoration: none; font-weight: bold;}
+.footer-links a:hover { color: var(--primary-color);}
+</style>
+</head>
+<body>
+<header>
+<a href="https://www.majosystem.com/en/" class="brand-link">
+<img src="/icon.png" alt="NOTAM MAP View">
+<span>NOTAM MAP View</span>
+</a>
+<div class="header-right">
+<nav class="top-common-nav" aria-label="Main navigation">
+<a href="https://www.majosystem.com/en/">🗺️ Map</a>
+<a href="https://www.majosystem.com/en/about.html">ℹ️ About &amp; Guide</a>
+<a href="https://www.majosystem.com/en/privacy.html">🛡️ Privacy Policy</a>
+<a href="https://www.majosystem.com/en/contact.html">✉️ Contact</a>
+</nav>
+<a class="lang-link" href="https://www.majosystem.com/article-weather.html" hreflang="ja" lang="ja">日本語</a>
+</div>
+</header>
+
+<div class="container">
+<article class="article-card">
+<h1>Aviation Weather (METAR, TAF, SIGMET) vs NOTAMs: Roles and How to Combine Them</h1>
+<p class="article-meta">By Majo ／ Published: December 10, 2026 ／ Updated: December 20, 2026</p>
+
+<p>Pre-flight briefing rests on two pillars of information. One is aviation weather: METARs, TAFs, and SIGMETs. The other is the NOTAM (Notice to Air Missions). Both arrive as short coded messages, so they are easy to confuse, but they answer completely different questions. Weather information tells you what the natural environment at an aerodrome and in the airspace is doing now and what it is expected to do next. A NOTAM tells you whether the state of an aerodrome, a navigation facility, or a piece of airspace has changed, or is temporarily restricted, compared with the permanently published information. This guide explains the division of roles, decodes a sample METAR, places SIGMET and AIRMET in the picture, and shows how to combine weather and NOTAMs when making operational decisions. If the basic NOTAM format is new to you, read <a href="https://www.majosystem.com/en/article-notam.html">NOTAM Basics and How to Read Them</a> first.</p>
+
+<h2>1. What METAR, TAF, and NOTAM Each Describe</h2>
+<p>A METAR is a routine aerodrome weather report: an observation, not a forecast. In Japan, the Japan Meteorological Agency (JMA) reports observations taken at set times for each airport, typically on the hour or every thirty minutes, and issues a SPECI when a significant change occurs between routine observations. In the United States, METARs are generally issued hourly, again with SPECIs for significant changes. A TAF is a terminal aerodrome forecast. Japanese TAFs are issued four times a day with a validity of thirty hours from the issue time; in the United States and elsewhere, validity is twenty-four or thirty hours depending on the airport. A TAF covers only the vicinity of the aerodrome — in Japan, roughly within nine kilometres of the aerodrome reference point — so it never guarantees en-route weather.</p>
+<p>A NOTAM, by contrast, is not a weather-reporting mechanism at all. It is the fast channel for changes and hazards that affect operations: runway and taxiway closures, unserviceable lighting or instrument landing systems, new obstacles, airspace restrictions for training, fireworks, or VIP movements, and changes to procedures. The permanent baseline lives in the AIP (Aeronautical Information Publication); the NOTAM is the timely amendment. Natural events can certainly trigger NOTAMs — volcanic ash, snow and ice on a runway, storm damage to facilities — and related products such as SNOWTAM exist for runway surface conditions. So the simple slogan “weather is nature, NOTAMs are man-made” is not accurate. The real difference is the type of information: weather products describe the state of the atmosphere and its expected evolution, while NOTAMs notify changes to facilities, airspace, and operating conditions.</p>
+<div class="table-wrap">
+<table>
+<tr><th>Aspect</th><th>METAR / SPECI</th><th>TAF</th><th>NOTAM</th></tr>
+<tr><td>Question answered</td><td>What is the weather at this aerodrome now?</td><td>How will the weather at this aerodrome change?</td><td>Has a facility, airspace, or procedure changed or been restricted?</td></tr>
+<tr><td>Nature</td><td>Observation</td><td>Forecast</td><td>Notification of change, restriction, or hazard</td></tr>
+<tr><td>Area covered</td><td>The aerodrome and its vicinity</td><td>The aerodrome vicinity (about 9 km in Japan; about 5 statute miles in the US)</td><td>Aerodromes, FIRs, routes, or defined areas</td></tr>
+<tr><td>Update trigger</td><td>Scheduled observation; significant change (SPECI)</td><td>Scheduled issue; amendment (AMD) when needed</td><td>The change starting, ending, or being extended</td></tr>
+<tr><td>Typical content</td><td>Wind, visibility, weather, cloud, temperature and dew point, QNH</td><td>Wind, visibility, weather, cloud, and change groups (BECMG, TEMPO, PROB, FM)</td><td>Closures, outages, restricted areas, obstacles, procedure changes</td></tr>
+<tr><td>Reading caution</td><td>Check the observation time; the next SPECI may change the picture</td><td>Check validity and which change group overlaps your arrival time</td><td>Check validity (Items B and C), daily time limits (Item D), and vertical limits (Items F and G)</td></tr>
+</table>
+</div>
+<p>The two information types also “fail” in different ways. A TAF is a forecast, so the actual METAR can turn out better or worse than predicted; that is inherent to forecasting. A runway closure stated in a NOTAM, on the other hand, should be treated as a fact for its stated period. The converse needs care as well: the absence of a NOTAM is not an absolute guarantee that nothing has changed, because information can be delayed. Official briefings and the latest information from air traffic services always take precedence.</p>
+<p>Both systems share one foundation: ICAO standardisation. The same contractions and code forms are used worldwide so that a pilot from any country reads the same message the same way, with a small number of well-known regional differences, such as statute-mile visibility and inches-of-mercury altimeter settings in the United States. Learning to decode the text is only half the skill, however. The other half is placing the information in space and time: which aerodrome, which block of airspace, which hours, and which altitude band. That is where a map view of NOTAMs complements the coded weather text.</p>
+
+<h2>2. Decoding a Sample METAR</h2>
+<p>The following is a <strong>sample report</strong> created to explain the format. It is not a real observation. It uses the code RJTT (Tokyo Haneda), but the values are invented for illustration.</p>
+<div class="code-box">METAR RJTT 201200Z 34012KT 4000 -RA BR BKN008 OVC020 14/13 Q1008</div>
+<div class="table-wrap">
+<table>
+<tr><th>Element</th><th>Decoding</th><th>Points to note</th></tr>
+<tr><td>METAR RJTT</td><td>Routine report for RJTT</td><td>SPECI would mean a special report; AUTO indicates an automated observation</td></tr>
+<tr><td>201200Z</td><td>Observed on the 20th at 12:00 UTC</td><td>Z denotes UTC. In Japan local time is UTC+9, so this is 21:00 local</td></tr>
+<tr><td>34012KT</td><td>Wind from 340 degrees true at 12 knots</td><td>Gusts appear as 34012G25KT; calm is 00000KT; variable direction is VRB</td></tr>
+<tr><td>4000</td><td>Prevailing visibility 4,000 metres</td><td>9999 means 10 km or more. The US reports visibility in statute miles, for example 3SM</td></tr>
+<tr><td>-RA BR</td><td>Light rain and mist</td><td>+ means heavy, - means light. SN is snow, TS thunderstorm, FG fog</td></tr>
+<tr><td>BKN008 OVC020</td><td>Broken cloud (5–7 oktas) with base at 800 ft; overcast (8 oktas) at 2,000 ft</td><td>Heights are in hundreds of feet above the aerodrome, not above sea level. The first BKN or OVC layer effectively forms the ceiling</td></tr>
+<tr><td>14/13</td><td>Temperature 14 °C, dew point 13 °C</td><td>A small spread favours fog and low cloud. Below freezing, M is used, for example M02</td></tr>
+<tr><td>Q1008</td><td>QNH 1,008 hPa</td><td>The altimeter setting. The US uses inches of mercury times one hundred, for example A2992</td></tr>
+</table>
+</div>
+<p>Cloud amount is reported as FEW (1–2 oktas), SCT (3–4), BKN (5–7), and OVC (8). A common beginner error is to read the cloud height as an altitude above sea level; it is a height above the aerodrome. At a high-elevation airport that distinction matters a great deal. CAVOK is a compact way of saying that visibility, cloud, and weather all meet defined good-weather criteria; if any criterion fails, the full elements are reported instead.</p>
+<p>A TAF uses the same elements and adds change groups. BECMG describes a gradual change over a period, TEMPO a temporary fluctuation, PROB a change with a stated probability, and FM a rapid change from a stated time. Reading a TAF well means identifying which group governs your estimated time of arrival, and how much margin you need if a TEMPO or PROB group materialises. Operators apply their own planning minima to these groups, so the same TAF can lead to different decisions for different flights.</p>
+
+<h2>3. SIGMET and AIRMET: Hazardous Weather in the Airspace</h2>
+<p>METARs and TAFs describe aerodromes. SIGMETs describe airspace. A SIGMET is information about specified en-route weather phenomena that may affect the safety of aircraft operations, issued for a flight information region (FIR) or part of one. JMA issues SIGMETs for the Fukuoka FIR covering phenomena such as thunderstorms, tropical cyclones, severe turbulence, severe icing, and volcanic ash, describing the area, altitude band, movement, and expected change in intensity. In the United States, the Aviation Weather Center issues SIGMETs and convective SIGMETs for thunderstorms.</p>
+<p>AIRMETs cover phenomena of lesser intensity that are still significant, especially for low-level flight: moderate turbulence and icing, widespread instrument meteorological conditions, and mountain obscuration. Practice differs by country. Japan's airspace weather information centres on SIGMETs, while the United States has long used AIRMETs and has been moving toward graphical G-AIRMETs. Assuming that AIRMETs exist everywhere in the same form leads to gaps when you fly in a new region; always check which products the local meteorological authority actually issues.</p>
+<div class="table-wrap">
+<table>
+<tr><th>Product</th><th>Area</th><th>Typical phenomena</th><th>Relation to NOTAMs</th></tr>
+<tr><td>SIGMET</td><td>An FIR or part of one</td><td>Thunderstorms, tropical cyclones, severe turbulence or icing, volcanic ash, dust or sand storms</td><td>Events such as volcanic eruptions may generate parallel NOTAMs. Use the SIGMET for the weather, the NOTAM for any airspace restriction</td></tr>
+<tr><td>AIRMET</td><td>Mainly low-level airspace; practice varies by country</td><td>Moderate turbulence or icing, widespread low ceiling and visibility, mountain obscuration</td><td>Normally a separate channel from NOTAMs; especially relevant to light aircraft and VFR operations</td></tr>
+<tr><td>Aerodrome warnings</td><td>The aerodrome, parked aircraft, and facilities</td><td>Strong wind, thunderstorms, heavy snow affecting ground operations</td><td>If facilities are damaged or closed, a NOTAM notifies the operational consequence</td></tr>
+</table>
+</div>
+<p>The division of labour matters most when an event produces both. In a volcanic eruption, the spread and movement of ash are tracked through SIGMETs and volcanic ash advisories, while any prohibited or restricted airspace is established by NOTAM. Reading only one leaves a hole: either you know about the ash but not the restriction, or you know the restriction but not where the ash is moving. The same logic applies to snow: the forecast tells you snow is coming, while NOTAMs and SNOWTAMs tell you the resulting runway condition and closures.</p>
+
+<h2>4. Combining Weather and NOTAMs in Operational Decisions</h2>
+<p>In practice, weather and NOTAMs should not be reviewed in isolation. They should be overlaid at the same place and the same time. These combinations show why.</p>
+<ul>
+<li><strong>Low visibility and ceiling plus an ILS outage.</strong> If the TAF forecasts deteriorating visibility around your arrival time and a NOTAM simultaneously takes the main precision approach aid out of service, the approaches available to you and their minima change. That combination is exactly the kind of input that drives alternate selection and departure-time decisions.</li>
+<li><strong>Strong or crosswind conditions plus a runway closure.</strong> If the runway best aligned with the wind is closed for works, the crosswind component on the remaining runway may exceed limits. The METAR wind alone does not reveal this; you need the TAF trend and the closure hours from the NOTAM.</li>
+<li><strong>Snow and icing plus runway state information.</strong> A snowfall forecast must be read together with NOTAMs and SNOWTAMs about runway condition and snow clearing. Even after the weather improves, the runway surface may take longer to recover.</li>
+<li><strong>Thunderstorms or a SIGMET plus training or restricted areas.</strong> A weather-avoidance detour may cross a training area or a temporary restriction. Checking the weather deviation and the airspace restriction on the same map prevents solving one problem by creating another.</li>
+</ul>
+<p>A practical sequence for combining the two is as follows.</p>
+<ol>
+<li>Check METARs and TAFs for departure, destination, and alternate aerodromes, and fix the expected weather at your departure and arrival times.</li>
+<li>Check SIGMETs along the route, and AIRMETs where they are issued, for turbulence, icing, thunderstorms, and volcanic ash.</li>
+<li>Check NOTAMs for the same aerodromes and FIRs, listing changes to runways, lighting, navigation aids, approach procedures, and airspace restrictions.</li>
+<li>Identify where deteriorating weather overlaps a NOTAM validity period or daily time limit, and decide on alternates, fuel, and timing.</li>
+<li>Re-check the latest METAR or SPECI and the NOTAMs shortly before departure. Both can change at short notice.</li>
+</ol>
+<p>The button below opens the map with NOTAMs for RJTT (Tokyo Haneda) filtered by the keyword “MET”. Treat it as an example of searching for weather-related NOTAM text; it does not display METARs themselves. Clear the keyword or change it to ILS, RWY, or CLSD to inspect the facility side of the picture.</p>
+<div class="cta-box">
+<div style="font-weight: bold; color: #fff;">Check RJTT NOTAMs on the map</div>
+<p style="font-size: 13px; margin: 8px 0;">Opens RJTT (Tokyo Haneda) NOTAMs filtered by the keyword “MET”.</p>
+<a href="https://www.majosystem.com/en/?icao=RJTT&amp;keyword=MET&amp;filter=1" class="cta-btn">Open the filtered map</a>
+</div>
+<h2>5. Common Misunderstandings</h2>
+<div class="note-box">
+<strong>Limitations of this tool:</strong> NOTAM MAP View displays published NOTAM information on a map for study and situational awareness. It does not display METARs, TAFs, or SIGMETs and is no substitute for weather information. For operational decisions, always use the official products of the meteorological authority and the aeronautical information service of the country concerned.
+</div>
+<p>One common misunderstanding is that checking NOTAMs also covers the weather. NOTAM text may mention weather-related subjects, but observed and forecast wind, visibility, and cloud belong to METAR, TAF, and SIGMET. The reverse error is just as common: a good TAF does not mean the destination is usable, because runway closures and approach-aid outages never appear in a TAF. A third trap is time conversion. METARs, TAFs, and NOTAMs are all based on UTC; converting incorrectly to local time misaligns change groups and validity periods, which is precisely where the combined assessment happens. Finally, remember that a METAR is a snapshot. In rapidly changing conditions, the trend across successive METARs and SPECIs is more informative than any single report.</p>
+
+<h2>6. Frequently Asked Questions</h2>
+<h3>Q. Should I read the METAR or the TAF first?</h3>
+<p>They do different jobs, so it is a matter of use rather than priority. The METAR and SPECI tell you the current state; the TAF tells you the expected state at your arrival time. If the observed trend diverges from the TAF, update your assessment using the observations.</p>
+<h3>Q. Do NOTAMs ever contain weather information?</h3>
+<p>Restrictions and conditions triggered by weather — volcanic ash, snow and ice on runways, storm damage — are notified by NOTAM or SNOWTAM. But the observed and forecast wind, visibility, and cloud themselves come from the weather products.</p>
+<h3>Q. If both a SIGMET and a NOTAM are in force, which one do I follow?</h3>
+<p>Both. The SIGMET describes the hazardous phenomenon, its area, and its movement; the NOTAM defines any airspace restriction or facility state. Staying out of restricted airspace and avoiding hazardous weather are separate requirements that must be satisfied together.</p>
+<h3>Q. Are AIRMETs issued in Japan?</h3>
+<p>Japan's airspace weather information is centred on SIGMETs for the Fukuoka FIR. AIRMET practice varies by country; the United States, for example, has been transitioning to graphical G-AIRMETs. Check the products issued by the authority for the region you are flying in.</p>
+<h3>Q. Does BKN008 mean cloud at 800 feet above sea level?</h3>
+<p>No. METAR cloud heights are above the aerodrome, in hundreds of feet. BKN008 means a broken layer, five to seven oktas, with its base 800 feet above the aerodrome.</p>
+<h3>Q. What does filtering by the keyword “MET” find?</h3>
+<p>It finds NOTAMs whose text contains “MET”, which can be an entry point for weather-facility or weather-related restriction NOTAMs. It does not retrieve METAR reports. Change the keyword to ILS, RWY, or CLSD depending on what you are looking for.</p>
+
+<h2>Sources and Further Reading</h2>
+<ul>
+<li><a href="https://www.jma.go.jp/jma/kishou/books/jma-guidebook/chapter6.pdf" target="_blank" rel="noopener">Japan Meteorological Agency: Outline of Aviation Meteorological Services</a> (roles of METAR, SPECI, TAF, and SIGMET)</li>
+<li><a href="https://www.jma-net.go.jp/chubu-airport/ymyx/product.html" target="_blank" rel="noopener">JMA Chubu Aviation Weather Service Center: Aviation Weather Information</a> (METAR and TAF content, issue times, and validity)</li>
+<li><a href="https://www.faa.gov/air_traffic/publications/atpubs/aip_html/chap7_section_1.html" target="_blank" rel="noopener">FAA: Aeronautical Information Publication, Chapter 7 Meteorology</a> (US METAR, TAF, SIGMET, and AIRMET overview)</li>
+</ul>
+
+<div class="related-box">
+<h2>Related Guides</h2>
+<ul class="column-grid">
+<li><a href="https://www.majosystem.com/en/article-notam.html">📖 [Guide] NOTAM Basics &amp; How to Read Them</a></li>
+<li><a href="https://www.majosystem.com/en/article-snowtam.html">📖 [Guide] What Is a SNOWTAM? Runway Condition Codes (RWYCC)</a></li>
+<li><a href="https://www.majosystem.com/en/article-airspace.html">📖 [Guide] NOTAM Altitudes (FL, AMSL, AGL) &amp; Airspace Classes A–G</a></li>
+<li><a href="https://www.majosystem.com/en/article-gps-jamming.html">📖 [Guide] Reading GNSS/GPS Jamming &amp; Spoofing NOTAMs</a></li>
+</ul>
+</div>
+</article>
+</div>
+
+<footer>
+<div class="footer-links">
+<a href="https://www.majosystem.com/en/">🗺️ NOTAM MAP View (Map)</a>
+<a href="https://www.majosystem.com/en/about.html">ℹ️ About &amp; Guide</a>
+<a href="https://www.majosystem.com/en/privacy.html">🛡️ Privacy Policy</a>
+<a href="https://www.majosystem.com/en/contact.html">✉️ Contact</a>
+</div>
+<div>&copy; 2026 NOTAM MAP View. All rights reserved.</div>
+</footer>
+</body>
+</html>

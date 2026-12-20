@@ -1,306 +1,156 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SNOWTAM（スノーナム）とは？冬季の滑走路状態（RWYCC・GRF）の読み解き方｜NOTAM MAP View</title>
-    <meta name="description" content="冬季や寒冷地の空港で発行される特殊なNOTAM「SNOWTAM（スノーナム）」と、国際統一基準GRFに基づく滑走路状態コード（RWYCC 6〜0）の読み方を分かりやすく解説します。">
-    <link rel="canonical" href="https://www.majosystem.com/article-snowtam.html" />
-    <link rel="icon" href="/icon.png" type="image/png" sizes="any">
-    <link rel="apple-touch-icon" href="/icon.png">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9711360644462159" crossorigin="anonymous"></script>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": "SNOWTAM（スノーナム）とは？冬季の滑走路状態（RWYCC・GRF）の読み解き方",
-      "author": { "@type": "Organization", "name": "NOTAM MAP View" },
-      "publisher": { "@type": "Organization", "name": "majo system", "url": "https://www.majosystem.com/" },
-      "mainEntityOfPage": "https://www.majosystem.com/article-snowtam.html"
-    }
-    </script>
-    <style>
-        :root { --bg-color: #121212; --surface-color: #1e1e1e; --surface-variant: #2a2a2a; --primary-color: #d0bcff; --primary-dark: #381e72; --text-main: #ffffff; --text-sub: #cccccc; --orange-accent: #ff9800; }
-        body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--bg-color); color: var(--text-main); line-height: 1.8; }
-
-        /* 🌟 共通ヘッダー＆ナビゲーション */
-        header { background-color: var(--surface-color); padding: 10px 16px; border-bottom: 1px solid #333; display: flex; justify-content: space-between; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 1000; }
-        .brand-link { display: flex; align-items: center; gap: 8px; color: var(--primary-color); text-decoration: none; font-weight: bold; font-size: 16px; flex-shrink: 0; }
-        .brand-link img { width: 28px; height: 28px; border-radius: 6px; }
-        .top-common-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-        .top-common-nav a, .top-common-nav button { background: none; border: none; color: #aaaaaa; text-decoration: none; font-size: 12px; font-weight: bold; padding: 6px 10px; border-radius: 6px; cursor: pointer; font-family: inherit; transition: color 0.2s, background-color 0.2s; white-space: nowrap; }
-        .top-common-nav a:hover, .top-common-nav button:hover { color: var(--primary-color); background-color: var(--surface-variant); }
-        .menu-btn { background-color: var(--surface-variant); color: var(--text-main); border: 1px solid #444; padding: 6px 12px; border-radius: 16px; font-size: 13px; font-weight: bold; cursor: pointer; flex-shrink: 0; }
-        .menu-btn:hover { background-color: #333; border-color: var(--primary-color); color: var(--primary-color); }
-        @media (max-width: 820px) { .top-common-nav { display: none; } }
-
-        .container { max-width: 820px; margin: 28px auto; padding: 0 20px 60px; }
-        .article-card { background-color: var(--surface-color); border: 1px solid #333; border-radius: 12px; padding: 28px; }
-        h1 { color: var(--primary-color); font-size: 24px; margin-top: 0; border-bottom: 2px solid #333; padding-bottom: 12px; }
-        h2 { color: #ffffff; font-size: 18px; margin-top: 28px; border-left: 4px solid var(--orange-accent); padding-left: 10px; }
-        p { color: var(--text-sub); margin-bottom: 16px; }
-        ul { color: var(--text-sub); padding-left: 22px; margin-bottom: 18px; }
-        li { margin-bottom: 8px; }
-        .code-box { background-color: #161616; border: 1px solid #444; border-radius: 8px; padding: 14px; font-family: monospace; color: #ff9800; margin: 16px 0; overflow-x: auto; }
-        .cta-box { background-color: var(--surface-variant); border: 1px solid var(--primary-color); border-radius: 10px; padding: 20px; margin-top: 32px; text-align: center; }
-        .cta-btn { display: inline-block; background-color: var(--primary-color); color: var(--primary-dark); padding: 12px 24px; border-radius: 24px; text-decoration: none; font-weight: bold; margin-top: 10px; }
-
-        /* 🌟 記事下部の全コラム一覧・共通フッター */
-        .all-columns-box { margin-top: 36px; padding-top: 24px; border-top: 1px solid #333; }
-        .all-columns-box h3 { color: var(--primary-color); font-size: 16px; margin-top: 0; margin-bottom: 12px; }
-        .column-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr; gap: 8px; }
-        .column-grid a { display: block; padding: 10px 14px; background-color: #161616; border: 1px solid #333; border-radius: 8px; color: var(--orange-accent); text-decoration: none; font-size: 13px; font-weight: bold; transition: background-color 0.2s, border-color 0.2s; }
-        .column-grid a:hover { background-color: var(--surface-variant); border-color: var(--primary-color); }
-        .column-grid a.current-article { border-color: var(--primary-color); color: var(--primary-color); background-color: #231d33; }
-
-        footer { background-color: var(--surface-color); border-top: 1px solid #333; padding: 24px 20px; text-align: center; font-size: 13px; color: #888; }
-        .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-bottom: 12px; }
-        .footer-links a { color: var(--text-sub); text-decoration: none; font-weight: bold; }
-        .footer-links a:hover { color: var(--primary-color); }
-
-        /* 🌟 全コラム一覧モーダル */
-        .overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.8); display: none; justify-content: center; align-items: center; z-index: 4000; }
-        .modal-content { background-color: var(--surface-variant); width: 88%; max-width: 560px; max-height: 82vh; border-radius: 16px; display: flex; flex-direction: column; box-shadow: 0 10px 25px rgba(0,0,0,0.8); overflow: hidden; }
-        .modal-header { padding: 18px 20px 12px; font-size: 18px; font-weight: bold; color: var(--primary-color); border-bottom: 1px solid #444; }
-        .modal-body { padding: 16px 20px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 10px; }
-        .nav-link { display: flex; align-items: center; padding: 12px 14px; background-color: var(--surface-color); color: var(--text-main); text-decoration: none; border-radius: 8px; border: 1px solid #444; font-size: 14px; font-weight: bold; }
-        .nav-link:hover { background-color: #333; border-color: var(--primary-color); color: var(--primary-color); }
-        .modal-footer { padding: 10px 20px 16px; display: flex; justify-content: flex-end; }
-        .modal-btn { background: none; border: none; color: var(--primary-color); font-size: 15px; font-weight: bold; cursor: pointer; padding: 8px 16px; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SNOWTAM（スノーナム）とは？GRFと滑走路状態コードRWYCC 0〜6の読み方｜NOTAM MAP View</title>
+<meta name="description" content="SNOWTAMの定義、ICAOのGRFとRWYCC 0〜6の表、汚染割合・深さ・状態記述の読み方、記載例の解読と冬季運航への影響、地図での確認手順を解説します。">
+<link rel="canonical" href="https://www.majosystem.com/article-snowtam.html">
+<link rel="alternate" hreflang="ja" href="https://www.majosystem.com/article-snowtam.html">
+<link rel="alternate" hreflang="en" href="https://www.majosystem.com/en/article-snowtam.html">
+<link rel="alternate" hreflang="x-default" href="https://www.majosystem.com/article-snowtam.html">
+<link rel="icon" href="/icon.png" type="image/png" sizes="any">
+<link rel="apple-touch-icon" href="/icon.png">
+<meta property="og:title" content="SNOWTAM（スノーナム）とは？GRFと滑走路状態コードRWYCC 0〜6の読み方">
+<meta property="og:description" content="GRFとRWYCCの表、SNOWTAM記載例の解読、冬季運航への影響を解説します。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.majosystem.com/article-snowtam.html">
+<meta property="og:image" content="https://www.majosystem.com/icon.png">
+<meta property="og:locale" content="ja_JP">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9711360644462159" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"SNOWTAM（スノーナム）とは？GRFと滑走路状態コードRWYCC 0〜6の読み方","description":"GRFとRWYCCの表、SNOWTAM記載例の解読、冬季運航への影響を解説します。","author":{"@type":"Person","name":"Majo"},"publisher":{"@type":"Organization","name":"majosystem","url":"https://www.majosystem.com/"},"datePublished":"2026-12-10","dateModified":"2026-12-20","image":"https://www.majosystem.com/icon.png","inLanguage":"ja","mainEntityOfPage":"https://www.majosystem.com/article-snowtam.html"}
+</script>
+<style>
+:root { --bg-color: #121212; --surface-color: #1e1e1e; --surface-variant: #2a2a2a; --primary-color: #d0bcff; --primary-dark: #381e72; --text-main: #ffffff; --text-sub: #cccccc; --orange-accent: #ff9800;}
+body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--bg-color); color: var(--text-main); line-height: 1.8;}
+header { background-color: var(--surface-color); padding: 10px 16px; border-bottom: 1px solid #333; display: flex; justify-content: space-between; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 1000;}
+.brand-link { display: flex; align-items: center; gap: 8px; color: var(--primary-color); text-decoration: none; font-weight: bold; font-size: 16px; flex-shrink: 0;}
+.brand-link img { width: 28px; height: 28px; border-radius: 6px;}
+.header-right { display: flex; align-items: center; gap: 8px;}
+.top-common-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap;}
+.top-common-nav a { color: #aaaaaa; text-decoration: none; font-size: 12px; font-weight: bold; padding: 6px 10px; border-radius: 6px; white-space: nowrap;}
+.top-common-nav a:hover { color: var(--primary-color); background-color: var(--surface-variant);}
+.lang-link { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 12px; border: 1px solid #444; border-radius: 16px; background-color: var(--surface-variant); color: var(--text-main); font-size: 13px; font-weight: bold; text-decoration: none; white-space: nowrap; flex-shrink: 0;}
+.lang-link:hover { border-color: var(--primary-color); color: var(--primary-color);}
+@media (max-width: 820px) {.top-common-nav { display: none;}}
+.container { max-width: 820px; margin: 28px auto; padding: 0 20px 60px;}
+.article-card { background-color: var(--surface-color); border: 1px solid #333; border-radius: 12px; padding: 28px;}
+@media (max-width: 560px) {.article-card { padding: 20px 16px;}}
+h1 { color: var(--primary-color); font-size: 24px; margin-top: 0; border-bottom: 2px solid #333; padding-bottom: 12px;}
+h2 { color: #ffffff; font-size: 18px; margin-top: 32px; border-left: 4px solid var(--orange-accent); padding-left: 10px;}
+h3 { color: var(--primary-color); font-size: 15px; margin-top: 22px;}
+p { color: var(--text-sub); margin-bottom: 16px;}
+ul, ol { color: var(--text-sub); padding-left: 22px; margin-bottom: 18px;}
+li { margin-bottom: 8px;}
+a { color: var(--primary-color);}
+.article-meta { color: #999; font-size: 13px; margin-bottom: 20px;}
+.table-wrap { overflow-x: auto; margin: 16px 0 20px;}
+table { border-collapse: collapse; width: 100%; font-size: 14px;}
+th, td { border: 1px solid #444; padding: 8px 10px; text-align: left; vertical-align: top;}
+th { background-color: var(--surface-variant); color: var(--primary-color); white-space: nowrap;}
+td { color: var(--text-sub);}
+.code-box { background-color: #161616; border: 1px solid #444; border-radius: 8px; padding: 14px; font-family: monospace; font-size: 13px; color: #ff9800; margin: 16px 0; overflow-x: auto; white-space: pre-wrap; word-break: break-all;}
+.note-box { background-color: #231d33; border: 1px solid var(--primary-color); border-radius: 8px; padding: 14px 16px; margin: 16px 0; font-size: 14px; color: var(--text-sub);}
+.cta-box { background-color: var(--surface-variant); border: 1px solid var(--primary-color); border-radius: 10px; padding: 20px; margin-top: 32px; text-align: center;}
+.cta-btn { display: inline-block; background-color: var(--primary-color); color: var(--primary-dark); padding: 12px 24px; border-radius: 24px; text-decoration: none; font-weight: bold; margin-top: 10px;}
+.related-box { margin-top: 36px; padding-top: 24px; border-top: 1px solid #333;}
+.related-box h2 { border-left: none; padding-left: 0; margin-top: 0; font-size: 16px; color: var(--primary-color);}
+.column-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr; gap: 8px;}
+.column-grid a { display: block; padding: 10px 14px; background-color: #161616; border: 1px solid #333; border-radius: 8px; color: var(--orange-accent); text-decoration: none; font-size: 13px; font-weight: bold;}
+.column-grid a:hover { background-color: var(--surface-variant); border-color: var(--primary-color);}
+footer { background-color: var(--surface-color); border-top: 1px solid #333; padding: 24px 20px; text-align: center; font-size: 13px; color: #888;}
+.footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-bottom: 12px;}
+.footer-links a { color: var(--text-sub); text-decoration: none; font-weight: bold;}
+.footer-links a:hover { color: var(--primary-color);}
+</style>
 </head>
 <body>
-    <header>
-        <a href="https://www.majosystem.com/" class="brand-link" id="header-brand-link">
-            <img src="/icon.png" alt="NOTAM MAP View">
-            <span>NOTAM MAP View</span>
-        </a>
-        <nav class="top-common-nav" aria-label="Global Navigation">
-            <a href="https://www.majosystem.com/" id="top-nav-home">🗺️ マップ (Home)</a>
-            <a href="https://www.majosystem.com/about.html" id="top-nav-about">ℹ️ 概要・使い方</a>
-            <button type="button" onclick="openMenuModal()" id="top-nav-columns">📖 全13コラム一覧 ▾</button>
-            <a href="https://www.majosystem.com/privacy.html" id="top-nav-privacy">🛡️ プライバシーポリシー</a>
-            <a href="https://www.majosystem.com/contact.html" id="top-nav-contact">✉️ お問い合わせ</a>
-        </nav>
-        <button type="button" class="menu-btn" onclick="openMenuModal()" id="menu-btn-el">Menu / コラム</button>
-    </header>
+<header><a href="https://www.majosystem.com/" class="brand-link"><img src="/icon.png" alt="NOTAM MAP View"><span>NOTAM MAP View</span></a><div class="header-right"><nav class="top-common-nav" aria-label="メインナビゲーション"><a href="https://www.majosystem.com/">🗺️ マップ</a><a href="https://www.majosystem.com/about.html">ℹ️ 概要・使い方</a><a href="https://www.majosystem.com/privacy.html">🛡️ プライバシーポリシー</a><a href="https://www.majosystem.com/contact.html">✉️ お問い合わせ</a></nav><a class="lang-link" href="https://www.majosystem.com/en/article-snowtam.html" hreflang="en" lang="en">English</a></div></header>
+<div class="container"><article class="article-card">
+<h1>SNOWTAM（スノーナム）とは？GRFと滑走路状態コードRWYCC 0〜6の読み方</h1>
+<p class="article-meta">著者：Majo ／ 公開日：2026年12月10日 ／ 更新日：2026年12月20日</p>
 
-    <div class="container">
-        <article class="article-card">
-            <h1 id="page-h1">SNOWTAM（スノーナム）とは？冬季の滑走路状態（RWYCC・GRF）の読み解き方</h1>
+<p>SNOWTAM（スノーナム）は、雪・氷・スラッシュ（シャーベット状の雪）・霜・滞留水などによって滑走路表面に危険な状態が生じていること、またはその状態が解消したことを知らせる、専用フォーマットの特殊なNOTAMです。新千歳（RJCC）をはじめとする北海道や東北・北陸の空港、北欧・北米の寒冷地空港では冬季運航の要となる情報であり、離着陸性能の計算に直接使われます。名前のとおり雪の季節のものと思われがちですが、現在の定義では霜や、雪・氷に伴う水、滞留水も対象に含まれるため、雪の降らない地域や季節でも関係することがあります。</p>
+<p>この記事では、SNOWTAMの定義、2021年11月4日から適用されている国際統一基準GRF（Global Reporting Format）と滑走路状態コードRWYCC 0〜6の読み方、記載例の解読、そしてNOTAM MAP Viewで冬季の空港NOTAMを確認する手順を解説します。NOTAMの基本形式に馴染みがない方は、先に<a href="https://www.majosystem.com/article-notam.html">NOTAMの基礎知識と読み方</a>を読むと理解が早くなります。</p>
 
-            <div id="content-ja">
-                <p>冬季の北海道（新千歳空港：RJCCなど）や東北・北陸地方、あるいは北欧や北米などの寒冷地空港において、航空機の安全運航に欠かせないのが「SNOWTAM（スノーナム）」です。SNOWTAMは、雪・氷・スラッシュ（シャーベット状の雪）・水たまりなどによる滑走路表面の汚染状況と制動（ブレーキ）性能の目安を知らせる専用のNOTAMフォーマットです。</p>
+<h2>1. SNOWTAMとは何か</h2>
+<p>ICAOの定義では、SNOWTAMは「移動区域における雪、氷、スラッシュ、霜、滞留水、または雪・スラッシュ・氷・霜に伴う水による危険な状態の存在または解消を、標準フォーマットによる表面状態報告として知らせる特殊系列のNOTAM」です。重要なのは、単なる注意喚起ではなく、空港運用者が滑走路を点検・評価した結果である「滑走路状態報告（Runway Condition Report, RCR）」を伝達する手段だという点です。同じRCRは、SNOWTAMのほかATISや無線交信でも伝えられます。</p>
+<p>滑走路の状態は刻々と変わるため、SNOWTAMの有効期間は短く、状態が大きく変われば新しいSNOWTAMが前のものを置き換えます。したがって、数時間前のSNOWTAMを根拠に性能計算を行うのは危険であり、常に最新の報告を確認する必要があります。また、SNOWTAMは滑走路を対象とする報告であり、誘導路やエプロンの状態は、報告の後半にある状況認識（situational awareness）部分に平文で記載されることがあります。</p>
 
-                <h2>1. 国際統一基準「GRF」とRWYCC（滑走路状態コード）</h2>
-                <p>2021年以降、ICAOの国際統一基準である「GRF（Global Reporting Format：滑走路表面状態評価・通報方式）」が世界中で導入され、SNOWTAMのフォーマットも大幅に刷新されました。最大の特徴は、滑走路を3分割（進入端・中央部・反対端）したそれぞれのエリアに対して、<strong>「RWYCC（Runway Condition Code：滑走路状態コード）」</strong>と呼ばれる0から6までの7段階の数値が割り当てられる点です。</p>
-                <div class="code-box">RJCC 11300600 19R 5/5/4 100/100/100 02/02/03 WET/WET/COMPACTED SNOW</div>
-                <ul>
-                    <li><strong>6（DRY）</strong>：乾燥状態。通常の制動性能が期待できます。</li>
-                    <li><strong>5（GOOD）</strong>：良好（濡れた滑走路や薄い霜など）。</li>
-                    <li><strong>4（GOOD TO MEDIUM）</strong>：良好〜中程度（圧雪など）。</li>
-                    <li><strong>3（MEDIUM）</strong>：中程度（湿った雪や深い水たまりなど、制動距離が延びる状態）。</li>
-                    <li><strong>2（MEDIUM TO POOR）</strong>：中程度〜不良（深い水やスラッシュでハイドロプレーニングの懸念がある状態）。</li>
-                    <li><strong>1（POOR）</strong>：不良（氷結した滑走路など、ブレーキ効果が著しく低下する状態）。</li>
-                    <li><strong>0（LESS THAN POOR）</strong>：極めて不良（濡れた氷など、原則として離着陸を控えるべき危険な状態）。</li>
-                </ul>
+<h2>2. GRF（Global Reporting Format）とRWYCC</h2>
+<p>かつては国ごとに滑走路状態の評価・通報方法が異なり、摩擦係数の測定値など、航空機の性能計算に直接結びつかない情報が中心でした。これを世界共通の言語に統一したのが、ICAOのGRFです。当初2020年11月5日適用予定でしたが延期され、2021年11月4日から適用されています。GRFでは、訓練を受けた空港運用者が滑走路を長さ方向に3分割し、各区間について汚染物の種類・深さ・覆われている割合を評価し、滑走路状態評価マトリクス（RCAM）に基づいて0から6までの滑走路状態コード（RWYCC）を割り当てます。運航者はそのコードを用いて、自社の航空機性能データから離着陸距離などを計算します。</p>
+<div class="table-wrap"><table>
+<tr><th>RWYCC</th><th>滑走路表面の状態（代表例）</th><th>制動作用の目安</th></tr>
+<tr><td>6</td><td>乾燥（DRY）</td><td>（制動作用の用語は割り当てられない）</td></tr>
+<tr><td>5</td><td>霜、濡れた状態（湿り気または深さ3mm以下の水）、深さ3mm以下のスラッシュ・乾雪・湿雪</td><td>良好（GOOD）</td></tr>
+<tr><td>4</td><td>外気温マイナス15℃以下での圧雪</td><td>良好〜中程度（GOOD TO MEDIUM）</td></tr>
+<tr><td>3</td><td>滑りやすい濡れた状態、深さ3mmを超える乾雪・湿雪、外気温マイナス15℃より高い圧雪</td><td>中程度（MEDIUM）</td></tr>
+<tr><td>2</td><td>深さ3mmを超える滞留水、深さ3mmを超えるスラッシュ</td><td>中程度〜不良（MEDIUM TO POOR）</td></tr>
+<tr><td>1</td><td>氷（ICE）</td><td>不良（POOR）</td></tr>
+<tr><td>0</td><td>濡れた氷、圧雪上の水、氷の上の乾雪・湿雪</td><td>極めて不良（LESS THAN POOR）</td></tr>
+</table></div>
+<p>読み方の要点は三つです。第一に、数値が大きいほど状態が良く、6が乾燥、0が最も危険です。第二に、「深さ3mm」が大きな境目であり、水・スラッシュ・雪は3mm以下ならRWYCC 5、超えると種類に応じて3や2へ下がります。第三に、圧雪は気温で評価が分かれ、マイナス15℃以下なら4、それより暖かいと3になります。なお、RWYCC 6には制動作用の用語が割り当てられていません。「6＝GOOD」ではなく、5がGOODである点は、原稿や解説で混同されやすいところです。また、パイロットからの制動作用報告などに基づいてコードが引き下げられる（ダウングレードされる）ことはありますが、原則として引き上げには制限があります。</p>
+<p>3分割の順序にも注意が必要です。SNOWTAMでは、滑走路番号の小さい側の末端から見た順序で3区間が記載されます。例えば滑走路19R/01Lであれば、19Rではなく01L側から見た順序になります。反対方向から着陸する場合は、報告の3区間を逆順に読み替える必要があります。着陸滑走の後半で制動が悪化するのか、前半で悪いのかは運航上大きな違いであり、方向の読み替えを誤ると判断を誤ります。</p>
 
-                <h2>2. 汚染率（%）と積雪深（mm）の読み方</h2>
-                <p>RWYCCの後ろには、各3分割エリアの「汚染範囲の割合（%）」と「汚染物の深さ（mm）」が続きます。上記の例で「100/100/100」は滑走路の3区間すべてで100%の範囲が覆われていることを示し、「02/02/03」はそれぞれ深さ2mm・2mm・3mmであることを表しています（乾燥時や深さ報告不要時は「NR」と記載されます）。</p>
+<h2>3. SNOWTAM記載例の解読</h2>
+<p>以下は、GRF形式のSNOWTAMの性能計算部分を示す<strong>記載例</strong>です。実在するSNOWTAMではなく、形式の説明のために作成したものです。</p>
+<div class="code-box">SNOWTAM 0123
+RJCC 12300600 01L 5/5/3 100/100/75 NR/NR/06 WET/WET/WET SNOW</div>
+<div class="table-wrap"><table>
+<tr><th>要素</th><th>記載例</th><th>解読</th></tr>
+<tr><td>飛行場</td><td>RJCC</td><td>新千歳空港</td></tr>
+<tr><td>評価日時</td><td>12300600</td><td>12月30日06:00 UTCに評価（月日時分）</td></tr>
+<tr><td>滑走路</td><td>01L</td><td>滑走路番号の小さい側である01L方向から見た3分割の順序で記載</td></tr>
+<tr><td>RWYCC</td><td>5/5/3</td><td>3区間それぞれの滑走路状態コード。3区間目が中程度（MEDIUM）まで低下</td></tr>
+<tr><td>汚染割合</td><td>100/100/75</td><td>各区間が汚染物に覆われている割合（%）</td></tr>
+<tr><td>深さ</td><td>NR/NR/06</td><td>遊離した汚染物の深さ（mm）。報告しない場合はNR。3区間目は湿雪6mm</td></tr>
+<tr><td>状態記述</td><td>WET/WET/WET SNOW</td><td>各区間の表面状態。濡れ／濡れ／湿雪</td></tr>
+</table></div>
+<p>深さの欄は、スラッシュや雪など「遊離した汚染物」の深さを報告するもので、濡れた状態（WET）や圧雪のように深さ報告の対象でない場合は「NR」（Not Reported）と記載されます。したがって「WETなのに深さ2mm」のような記載は、形式として不整合です。また、汚染割合は、各区間のうち汚染物に覆われている割合を示します。割合が小さい場合でも、コード自体は区間全体の評価として扱われるため、割合とコードの両方を見る必要があります。</p>
+<p>性能計算部分の後ろには、状況認識部分が続くことがあります。そこには、吹きだまり（DRIFTING SNOW）、雪堤（SNOW BANK）、誘導路やエプロンの状態、滑走路の除雪幅の減少などが平文で記載されます。離着陸性能に直接使うのは前半ですが、地上走行の安全には後半も重要です。</p>
 
-                <h2>3. 空港のICAOコード検索で冬季の運航情報をまとめて確認</h2>
-                <p>冬季のフライトや空港ウォッチングでは、通常の滑走路閉鎖や除雪作業のNOTAMとあわせて、対象空港の最新の運航制限を確認することが重要です。「NOTAM MAP View（NOTAM Map）」で新千歳（RJCC）や青森（RJSA）、秋田（RJSK）などのICAOコードを検索すれば、空港周辺の最新NOTAM一覧と地図上の影響範囲を素早くチェックできます。</p>
+<h2>4. 冬季運航への影響</h2>
+<p>RWYCCが下がるほど、制動距離は延び、方向制御も難しくなります。運航者は、到着時の滑走路状態を前提に着陸距離を計算し、必要な距離が確保できない場合は、搭載量の調整、代替空港へのダイバート、除雪・防除氷作業の完了待ちなどを検討します。離陸についても、汚染滑走路では加速が悪化し、離陸中止時の停止距離も延びるため、性能計算の前提が変わります。コード0の状態では、原則として運航を控えるべき極めて危険な状態と理解してください。</p>
+<p>また、滑走路状態は気象と一体で変化します。降雪が続けば除雪直後でも再び積もり、気温が0℃付近では雪が湿って滑りやすくなります。METAR・TAFで降雪や気温の推移を見ながら、最新のSNOWTAMとATISで現在の状態を確認する、という組み合わせが冬季運航の基本です。気象情報とNOTAMの使い分けについては、<a href="https://www.majosystem.com/article-weather.html">METAR・TAFとNOTAMの違い</a>も参照してください。</p>
 
-                <div class="cta-box">
-                    <div style="font-weight: bold; color: #fff;">寒冷地空港のICAOコードで最新NOTAMを検索</div>
-                    <p style="font-size: 13px; margin: 8px 0;">RJCC（新千歳）やRJOO・RJTTなど、複数の空港コードをスペース区切りで同時検索できます。</p>
-                    <a href="https://www.majosystem.com/" class="cta-btn">NOTAM MAP View を開く</a>
-                </div>
+<h2>5. 地図と検索での確認手順</h2>
+<p>SNOWTAMそのものは数値コードの報告であり、地図上に範囲が描かれる性質の情報ではありません。一方で、冬季の空港では滑走路閉鎖、除雪作業、誘導路制限などのNOTAMが併せて発出され、それらは地図で確認できます。空港のICAOコードで検索し、キーワードで絞り込むのが実務的な手順です。</p>
+<ol>
+<li>検索欄に空港のICAOコード（例：RJCC）を入力して検索する。複数の空港を比べる場合はコードを書き換えて繰り返す</li>
+<li>Filterスイッチをオンにし、キーワード欄に「SNOW」と入力する。「SNOWTAM」「RWY」「CLSD」なども併せて試す</li>
+<li>滑走路閉鎖や除雪に関するNOTAMの有効期間と対象滑走路を確認する</li>
+<li>SNOWTAMの評価日時を確認し、古い報告で判断していないか確かめる。状態が変われば新しい報告に置き換わる</li>
+<li>日付フィルターで運航予定日に有効なNOTAMに絞り込み、時刻はUTC表記であることに注意する</li>
+</ol>
+<p>下のボタンからは、RJCCを検索し「SNOW」で絞り込んだ状態の地図を直接開けます。青森（RJSA）や秋田（RJSK）など別の空港を調べたい場合は、開いた地図の検索欄でコードを書き換えてください。</p>
+<div class="cta-box"><div style="font-weight: bold; color: #fff;">冬季空港のNOTAMを地図で確認する</div><p style="font-size: 13px; margin: 8px 0;">RJCC（新千歳）のNOTAMを「SNOW」キーワードで絞り込んだ状態で開きます。</p><a href="https://www.majosystem.com/?icao=RJCC&amp;keyword=SNOW&amp;filter=1" class="cta-btn">絞り込み済みの地図を開く</a></div>
+<div class="note-box"><strong>このツールの限界について：</strong>NOTAM MAP Viewは、公開されているNOTAM情報を地図表示する学習・状況把握用のツールです。滑走路状態は刻々と変化するため、性能計算や運航判断には、空港運用者が発行する最新の滑走路状態報告、ATIS、および各国の航空情報機関による公式ブリーフィングを必ず使用してください。</div>
 
-                <div class="all-columns-box">
-                    <h3>📖 航空情報・NOTAM解説コラム一覧（全13記事）</h3>
-                    <ul class="column-grid">
-                        <li><a href="https://www.majosystem.com/article-notam.html">📖 【コラム】初心者向け NOTAMの基礎知識と読み方</a></li>
-                        <li><a href="https://www.majosystem.com/article-icao.html">📖 【コラム】ICAOコードとは？空港を識別する4文字の秘密</a></li>
-                        <li><a href="https://www.majosystem.com/article-swim.html">📖 【コラム】AIS JapanからSWIMへ！日本の航空情報システムの進化</a></li>
-                        <li><a href="https://www.majosystem.com/article-fir.html">📖 【コラム】FIR（飛行情報区）とは？空の境界線と広域NOTAMの読み解き方</a></li>
-                        <li><a href="https://www.majosystem.com/article-drone.html">📖 【コラム】ドローンの法律改正（イエローゾーン1000m）とNOTAM表記</a></li>
-                        <li><a href="https://www.majosystem.com/article-military.html">📖 【コラム】民間と軍事で違う？特殊なNOTAMと空域制限</a></li>
-                        <li><a href="https://www.majosystem.com/article-weather.html">📖 【コラム】METAR・TAF（気象）とNOTAMの違いと組み合わせ方</a></li>
-                        <li><a href="https://www.majosystem.com/article-faa.html">📖 【コラム】海外のNOTAMはどう違う？FAAフォーマットの落とし穴</a></li>
-                        <li><a href="https://www.majosystem.com/article-qcode.html">📖 【コラム】Qコード（Q-Code）とは？NOTAMの5文字の暗号を解読する方法</a></li>
-                        <li><a href="https://www.majosystem.com/article-tfr.html">📖 【コラム】TFR（一時飛行制限空域）とは？VIP移動やイベント時の空域規制</a></li>
-                        <li><a href="https://www.majosystem.com/article-airspace.html">📖 【コラム】NOTAMの高度表記（FL・AMSL・AGL）と空域クラス（Class A〜G）</a></li>
-                        <li><a href="https://www.majosystem.com/article-gps-jamming.html">📖 【コラム】GNSS・GPS妨害（ジャミング・スプーフィング）NOTAMの読み方</a></li>
-                        <li><a href="https://www.majosystem.com/article-snowtam.html" class="current-article">📖 【コラム】SNOWTAM（スノーナム）とは？冬季の滑走路状態（RWYCC・GRF）（閲覧中）</a></li>
-                    </ul>
-                </div>
-            </div>
+<h2>6. よくある質問</h2>
+<h3>Q. RWYCC 6は「GOOD」ですか？</h3>
+<p>いいえ。6は乾燥を表し、制動作用の用語は割り当てられていません。GOODは5です。数値と用語の対応をずらして覚えないよう注意してください。</p>
+<h3>Q. SNOWTAMは雪の季節だけ発行されますか？</h3>
+<p>現在の定義には霜や滞留水も含まれるため、雪のない地域・季節でも発行され得ます。名称に引きずられず、対象は「滑走路表面の危険な状態」と理解してください。</p>
+<h3>Q. 3区間の順序は着陸方向で変わりますか？</h3>
+<p>報告の記載順序は滑走路番号の小さい側から見た順序で固定です。反対方向から着陸する場合は、3区間を逆順に読み替えてください。</p>
+<h3>Q. 深さの「NR」はどういう意味ですか？</h3>
+<p>Not Reported、すなわち深さを報告していないという意味です。濡れた状態や圧雪など、遊離した汚染物の深さ報告の対象でない場合に使われます。「深さゼロ」とは異なります。</p>
+<h3>Q. SNOWTAMとMETARの滑走路状態はどう違いますか？</h3>
+<p>GRF導入に伴い、滑走路状態は気象情報ではなく飛行場情報として、SNOWTAMやATISで伝えられる整理になりました。気象はMETAR・TAF、滑走路状態はSNOWTAM、と役割を分けて確認してください。</p>
+<h3>Q. コードが区間ごとに違う場合、どの値で性能計算しますか？</h3>
+<p>運航者の手順と航空機性能データに従います。一般に、最も悪い区間や着陸滑走で使う区間の状態が制約になるため、3区間すべてを確認することが前提です。</p>
 
-            <div id="content-en" style="display: none;">
-                <p>During winter operations at cold-climate airports, a specialized NOTAM format called SNOWTAM notifies flight crews of runway surface contamination caused by snow, ice, slush, or standing water. Understanding SNOWTAM reports is critical for calculating takeoff and landing performance.</p>
+<h2>出典・参考情報</h2>
+<ul>
+<li><a href="https://www.icao.int/sites/default/files/APAC/Meetings/2020/2020%20AAITF15/3-Working%20Papers/WP15%20SNOWTAM%20Guidance.pdf" target="_blank" rel="noopener">ICAO: SNOWTAM Guidance (AAITF/15-WP/15)</a>（GRFに伴うSNOWTAM形式変更と定義）</li>
+<li><a href="https://www.icao.int/sites/default/files/sp-files/safety/Documents/ICAO_SR_2022.pdf" target="_blank" rel="noopener">ICAO Safety Report 2022</a>（GRFの適用日2021年11月4日とRCRの伝達方法）</li>
+<li><a href="https://www.mlit.go.jp/koku/content/001978778.pdf" target="_blank" rel="noopener">国土交通省航空局：SWIMによる情報サービス提供開始のお知らせ</a>（AIS JAPANからSWIMへの移行）</li>
+<li><a href="https://www.faa.gov/air_traffic/publications/atpubs/Notam_html/appendix_b.html" target="_blank" rel="noopener">FAA: International NOTAM (Q) Codes</a>（Qコード解読表）</li>
+</ul>
 
-                <h2>1. ICAO Global Reporting Format (GRF) and RWYCC</h2>
-                <p>Under the ICAO Global Reporting Format (GRF), runways are divided into thirds (touchdown, midpoint, and rollout zones), with each third assigned a Runway Condition Code (RWYCC) ranging from 6 down to 0:</p>
-                <div class="code-box">RJCC 11300600 19R 5/5/4 100/100/100 02/02/03 WET/WET/COMPACTED SNOW</div>
-                <ul>
-                    <li><strong>6 (DRY)</strong>: Dry surface with normal braking action.</li>
-                    <li><strong>5 (GOOD)</strong>: Wet runway or thin frost with good braking performance.</li>
-                    <li><strong>4 (GOOD TO MEDIUM)</strong>: Compacted snow below -15°C or equivalent conditions.</li>
-                    <li><strong>3 (MEDIUM)</strong>: Wet snow or slush requiring increased stopping distance.</li>
-                    <li><strong>2 (MEDIUM TO POOR)</strong>: Standing water or deeper slush posing hydroplaning risks.</li>
-                    <li><strong>1 (POOR)</strong>: Ice-covered runway with severely degraded braking action.</li>
-                    <li><strong>0 (LESS THAN POOR)</strong>: Wet ice or extremely slippery surfaces unsafe for normal operations.</li>
-                </ul>
-
-                <h2>2. Coverage Percentage and Contaminant Depth</h2>
-                <p>Following the RWYCC triplet, the report lists coverage percentages for each runway third (e.g., 100/100/100) and contaminant depth in millimeters (e.g., 02/02/03, or "NR" when not reported).</p>
-
-                <h2>3. Checking Winter Airport NOTAMs on NOTAM MAP View</h2>
-                <p>In NOTAM MAP View, you can enter multiple airport ICAO codes separated by spaces (such as RJCC, RJAA, and RJTT) to review active runway closures, snow-clearing notices, and surrounding airspace restrictions in one place.</p>
-
-                <div class="cta-box">
-                    <div style="font-weight: bold; color: #fff;">Search Multiple Airport ICAO Codes Simultaneously</div>
-                    <p style="font-size: 13px; margin: 8px 0;">Enter space-separated ICAO codes in NOTAM MAP View to inspect active notices and map overlays.</p>
-                    <a href="https://www.majosystem.com/?lang=en" class="cta-btn">Open NOTAM MAP View</a>
-                </div>
-
-                <div class="all-columns-box">
-                    <h3>📖 All 13 Aviation &amp; NOTAM Guides</h3>
-                    <ul class="column-grid">
-                        <li><a href="https://www.majosystem.com/article-notam.html?lang=en">📖 [Guide] NOTAM Basics &amp; How to Read</a></li>
-                        <li><a href="https://www.majosystem.com/article-icao.html?lang=en">📖 [Guide] What is an ICAO Code?</a></li>
-                        <li><a href="https://www.majosystem.com/article-swim.html?lang=en">📖 [Guide] Evolution of Japan Aeronautical Info: AIS Japan to SWIM</a></li>
-                        <li><a href="https://www.majosystem.com/article-fir.html?lang=en">📖 [Guide] What is a FIR? Understanding Flight Information Regions</a></li>
-                        <li><a href="https://www.majosystem.com/article-drone.html?lang=en">📖 [Guide] Drone Law Updates (1000m Yellow Zone) &amp; NOTAM Terminology</a></li>
-                        <li><a href="https://www.majosystem.com/article-military.html?lang=en">📖 [Guide] Civil vs. Military NOTAMs</a></li>
-                        <li><a href="https://www.majosystem.com/article-weather.html?lang=en">📖 [Guide] METAR/TAF vs NOTAMs</a></li>
-                        <li><a href="https://www.majosystem.com/article-faa.html?lang=en">📖 [Guide] FAA vs ICAO NOTAMs</a></li>
-                        <li><a href="https://www.majosystem.com/article-qcode.html?lang=en">📖 [Guide] What is a NOTAM Q-Code? Decoding the 5-Letter Code</a></li>
-                        <li><a href="https://www.majosystem.com/article-tfr.html?lang=en">📖 [Guide] What is a TFR (Temporary Flight Restriction)?</a></li>
-                        <li><a href="https://www.majosystem.com/article-airspace.html?lang=en">📖 [Guide] NOTAM Altitudes (FL, AMSL, AGL) &amp; Airspace Classes A–G</a></li>
-                        <li><a href="https://www.majosystem.com/article-gps-jamming.html?lang=en">📖 [Guide] Reading GNSS/GPS Jamming &amp; Spoofing NOTAMs</a></li>
-                        <li><a href="https://www.majosystem.com/article-snowtam.html?lang=en" class="current-article">📖 [Guide] What is a SNOWTAM? Runway Condition Codes (RWYCC) (Current)</a></li>
-                    </ul>
-                </div>
-            </div>
-        </article>
-    </div>
-
-    <footer>
-        <div class="footer-links">
-            <a href="https://www.majosystem.com/" id="footer-home">🗺️ NOTAM MAP View (トップ)</a>
-            <a href="https://www.majosystem.com/about.html" id="footer-about">ℹ️ About &amp; Guide (概要・使い方)</a>
-            <a href="https://www.majosystem.com/privacy.html" id="footer-privacy">🛡️ Privacy Policy (プライバシーポリシー)</a>
-            <a href="https://www.majosystem.com/contact.html" id="footer-contact">✉️ Contact Us (お問い合わせ)</a>
-        </div>
-        <div>&copy; 2026 NOTAM MAP View. All rights reserved.</div>
-    </footer>
-
-    <!-- 🌟 共通ナビゲーション＆全コラム一覧モーダル -->
-    <div id="menu-modal" class="overlay">
-        <div class="modal-content">
-            <div class="modal-header" id="menu-header-title">共通ナビゲーション / 全13コラム一覧</div>
-            <div class="modal-body">
-                <a href="https://www.majosystem.com/" class="nav-link" id="menu-home">🗺️ NOTAM MAP View トップページ (Map Home)</a>
-                <a href="https://www.majosystem.com/about.html" class="nav-link" id="menu-about">ℹ️ About &amp; Guide (概要・使い方)</a>
-                <a href="https://www.majosystem.com/privacy.html" class="nav-link" id="menu-privacy">🛡️ Privacy Policy (プライバシーポリシー)</a>
-                <a href="https://www.majosystem.com/contact.html" class="nav-link" id="menu-contact">✉️ Contact Us (お問い合わせ)</a>
-                <hr style="border: 0; border-top: 1px solid #444; margin: 4px 0; width: 100%;">
-                <a href="https://www.majosystem.com/article-notam.html" class="nav-link" id="menu-notam">📖 【コラム】初心者向け NOTAMの基礎知識と読み方</a>
-                <a href="https://www.majosystem.com/article-icao.html" class="nav-link" id="menu-icao">📖 【コラム】ICAOコードとは？空港を識別する4文字の秘密</a>
-                <a href="https://www.majosystem.com/article-swim.html" class="nav-link" id="menu-swim">📖 【コラム】AIS JapanからSWIMへ！日本の航空情報システムの進化</a>
-                <a href="https://www.majosystem.com/article-fir.html" class="nav-link" id="menu-fir">📖 【コラム】FIR（飛行情報区）とは？空の境界線と広域NOTAMの読み解き方</a>
-                <a href="https://www.majosystem.com/article-drone.html" class="nav-link" id="menu-drone">📖 【コラム】ドローンの法律改正（イエローゾーン1000m）とNOTAM表記</a>
-                <a href="https://www.majosystem.com/article-military.html" class="nav-link" id="menu-military">📖 【コラム】民間と軍事で違う？特殊なNOTAMと空域制限</a>
-                <a href="https://www.majosystem.com/article-weather.html" class="nav-link" id="menu-weather">📖 【コラム】METAR・TAF（気象）とNOTAMの違いと組み合わせ方</a>
-                <a href="https://www.majosystem.com/article-faa.html" class="nav-link" id="menu-faa">📖 【コラム】海外のNOTAMはどう違う？FAAフォーマットの落とし穴</a>
-                <a href="https://www.majosystem.com/article-qcode.html" class="nav-link" id="menu-qcode">📖 【コラム】Qコード（Q-Code）とは？NOTAMの5文字の暗号を解読する方法</a>
-                <a href="https://www.majosystem.com/article-tfr.html" class="nav-link" id="menu-tfr">📖 【コラム】TFR（一時飛行制限空域）とは？VIP移動やイベント時の空域規制</a>
-                <a href="https://www.majosystem.com/article-airspace.html" class="nav-link" id="menu-airspace">📖 【コラム】NOTAMの高度表記（FL・AMSL・AGL）と空域クラス（Class A〜G）</a>
-                <a href="https://www.majosystem.com/article-gps-jamming.html" class="nav-link" id="menu-gps-jamming">📖 【コラム】GNSS・GPS妨害（ジャミング・スプーフィング）NOTAMの読み方</a>
-                <a href="https://www.majosystem.com/article-snowtam.html" class="nav-link" id="menu-snowtam">📖 【コラム】SNOWTAM（スノーナム）とは？冬季の滑走路状態（RWYCC・GRF）</a>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="modal-btn" id="menu-close-btn" onclick="closeMenuModal()">閉じる</button>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        function openMenuModal() { document.getElementById('menu-modal').style.display = 'flex'; }
-        function closeMenuModal() { document.getElementById('menu-modal').style.display = 'none'; }
-
-        const params = new URLSearchParams(window.location.search);
-        const lang = (params.get('lang') || '').toLowerCase();
-        const isJa = lang === 'en' ? false : (lang === 'ja' ? true : (navigator.language || '').toLowerCase().startsWith('ja'));
-        document.documentElement.lang = isJa ? 'ja' : 'en';
-
-        if (!isJa) {
-            document.title = 'What is a SNOWTAM? How to Read Runway Condition Codes (RWYCC & GRF) | NOTAM MAP View';
-            document.getElementById('page-h1').innerText = 'What is a SNOWTAM? How to Read Runway Condition Codes (RWYCC & GRF)';
-            document.getElementById('content-ja').style.display = 'none';
-            document.getElementById('content-en').style.display = 'block';
-
-            document.getElementById('header-brand-link').href = 'https://www.majosystem.com/?lang=en';
-            document.getElementById('top-nav-home').innerText = '🗺️ Map Home';
-            document.getElementById('top-nav-home').href = 'https://www.majosystem.com/?lang=en';
-            document.getElementById('top-nav-about').innerText = 'ℹ️ About & Guide';
-            document.getElementById('top-nav-about').href = 'https://www.majosystem.com/about.html?lang=en';
-            document.getElementById('top-nav-columns').innerText = '📖 All 13 Guides ▾';
-            document.getElementById('top-nav-privacy').innerText = '🛡️ Privacy Policy';
-            document.getElementById('top-nav-privacy').href = 'https://www.majosystem.com/privacy.html?lang=en';
-            document.getElementById('top-nav-contact').innerText = '✉️ Contact';
-            document.getElementById('top-nav-contact').href = 'https://www.majosystem.com/contact.html?lang=en';
-            document.getElementById('menu-btn-el').innerText = 'Menu / Guides';
-
-            document.getElementById('footer-home').innerText = '🗺️ NOTAM MAP View (Map Home)';
-            document.getElementById('footer-home').href = 'https://www.majosystem.com/?lang=en';
-            document.getElementById('footer-about').innerText = 'ℹ️ About & Guide';
-            document.getElementById('footer-about').href = 'https://www.majosystem.com/about.html?lang=en';
-            document.getElementById('footer-privacy').innerText = '🛡️ Privacy Policy';
-            document.getElementById('footer-privacy').href = 'https://www.majosystem.com/privacy.html?lang=en';
-            document.getElementById('footer-contact').innerText = '✉️ Contact Us';
-            document.getElementById('footer-contact').href = 'https://www.majosystem.com/contact.html?lang=en';
-
-            document.getElementById('menu-header-title').innerText = 'Navigation & All 13 Aviation Guides';
-            document.getElementById('menu-close-btn').innerText = 'Close';
-            document.getElementById('menu-home').innerHTML = '🗺️ NOTAM MAP View Map Home';
-            document.getElementById('menu-home').href = 'https://www.majosystem.com/?lang=en';
-            document.getElementById('menu-about').innerHTML = 'ℹ️ About &amp; Guide';
-            document.getElementById('menu-about').href = 'https://www.majosystem.com/about.html?lang=en';
-            document.getElementById('menu-privacy').innerHTML = '🛡️ Privacy Policy';
-            document.getElementById('menu-privacy').href = 'https://www.majosystem.com/privacy.html?lang=en';
-            document.getElementById('menu-contact').innerHTML = '✉️ Contact Us';
-            document.getElementById('menu-contact').href = 'https://www.majosystem.com/contact.html?lang=en';
-
-            document.getElementById('menu-notam').innerHTML = '📖 [Guide] NOTAM Basics &amp; How to Read';
-            document.getElementById('menu-notam').href = 'https://www.majosystem.com/article-notam.html?lang=en';
-            document.getElementById('menu-icao').innerHTML = '📖 [Guide] What is an ICAO Code?';
-            document.getElementById('menu-icao').href = 'https://www.majosystem.com/article-icao.html?lang=en';
-            document.getElementById('menu-swim').innerHTML = '📖 [Guide] Evolution of Japan Aeronautical Info: AIS Japan to SWIM';
-            document.getElementById('menu-swim').href = 'https://www.majosystem.com/article-swim.html?lang=en';
-            document.getElementById('menu-fir').innerHTML = '📖 [Guide] What is a FIR? Understanding Flight Information Regions';
-            document.getElementById('menu-fir').href = 'https://www.majosystem.com/article-fir.html?lang=en';
-            document.getElementById('menu-drone').innerHTML = '📖 [Guide] Drone Law Updates (1000m Yellow Zone) &amp; NOTAM Terminology';
-            document.getElementById('menu-drone').href = 'https://www.majosystem.com/article-drone.html?lang=en';
-            document.getElementById('menu-military').innerHTML = '📖 [Guide] Civil vs. Military NOTAMs';
-            document.getElementById('menu-military').href = 'https://www.majosystem.com/article-military.html?lang=en';
-            document.getElementById('menu-weather').innerHTML = '📖 [Guide] METAR/TAF vs NOTAMs';
-            document.getElementById('menu-weather').href = 'https://www.majosystem.com/article-weather.html?lang=en';
-            document.getElementById('menu-faa').innerHTML = '📖 [Guide] FAA vs ICAO NOTAMs';
-            document.getElementById('menu-faa').href = 'https://www.majosystem.com/article-faa.html?lang=en';
-            document.getElementById('menu-qcode').innerHTML = '📖 [Guide] What is a NOTAM Q-Code? Decoding the 5-Letter Code';
-            document.getElementById('menu-qcode').href = 'https://www.majosystem.com/article-qcode.html?lang=en';
-            document.getElementById('menu-tfr').innerHTML = '📖 [Guide] What is a TFR (Temporary Flight Restriction)?';
-            document.getElementById('menu-tfr').href = 'https://www.majosystem.com/article-tfr.html?lang=en';
-            document.getElementById('menu-airspace').innerHTML = '📖 [Guide] NOTAM Altitudes (FL, AMSL, AGL) &amp; Airspace Classes A–G';
-            document.getElementById('menu-airspace').href = 'https://www.majosystem.com/article-airspace.html?lang=en';
-            document.getElementById('menu-gps-jamming').innerHTML = '📖 [Guide] Reading GNSS/GPS Jamming &amp; Spoofing NOTAMs';
-            document.getElementById('menu-gps-jamming').href = 'https://www.majosystem.com/article-gps-jamming.html?lang=en';
-            document.getElementById('menu-snowtam').innerHTML = '📖 [Guide] What is a SNOWTAM? Runway Condition Codes (RWYCC)';
-            document.getElementById('menu-snowtam').href = 'https://www.majosystem.com/article-snowtam.html?lang=en';
-        }
-    </script>
+<div class="related-box"><h2>関連記事</h2><ul class="column-grid"><li><a href="https://www.majosystem.com/article-notam.html">📖 初心者向け NOTAMの基礎知識と読み方</a></li><li><a href="https://www.majosystem.com/article-weather.html">📖 METAR・TAF（気象）とNOTAMの違いと組み合わせ方</a></li><li><a href="https://www.majosystem.com/article-qcode.html">📖 Qコード（Q-Code）とは？NOTAMの5文字の暗号を解読する方法</a></li><li><a href="https://www.majosystem.com/article-tfr.html">📖 TFR（一時飛行制限空域）とは？VIP移動やイベント時の空域規制</a></li></ul></div>
+</article></div>
+<footer><div class="footer-links"><a href="https://www.majosystem.com/">🗺️ NOTAM MAP View（トップ）</a><a href="https://www.majosystem.com/about.html">ℹ️ 概要・使い方</a><a href="https://www.majosystem.com/privacy.html">🛡️ プライバシーポリシー</a><a href="https://www.majosystem.com/contact.html">✉️ お問い合わせ</a></div><div>&copy; 2026 NOTAM MAP View. All rights reserved.</div></footer>
 </body>
 </html>

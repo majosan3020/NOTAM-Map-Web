@@ -1,325 +1,233 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>次世代航空ネットワーク SWIM | NOTAM MAP View</title>
-    <link rel="canonical" href="https://www.majosystem.com/article-swim.html" />
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9711360644462159" crossorigin="anonymous"></script>
-    <link rel="icon" href="/icon.png" type="image/png" sizes="any">
-    <link rel="apple-touch-icon" href="/icon.png">
-    <meta name="description" content="次世代航空情報ネットワーク SWIM（System Wide Information Management）の仕組み、従来のAFTNとの違い、AIXM・IWXXM・FIXMによるAPI連携とNOTAMのデジタル化を解説します。">
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": "次世代の航空情報ネットワーク「SWIM」が変える空の未来とデジタル化",
-      "author": { "@type": "Organization", "name": "NOTAM MAP View" },
-      "publisher": { "@type": "Organization", "name": "majo system", "url": "https://www.majosystem.com/" },
-      "mainEntityOfPage": "https://www.majosystem.com/article-swim.html"
-    }
-    </script>
-    <style>
-        :root { --bg-color: #121212; --surface-color: #1e1e1e; --surface-variant: #2a2a2a; --primary-color: #d0bcff; --primary-dark: #381e72; --text-main: #ffffff; --text-sub: #dddddd; --orange-accent: #ff9800; }
-        body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: var(--bg-color); color: var(--text-main); line-height: 1.8; }
-
-        /* 🌟 共通ヘッダー＆ナビゲーション */
-        .header { background-color: var(--surface-color); padding: 10px 16px; border-bottom: 1px solid #333; display: flex; justify-content: space-between; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 1000; }
-        .brand-link { display: flex; align-items: center; gap: 10px; color: var(--primary-color); text-decoration: none; font-weight: bold; font-size: 16px; flex-shrink: 0; }
-        .brand-link img { width: 28px; height: 28px; border-radius: 6px; }
-        .top-common-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-        .top-common-nav a, .top-common-nav button { background: none; border: none; color: #aaaaaa; text-decoration: none; font-size: 12px; font-weight: bold; padding: 6px 10px; border-radius: 6px; cursor: pointer; font-family: inherit; transition: color 0.2s, background-color 0.2s; white-space: nowrap; }
-        .top-common-nav a:hover, .top-common-nav button:hover { color: var(--primary-color); background-color: var(--surface-variant); }
-        .menu-btn { background-color: var(--surface-variant); color: var(--text-main); border: 1px solid #444; padding: 6px 12px; border-radius: 16px; font-size: 13px; font-weight: bold; cursor: pointer; flex-shrink: 0; }
-        .menu-btn:hover { background-color: #333; border-color: var(--primary-color); color: var(--primary-color); }
-        @media (max-width: 820px) { .top-common-nav { display: none; } }
-
-        .container { max-width: 820px; margin: 0 auto; padding: 28px 20px 60px; }
-        .article-card { background-color: var(--surface-color); border: 1px solid #333; border-radius: 12px; padding: 28px; }
-        h1, .article-main-title { color: var(--primary-color); font-size: 24px; font-weight: bold; border-bottom: 2px solid #333; padding-bottom: 12px; margin-top: 0; margin-bottom: 28px; line-height: 1.4; }
-        h2:not(.article-main-title) { color: var(--orange-accent); font-size: 19px; margin-top: 36px; margin-bottom: 16px; border-left: 4px solid var(--orange-accent); padding-left: 12px; }
-        p { color: var(--text-sub); font-size: 16px; margin-bottom: 20px; letter-spacing: 0.03em; }
-        a { color: var(--orange-accent); text-decoration: none; }
-        a:hover { text-decoration: underline; }
-        .back-btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 24px; background-color: var(--primary-color); border: none; border-radius: 24px; text-decoration: none; color: var(--primary-dark); font-weight: bold; transition: opacity 0.2s; }
-        .back-btn:hover { opacity: 0.9; text-decoration: none; }
-        ul, ol { color: var(--text-sub); font-size: 16px; margin-bottom: 24px; line-height: 1.8; }
-        li { margin-bottom: 10px; }
-        .lang-switch { text-align: right; margin-bottom: 16px; }
-        .lang-switch button { background: var(--surface-color); color: var(--text-main); border: 1px solid #555; padding: 6px 12px; border-radius: 4px; cursor: pointer; margin-left: 8px; font-size: 13px; transition: all 0.2s; }
-        .lang-switch button:hover, .lang-switch button.active { background: var(--primary-color); color: #000; border-color: var(--primary-color); font-weight: bold; }
-
-        /* 🌟 記事下部の全コラム一覧・共通フッター */
-        .all-columns-box { margin-top: 40px; padding-top: 24px; border-top: 1px solid #333; }
-        .all-columns-box h3 { color: var(--primary-color); font-size: 16px; margin-top: 0; margin-bottom: 12px; }
-        .column-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr; gap: 8px; }
-        .column-grid a { display: block; padding: 10px 14px; background-color: #161616; border: 1px solid #333; border-radius: 8px; color: var(--orange-accent); text-decoration: none; font-size: 13px; font-weight: bold; transition: background-color 0.2s, border-color 0.2s; }
-        .column-grid a:hover { background-color: var(--surface-variant); border-color: var(--primary-color); text-decoration: none; }
-        .column-grid a.current-article { border-color: var(--primary-color); color: var(--primary-color); background-color: #231d33; }
-
-        .footer { text-align: center; padding: 24px 20px; color: #888; font-size: 13px; border-top: 1px solid #333; background-color: var(--surface-color); }
-        .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-bottom: 12px; }
-        .footer-links a { color: var(--text-sub); text-decoration: none; font-weight: bold; }
-        .footer-links a:hover { color: var(--primary-color); }
-
-        /* 🌟 全コラム一覧モーダル */
-        .overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.8); display: none; justify-content: center; align-items: center; z-index: 4000; }
-        .modal-content { background-color: var(--surface-variant); width: 88%; max-width: 560px; max-height: 82vh; border-radius: 16px; display: flex; flex-direction: column; box-shadow: 0 10px 25px rgba(0,0,0,0.8); overflow: hidden; }
-        .modal-header { padding: 18px 20px 12px; font-size: 18px; font-weight: bold; color: var(--primary-color); border-bottom: 1px solid #444; }
-        .modal-body { padding: 16px 20px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 10px; }
-        .nav-link { display: flex; align-items: center; padding: 12px 14px; background-color: var(--surface-color); color: var(--text-main); text-decoration: none; border-radius: 8px; border: 1px solid #444; font-size: 14px; font-weight: bold; }
-        .nav-link:hover { background-color: #333; border-color: var(--primary-color); color: var(--primary-color); text-decoration: none; }
-        .modal-footer { padding: 10px 20px 16px; display: flex; justify-content: flex-end; }
-        .modal-btn { background: none; border: none; color: var(--primary-color); font-size: 15px; font-weight: bold; cursor: pointer; padding: 8px 16px; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SWIMとは？AISからAIMへ、日本の航空情報共有基盤とデジタルNOTAMの仕組み｜NOTAM MAP View</title>
+<meta name="description" content="SWIM（System-Wide Information Management）の概念とICAOでの位置づけ、AISからAIMへの移行、日本で2025年に運用開始した航空情報共有基盤とAIS Japanからの移行、AIXMによるデジタルNOTAMとの関係を解説します。">
+<link rel="canonical" href="https://www.majosystem.com/article-swim.html">
+<link rel="alternate" hreflang="ja" href="https://www.majosystem.com/article-swim.html">
+<link rel="alternate" hreflang="en" href="https://www.majosystem.com/en/article-swim.html">
+<link rel="alternate" hreflang="x-default" href="https://www.majosystem.com/article-swim.html">
+<link rel="icon" href="/icon.png" type="image/png" sizes="any">
+<link rel="apple-touch-icon" href="/icon.png">
+<meta property="og:title" content="SWIMとは？AISからAIMへ、日本の航空情報共有基盤とデジタルNOTAMの仕組み">
+<meta property="og:description" content="SWIMの概念、AISからAIMへの移行、日本の航空情報共有基盤とデジタルNOTAMの関係を解説します。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.majosystem.com/article-swim.html">
+<meta property="og:image" content="https://www.majosystem.com/icon.png">
+<meta property="og:locale" content="ja_JP">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9711360644462159" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "SWIMとは？AISからAIMへ、日本の航空情報共有基盤とデジタルNOTAMの仕組み",
+ "description": "SWIM（System-Wide Information Management）の概念とICAOでの位置づけ、AISからAIMへの移行、日本で2025年に運用開始した航空情報共有基盤とAIS Japanからの移行、AIXMによるデジタルNOTAMとの関係を解説します。",
+ "author": {
+  "@type": "Person",
+  "name": "Majo"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "majosystem",
+  "url": "https://www.majosystem.com/"
+ },
+ "datePublished": "2026-12-10",
+ "dateModified": "2026-12-20",
+ "image": "https://www.majosystem.com/icon.png",
+ "inLanguage": "ja",
+ "mainEntityOfPage": "https://www.majosystem.com/article-swim.html"
+}
+</script>
+<style>
+:root { --bg-color: #121212; --surface-color: #1e1e1e; --surface-variant: #2a2a2a; --primary-color: #d0bcff; --primary-dark: #381e72; --text-main: #ffffff; --text-sub: #cccccc; --orange-accent: #ff9800;}
+body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--bg-color); color: var(--text-main); line-height: 1.8;}
+header { background-color: var(--surface-color); padding: 10px 16px; border-bottom: 1px solid #333; display: flex; justify-content: space-between; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 1000;}
+.brand-link { display: flex; align-items: center; gap: 8px; color: var(--primary-color); text-decoration: none; font-weight: bold; font-size: 16px; flex-shrink: 0;}
+.brand-link img { width: 28px; height: 28px; border-radius: 6px;}
+.header-right { display: flex; align-items: center; gap: 8px;}
+.top-common-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap;}
+.top-common-nav a { color: #aaaaaa; text-decoration: none; font-size: 12px; font-weight: bold; padding: 6px 10px; border-radius: 6px; white-space: nowrap;}
+.top-common-nav a:hover { color: var(--primary-color); background-color: var(--surface-variant);}
+.lang-link { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 12px; border: 1px solid #444; border-radius: 16px; background-color: var(--surface-variant); color: var(--text-main); font-size: 13px; font-weight: bold; text-decoration: none; white-space: nowrap; flex-shrink: 0;}
+.lang-link:hover { border-color: var(--primary-color); color: var(--primary-color);}
+@media (max-width: 820px) {.top-common-nav { display: none;}}
+.container { max-width: 820px; margin: 28px auto; padding: 0 20px 60px;}
+.article-card { background-color: var(--surface-color); border: 1px solid #333; border-radius: 12px; padding: 28px;}
+@media (max-width: 560px) {.article-card { padding: 20px 16px;}}
+h1 { color: var(--primary-color); font-size: 24px; margin-top: 0; border-bottom: 2px solid #333; padding-bottom: 12px;}
+h2 { color: #ffffff; font-size: 18px; margin-top: 32px; border-left: 4px solid var(--orange-accent); padding-left: 10px;}
+h3 { color: var(--primary-color); font-size: 15px; margin-top: 22px;}
+p { color: var(--text-sub); margin-bottom: 16px;}
+ul, ol { color: var(--text-sub); padding-left: 22px; margin-bottom: 18px;}
+li { margin-bottom: 8px;}
+a { color: var(--primary-color);}
+.article-meta { color: #999; font-size: 13px; margin-bottom: 20px;}
+.table-wrap { overflow-x: auto; margin: 16px 0 20px;}
+table { border-collapse: collapse; width: 100%; font-size: 14px;}
+th, td { border: 1px solid #444; padding: 8px 10px; text-align: left; vertical-align: top;}
+th { background-color: var(--surface-variant); color: var(--primary-color); white-space: nowrap;}
+td { color: var(--text-sub);}
+.code-box { background-color: #161616; border: 1px solid #444; border-radius: 8px; padding: 14px; font-family: monospace; font-size: 13px; color: #ff9800; margin: 16px 0; overflow-x: auto; white-space: pre-wrap; word-break: break-all;}
+.note-box { background-color: #231d33; border: 1px solid var(--primary-color); border-radius: 8px; padding: 14px 16px; margin: 16px 0; font-size: 14px; color: var(--text-sub);}
+.cta-box { background-color: var(--surface-variant); border: 1px solid var(--primary-color); border-radius: 10px; padding: 20px; margin-top: 32px; text-align: center;}
+.cta-btn { display: inline-block; background-color: var(--primary-color); color: var(--primary-dark); padding: 12px 24px; border-radius: 24px; text-decoration: none; font-weight: bold; margin-top: 10px;}
+.related-box { margin-top: 36px; padding-top: 24px; border-top: 1px solid #333;}
+.related-box h2 { border-left: none; padding-left: 0; margin-top: 0; font-size: 16px; color: var(--primary-color);}
+.column-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr; gap: 8px;}
+.column-grid a { display: block; padding: 10px 14px; background-color: #161616; border: 1px solid #333; border-radius: 8px; color: var(--orange-accent); text-decoration: none; font-size: 13px; font-weight: bold;}
+.column-grid a:hover { background-color: var(--surface-variant); border-color: var(--primary-color);}
+footer { background-color: var(--surface-color); border-top: 1px solid #333; padding: 24px 20px; text-align: center; font-size: 13px; color: #888;}
+.footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-bottom: 12px;}
+.footer-links a { color: var(--text-sub); text-decoration: none; font-weight: bold;}
+.footer-links a:hover { color: var(--primary-color);}
+</style>
 </head>
 <body>
-    <div class="header">
-        <a href="https://www.majosystem.com/" class="brand-link" id="header-brand-link">
-            <img src="/icon.png" alt="NOTAM MAP View">
-            <span>NOTAM MAP View</span>
-        </a>
-        <nav class="top-common-nav" aria-label="Global Navigation">
-            <a href="https://www.majosystem.com/" id="top-nav-home">🗺️ マップ (Home)</a>
-            <a href="https://www.majosystem.com/about.html" id="top-nav-about">ℹ️ 概要・使い方</a>
-            <button type="button" onclick="openMenuModal()" id="top-nav-columns">📖 全13コラム一覧 ▾</button>
-            <a href="https://www.majosystem.com/privacy.html" id="top-nav-privacy">🛡️ プライバシーポリシー</a>
-            <a href="https://www.majosystem.com/contact.html" id="top-nav-contact">✉️ お問い合わせ</a>
-        </nav>
-        <button type="button" class="menu-btn" onclick="openMenuModal()" id="menu-btn-el">Menu / コラム</button>
-    </div>
+<header>
+<a href="https://www.majosystem.com/" class="brand-link">
+<img src="/icon.png" alt="NOTAM MAP View">
+<span>NOTAM MAP View</span>
+</a>
+<div class="header-right">
+<nav class="top-common-nav" aria-label="メインナビゲーション">
+<a href="https://www.majosystem.com/">🗺️ マップ</a>
+<a href="https://www.majosystem.com/about.html">ℹ️ 概要・使い方</a>
+<a href="https://www.majosystem.com/privacy.html">🛡️ プライバシーポリシー</a>
+<a href="https://www.majosystem.com/contact.html">✉️ お問い合わせ</a>
+</nav>
+<a class="lang-link" href="https://www.majosystem.com/en/article-swim.html" hreflang="en" lang="en">English</a>
+</div>
+</header>
 
-    <div class="container">
-        <div class="lang-switch">
-            <button id="btn-ja" onclick="switchLang('ja')">日本語</button>
-            <button id="btn-en" onclick="switchLang('en')">English</button>
-        </div>
+<div class="container">
+<article class="article-card">
+<h1>SWIMとは？AISからAIMへ、日本の航空情報共有基盤とデジタルNOTAMの仕組み</h1>
+<p class="article-meta">著者：Majo ／ 公開日：2026年12月10日 ／ 更新日：2026年12月20日</p>
 
-        <article class="article-card">
-            <div id="content-ja">
-                <h1 class="article-main-title">次世代の航空情報ネットワーク「SWIM」が変える空の未来とデジタル化</h1>
-                
-                <h2>航空業界における「インターネット革命」へのパラダイムシフト</h2>
-                <p>現代の航空業界は、かつてないほどの大きな技術的転換期を迎えています。その中核を担うのが「SWIM (System Wide Information Management：広域情報管理)」と呼ばれる次世代の情報共有プラットフォームです。これはしばしば、航空業界における「インターネット革命」に例えられます。これまで、NOTAMや気象情報、フライトプランといった航空機の安全運航に不可欠なデータは、非常に閉鎖的でアナログな手法でやり取りされてきました。SWIMの導入は、この情報の壁を打ち破り、データをクラウドベースでシームレスに共有できる世界を実現するためのICAO（国際民間航空機関）主導のグローバルプロジェクトです。</p>
-                
-                <h2>従来のAFTN（航空固定通信網）が抱えていた深刻な限界と課題</h2>
-                <p>SWIMの革新性を理解するためには、まずこれまでの通信インフラであった「AFTN（Aeronautical Fixed Telecommunication Network：航空固定通信網）」の歴史と限界について知る必要があります。AFTNは、テレタイプ端末を用いたテキストベースの古いメッセージ通信網であり、設計思想は何十年も前のものでした。このシステムは、「1対1（ポイント・ツー・ポイント）」でのデータ送信を基本としており、扱える文字の種類は英大文字と一部の記号のみ、1つのメッセージあたりの文字数も厳しく制限されていました。</p>
-                <p>そのため、NOTAMなどの情報は極度に省略された暗号のような略語（Abbreviation）で記述せざるを得ず、パイロットが解読するのに多大な労力と時間を要していました。さらに、データ構造を持たない単なる「テキストの羅列」であるため、コンピュータシステムが自動的に地図上に描画したり、特定の条件でフィルタリングしたりすることが極めて困難でした。空域が過密化し、リアルタイムな意思決定が求められる現代において、このレガシーシステムの限界は誰の目にも明らかでした。</p>
-                
-                <h2>SWIMのアーキテクチャ：航空情報のWebサービス化とAPI連携</h2>
-                <p>これに対し、SWIMの最大の特徴は、一般的なIT業界ですでに広く普及しているWebベースのアーキテクチャ（SOA：サービス指向アーキテクチャ）を航空システムに持ち込んだ点にあります。SWIM環境下では、データは暗号のようなテキストではなく、機械可読性の高いXMLやJSONといった標準化されたデジタルフォーマットで記述されます。</p>
-                <p>特に航空情報（NOTAMなど）の分野では「AIXM（Aeronautical Information Exchange Model）」、気象情報では「IWXXM」、フライトプラン等の運航情報では「FIXM」と呼ばれる国際標準データモデルが採用されています。これにより、各機関はデータを「API（Application Programming Interface）」を通じてWebサービスのように提供し、他のシステムは必要な情報を必要な時にリアルタイムで呼び出すことができるようになります。つまり、航空情報が巨大なクラウドデータベースのように振る舞うようになるのです。</p>
-                
-                <h2>リアルタイム連携がもたらす空域全体の最適化と安全性の飛躍的向上</h2>
-                <p>SWIMの導入によって得られる最大のメリットは、航空管制機関、航空会社、軍、気象機関、そして空港の運用者など、すべてのステークホルダーが「同じ情報を、同じタイミングで、正確なフォーマットで」共有できるという点に尽きます。これにより、単なる情報伝達の高速化にとどまらず、システム全体の高度な自動化が可能になります。</p>
-                <p>例えば、急な悪天候やNOTAMによる突発的な空域制限が発生した場合、従来であれば人間がテキストを読んで電話や無線で各所に調整を行っていました。しかしSWIMの環境下では、システムが自動的に空域の混雑予測を更新し、多数の飛行機に対して最適な迂回ルートを瞬時に計算して提案することが可能になります。当サイト「NOTAM MAP View」のようなアプリケーションも、この情報のデジタル化という潮流の上に成り立っており、将来的にはSWIMのAPIと直接連携することで、より高度な3D視覚化やリアルタイムアラートなど、次世代のフライトプランニング体験を提供できるようになるでしょう。</p>
+<p>NOTAMやAIP、気象情報、飛行計画といった航空情報は、長らく「宛先ごとに電文を送る」方式でやり取りされてきました。これを、標準化された情報サービスとして関係者が必要なときに取得・購読できる形に変えようというのが、SWIM（System-Wide Information Management：航空情報共有基盤）です。日本では国土交通省航空局が2025年1月10日にSWIMの運用を開始し、従来の航空情報閲覧サービス「AIS Japan」は同年2月10日をもって閉鎖され、SWIMポータルサイトを通じた提供へ移行しました。</p>
+<p>この記事では、SWIMの概念とICAO（国際民間航空機関）における位置づけ、AISからAIMへの移行の意味、日本の航空情報システムの現状、そしてデジタルNOTAMとの関係を整理します。あわせて、利用者側から見て何が変わり、何が変わらないのかも確認します。NOTAMそのものの読み方は<a href="https://www.majosystem.com/article-notam.html">NOTAMの基礎知識と読み方</a>を参照してください。</p>
 
-                <div style="margin-top: 32px; text-align: center;">
-                    <a href="https://www.majosystem.com/" class="back-btn">🗺️ NOTAM MAP View でデジタルNOTAMを体感する</a>
-                </div>
+<h2>1. AISからAIMへ：何が変わるのか</h2>
+<p>従来のAIS（Aeronautical Information Services：航空情報業務）は、AIP（航空路誌）、AIP改訂版・補足版、NOTAM、航空情報サーキュラー（AIC）といった「文書・電文」を発行し、配布する業務でした。情報の中身は紙の出版物を前提に設計されており、NOTAMのE項のように、人が読むための略語混じりの自由文が中心です。コンピュータが自動処理するには、文面を解析して意味を取り出す必要がありました。</p>
+<p>これに対しAIM（Aeronautical Information Management：航空情報管理）は、航空情報をデータベースで管理し、品質を保証したデジタルデータとして提供する考え方です。国土交通省の用語集でも、AIMは「デジタル化された高品質な航空情報をデータベースで管理・提供すること」と定義されています。ICAOは第15附属書（航空情報業務）とPANS-AIMを通じて、各国にAISからAIMへの移行を求めてきました。文書中心からデータ中心への転換が、SWIMの前提条件になります。</p>
+<div class="table-wrap">
+<table>
+<tr><th>観点</th><th>AIS（従来）</th><th>AIM（移行先）</th></tr>
+<tr><td>提供単位</td><td>AIP、NOTAMなどの文書・電文</td><td>構造化されたデータセットと情報サービス</td></tr>
+<tr><td>主な利用者</td><td>人が読んで判断する</td><td>人とシステムの両方が処理する</td></tr>
+<tr><td>更新の伝達</td><td>電文を宛先ごとに送信</td><td>発行・購読（Publish/Subscribe）やAPI取得</td></tr>
+<tr><td>品質管理</td><td>発行手続き中心</td><td>データの正確性・完全性・トレーサビリティを重視</td></tr>
+<tr><td>NOTAMの形</td><td>略語による自由文テキスト</td><td>テキストNOTAMに加え、AIXM形式のデジタルNOTAM</td></tr>
+</table>
+</div>
 
-                <div class="all-columns-box">
-                    <h3>📖 航空情報・NOTAM解説コラム一覧（全13記事）</h3>
-                    <ul class="column-grid">
-                        <li><a href="https://www.majosystem.com/article-notam.html">📖 【コラム】初心者向け NOTAMの基礎知識と読み方</a></li>
-                        <li><a href="https://www.majosystem.com/article-icao.html">📖 【コラム】ICAOコードとは？空港を識別する4文字の秘密</a></li>
-                        <li><a href="https://www.majosystem.com/article-swim.html" class="current-article">📖 【コラム】AIS JapanからSWIMへ！日本の航空情報システムの進化（閲覧中）</a></li>
-                        <li><a href="https://www.majosystem.com/article-fir.html">📖 【コラム】FIR（飛行情報区）とは？空の境界線と広域NOTAMの読み解き方</a></li>
-                        <li><a href="https://www.majosystem.com/article-drone.html">📖 【コラム】ドローンの法律改正（イエローゾーン1000m）とNOTAM表記</a></li>
-                        <li><a href="https://www.majosystem.com/article-military.html">📖 【コラム】民間と軍事で違う？特殊なNOTAMと空域制限</a></li>
-                        <li><a href="https://www.majosystem.com/article-weather.html">📖 【コラム】METAR・TAF（気象）とNOTAMの違いと組み合わせ方</a></li>
-                        <li><a href="https://www.majosystem.com/article-faa.html">📖 【コラム】海外のNOTAMはどう違う？FAAフォーマットの落とし穴</a></li>
-                        <li><a href="https://www.majosystem.com/article-qcode.html">📖 【コラム】Qコード（Q-Code）とは？NOTAMの5文字の暗号を解読する方法</a></li>
-                        <li><a href="https://www.majosystem.com/article-tfr.html">📖 【コラム】TFR（一時飛行制限空域）とは？VIP移動やイベント時の空域規制</a></li>
-                        <li><a href="https://www.majosystem.com/article-airspace.html">📖 【コラム】NOTAMの高度表記（FL・AMSL・AGL）と空域クラス（Class A〜G）</a></li>
-                        <li><a href="https://www.majosystem.com/article-gps-jamming.html">📖 【コラム】GNSS・GPS妨害（ジャミング・スプーフィング）NOTAMの読み方</a></li>
-                        <li><a href="https://www.majosystem.com/article-snowtam.html">📖 【コラム】SNOWTAM（スノーナム）とは？冬季の滑走路状態（RWYCC・GRF）</a></li>
-                    </ul>
-                </div>
-            </div>
+<h2>2. SWIMの概念とICAOの位置づけ</h2>
+<p>SWIMは特定の製品や単一のクラウドシステムの名前ではありません。ICAOのSWIM概念マニュアル（Doc 10039）では、SWIMは「標準、インフラ、ガバナンス」から構成され、資格のある関係者同士が相互運用可能なサービスを通じて航空交通管理（ATM）情報を交換できるようにする枠組みと位置づけられています。つまり、技術仕様だけでなく、誰がどの情報を、どの品質で、どの条件で提供・利用するのかという運用ルールまでを含む概念です。</p>
+<p>従来の地上間通信は、システム同士を1対1で接続する方式が基本でした。相手が増えるほど接続と変換の組み合わせが膨らみ、同じ情報を何度も作り直すことになります。SWIMでは、情報提供者が標準化されたサービスとして一度公開すれば、利用者は必要なサービスを発見して購読・取得できます。多対多の情報交換へ移行することで、管制機関、航空会社、空港会社、気象機関などが「同じ情報を、同じタイミングで」共有できるようになるのが狙いです。</p>
+<p>ICAOの世界航空航法計画（GANP）でも、SWIMは将来のATMを支える基盤要素として扱われ、飛行情報や気象情報の高度な共有（FF-ICEなど）はSWIMの相互運用基盤を前提としています。近年のICAO文書体系では、概念を示すDoc 10039、実装ガイダンスのDoc 10203、情報管理の手順を定めるPANS-IM（Doc 10199）が整備され、SWIMは構想段階から実装段階へ進んでいます。</p>
 
-            <div id="content-en" style="display: none;">
-                <h2 class="article-main-title">SWIM: The Next-Gen Aviation Network Changing the Skies and Digitalization</h2>
-                
-                <h2>The "Internet Revolution" Paradigm Shift in the Aviation Industry</h2>
-                <p>The modern aviation industry is undergoing an unprecedented technological transformation. At the core of this evolution is a next-generation information-sharing platform known as "SWIM (System Wide Information Management)." This transition is frequently likened to an "internet revolution" within the aviation sector. Previously, critical data essential for safe flight operations—such as NOTAMs, weather reports, and flight plans—were exchanged using highly closed and analog methods. The implementation of SWIM is a global project spearheaded by ICAO (International Civil Aviation Organization) designed to break down these information silos, enabling seamless, cloud-based data sharing worldwide.</p>
-                
-                <h2>The Severe Limitations and Challenges of the Legacy AFTN</h2>
-                <p>To truly appreciate the innovative nature of SWIM, one must first understand the history and limitations of the legacy communication infrastructure it replaces: the "AFTN (Aeronautical Fixed Telecommunication Network)." AFTN is an aging, text-based message communication network originating from the era of teletype machines, built on design philosophies from decades ago. This system fundamentally relied on "point-to-point" data transmission, where the usable character set was strictly limited to uppercase English letters and a few symbols, and message lengths were severely restricted.</p>
-                <p>As a direct result, information like NOTAMs had to be written using highly abbreviated, cryptic codes to save space, requiring significant time and cognitive effort from pilots to decipher. Furthermore, because the data lacked structural integrity and was merely a "string of plain text," it was extremely difficult for modern computer systems to automatically render this information onto digital maps or filter it based on specific spatial conditions. In today's highly congested airspace, where real-time decision-making is critical, the limitations of this legacy system had become glaringly obvious to all operators.</p>
-                
-                <h2>SWIM Architecture: Web Services and API Integration for Aviation Data</h2>
-                <p>In stark contrast, the most defining characteristic of SWIM is the adoption of a web-based architecture (SOA: Service-Oriented Architecture), a concept already ubiquitous in the broader IT industry. Under the SWIM environment, data is no longer transmitted as cryptic text blocks; instead, it is structured in highly machine-readable, standardized digital formats such as XML and JSON.</p>
-                <p>Specific international standard data models have been adopted to categorize this flow: "AIXM (Aeronautical Information Exchange Model)" is utilized for aeronautical information (including NOTAMs), "IWXXM" for meteorological data, and "FIXM" for flight and operational data. Consequently, various organizations can provide data as Web Services via "APIs (Application Programming Interfaces)," allowing other systems to securely call and pull the precise information they need, exactly when they need it, in real-time. In essence, global aeronautical information will function like a massive, interconnected cloud database.</p>
-                
-                <h2>System-Wide Optimization and Enhanced Safety Through Real-Time Collaboration</h2>
-                <p>The greatest advantage brought about by the implementation of SWIM is that all aviation stakeholders—air traffic control agencies, airlines, military forces, meteorological departments, and airport operators—can share "the exact same information, at the exact same time, in a highly accurate format." This goes far beyond merely accelerating data transmission; it enables advanced automation across the entire airspace network.</p>
-                <p>For example, if sudden severe weather occurs or a pop-up NOTAM restricts a specific airspace, the traditional response involved humans manually reading text messages and coordinating via radio or phone. Under the SWIM framework, interconnected systems can automatically update airspace congestion forecasts and instantly calculate and propose optimal detour routes for dozens of in-flight aircraft simultaneously. Applications like our "NOTAM MAP View" fundamentally rely on this ongoing trend of aviation digitalization. In the near future, by integrating directly with SWIM APIs, such platforms will be able to offer advanced 3D visualizations, real-time push alerts, and provide a truly next-generation flight planning experience.</p>
+<h2>3. データモデル：AIXM・IWXXM・FIXM</h2>
+<p>SWIMで交換される情報は、分野ごとに標準データモデルで記述されます。代表的なものが次の3つです。</p>
+<div class="table-wrap">
+<table>
+<tr><th>モデル</th><th>対象</th><th>内容の例</th></tr>
+<tr><td>AIXM（Aeronautical Information Exchange Model）</td><td>航空情報</td><td>飛行場、滑走路、空域、航行援助施設、NOTAMイベント</td></tr>
+<tr><td>IWXXM（ICAO Meteorological Information Exchange Model）</td><td>気象情報</td><td>METAR、TAF、SIGMETなどの航空気象</td></tr>
+<tr><td>FIXM（Flight Information Exchange Model）</td><td>運航・飛行情報</td><td>飛行計画、運航状況などのフライト情報</td></tr>
+</table>
+</div>
+<p>いずれもXMLを基盤とするモデルで、「どの地物（フィーチャー）が、いつからいつまで、どう変わるか」という時間軸を持つ表現が可能です。たとえば滑走路閉鎖は、自由文ではなく「対象滑走路」「閉鎖期間」「制限内容」といった項目を持つデータとして表現されます。システム側は文面を推測解釈する必要がなく、地図描画、条件フィルター、経路への影響判定を自動化しやすくなります。なお、JSONが使われる場面もありますが、国際標準の核は上記のXMLベースのモデルであり、「SWIM＝JSONのAPI」と単純化するのは正確ではありません。</p>
 
-                <div style="margin-top: 32px; text-align: center;">
-                    <a href="https://www.majosystem.com/?lang=en" class="back-btn">🗺️ Open NOTAM MAP View</a>
-                </div>
+<h2>4. デジタルNOTAMとの関係</h2>
+<p>デジタルNOTAMは、NOTAMで知らせる一時的な変更を、AIXMのデータとして構造化して発行する仕組みです。SWIMはその配信・交換の基盤であり、デジタルNOTAMはSWIM上を流れる情報サービスの一つ、という関係になります。重要なのは、デジタルNOTAMが従来のテキストNOTAMを直ちに置き換えるわけではない点です。移行期には、構造化データからテキストNOTAMを生成し、両方を併行して提供する運用が想定されています。</p>
+<p>日本では、デジタルNOTAMの仕様（Digital NOTAM Specification）に基づく開発が進められ、AIXM 5.1.1形式のXMLでNOTAMを配信するサービスや、ブラウザ・Web APIでNOTAMを検索・取得するサービスがSWIMの情報サービスとして整備されています。NOTAMの発行依頼（登録）もSWIM経由のサービスとして提供され、発行者はテンプレートに沿って入力し、航空情報センターが確認して発行する流れが想定されています。</p>
+<p>以下は、滑走路閉鎖を構造化データで表す考え方を示す<strong>記載例</strong>（概念図であり、実際のAIXMスキーマそのものではありません）です。</p>
+<div class="code-box">&lt;!-- 記載例：デジタルNOTAMの概念 --&gt;
+Event: RunwayClosure
+  Airport: RJTT
+  Runway: 16R/34L
+  ValidFrom: 2026-12-20T00:00Z
+  ValidTo:   2026-12-20T06:00Z
+  Reason: Maintenance
+→ テキストNOTAM（Q行・A項〜G項）も生成して併行配信</div>
+<p>このように対象・期間・内容が項目化されていれば、「自分の経路・時刻に関係するNOTAMだけを抽出する」「地図上に正確な形状で描く」といった処理が、テキスト解析の当て推量なしに実現できます。当サイトのような地図表示ツールにとっても、座標や有効期間が機械可読であることは表示精度に直結します。</p>
 
-                <div class="all-columns-box">
-                    <h3>📖 All 13 Aviation &amp; NOTAM Guides</h3>
-                    <ul class="column-grid">
-                        <li><a href="https://www.majosystem.com/article-notam.html?lang=en">📖 [Guide] NOTAM Basics &amp; How to Read</a></li>
-                        <li><a href="https://www.majosystem.com/article-icao.html?lang=en">📖 [Guide] What is an ICAO Code?</a></li>
-                        <li><a href="https://www.majosystem.com/article-swim.html?lang=en" class="current-article">📖 [Guide] Evolution of Japan Aeronautical Info: AIS Japan to SWIM (Current)</a></li>
-                        <li><a href="https://www.majosystem.com/article-fir.html?lang=en">📖 [Guide] What is a FIR? Understanding Flight Information Regions</a></li>
-                        <li><a href="https://www.majosystem.com/article-drone.html?lang=en">📖 [Guide] Drone Law Updates (1000m Yellow Zone) &amp; NOTAM Terminology</a></li>
-                        <li><a href="https://www.majosystem.com/article-military.html?lang=en">📖 [Guide] Civil vs. Military NOTAMs</a></li>
-                        <li><a href="https://www.majosystem.com/article-weather.html?lang=en">📖 [Guide] METAR/TAF vs NOTAMs</a></li>
-                        <li><a href="https://www.majosystem.com/article-faa.html?lang=en">📖 [Guide] FAA vs ICAO NOTAMs</a></li>
-                        <li><a href="https://www.majosystem.com/article-qcode.html?lang=en">📖 [Guide] What is a NOTAM Q-Code? Decoding the 5-Letter Code</a></li>
-                        <li><a href="https://www.majosystem.com/article-tfr.html?lang=en">📖 [Guide] What is a TFR (Temporary Flight Restriction)?</a></li>
-                        <li><a href="https://www.majosystem.com/article-airspace.html?lang=en">📖 [Guide] NOTAM Altitudes (FL, AMSL, AGL) &amp; Airspace Classes A–G</a></li>
-                        <li><a href="https://www.majosystem.com/article-gps-jamming.html?lang=en">📖 [Guide] Reading GNSS/GPS Jamming &amp; Spoofing NOTAMs</a></li>
-                        <li><a href="https://www.majosystem.com/article-snowtam.html?lang=en">📖 [Guide] What is a SNOWTAM? Runway Condition Codes (RWYCC)</a></li>
-                    </ul>
-                </div>
-            </div>
-        </article>
-    </div>
+<h2>5. 日本の現状：Japan SWIMとAIS Japanからの移行</h2>
+<p>日本のSWIMは、国土交通省航空局（JCAB）が運用する「Japan SWIM」として、2025年1月10日にポータルサイトの運用が開始され、同年2月10日以降、情報サービスが順次提供開始されました。これに伴い、長年使われてきたAIS JapanのWebサイトは2025年2月10日をもって閉鎖され、AIPやNOTAMの閲覧はSWIMポータル経由へ移行しています。「AIS Japanで確認する」という旧来の案内を見かけた場合は、現在はSWIMポータルが入口である点に注意してください。</p>
+<p>Japan SWIMのサービスは大きく、航空情報サービス（飛行場・空域・航空路などの基礎情報と変更情報）、運航情報サービス（飛行計画や運航状況）、気象情報サービス、そして複合情報サービスの4カテゴリで構成されています。ブラウザでの閲覧に加え、自社システムからAPI等で利用する形態も想定されており、利用にはポータルでの登録や審査が必要なサービスもあります。関係者コミュニティとして「SWIMEE」が設けられ、航空会社や空港会社、ベンダーなどが改善意見を交換しています。</p>
+<div class="table-wrap">
+<table>
+<tr><th>時期</th><th>出来事</th></tr>
+<tr><td>2025年1月10日</td><td>航空情報共有基盤（SWIM）ポータルサイトの運用開始</td></tr>
+<tr><td>2025年2月10日</td><td>情報サービスの提供開始（順次）。AIS JapanのWebサイト閉鎖、SWIMポータルへ移行</td></tr>
+<tr><td>2025年以降</td><td>デジタルNOTAM関連サービス等を順次拡充。SWIMEEコミュニティによる普及・改善活動</td></tr>
+</table>
+</div>
+<p>利用者側の注意点として、SWIMポータルのサービスは航空関係者を主な対象としており、すべての情報が無登録で自由に取得できるわけではありません。また、SWIMが始まったからといってテキストNOTAMが消えたわけではなく、運航ブリーフィングの実務では引き続きNOTAMの確認が中心です。SWIMは「情報の届き方と形」が変わる基盤であり、パイロットや運航者がNOTAMを読む必要性そのものがなくなるわけではありません。</p>
 
-    <div class="footer">
-        <div class="footer-links">
-            <a href="https://www.majosystem.com/" id="footer-home">🗺️ NOTAM MAP View (トップ)</a>
-            <a href="https://www.majosystem.com/about.html" id="footer-about">ℹ️ About &amp; Guide (概要・使い方)</a>
-            <a href="https://www.majosystem.com/privacy.html" id="footer-privacy">🛡️ Privacy Policy (プライバシーポリシー)</a>
-            <a href="https://www.majosystem.com/contact.html" id="footer-contact">✉️ Contact Us (お問い合わせ)</a>
-        </div>
-        <div>&copy; 2026 NOTAM MAP View. All rights reserved.</div>
-    </div>
+<h2>6. 地図で確認する手順</h2>
+<p>SWIMやデジタルNOTAMの恩恵を実感しやすいのは、NOTAMの影響範囲を地図で確認する場面です。座標や有効期間が構造化されているほど、描画と絞り込みの精度は上がります。現行のテキストNOTAMでも、次の手順で概ね同じ確認ができます。</p>
+<ol>
+<li>検索欄に対象の空港コード、または広域情報ならFIRコード（日本の場合はRJJJ）を入力して検索する</li>
+<li>地図上に描画された円・ポリゴンが、計画中の経路や飛行エリアと重なるか確認する</li>
+<li>リストからNOTAMを選んで詳細を開き、有効期間（B項・C項、D項がある場合は時間帯）と高度範囲（F項・G項）を確認する</li>
+<li>キーワードフィルターで、関心のあるテーマ（例：UAS、MIL、GNSS）に絞り込む</li>
+<li>公式情報で裏取りする場合は、SWIMポータルや各国の航空情報機関のブリーフィングを参照する</li>
+</ol>
+<div class="cta-box">
+<div style="font-weight: bold; color: #fff;">RJJJのNOTAMを地図で確認する</div>
+<p style="font-size: 13px; margin: 8px 0;">福岡FIR（RJJJ）のNOTAMを地図表示した状態で開きます。</p>
+<a href="https://www.majosystem.com/?icao=RJJJ" class="cta-btn">地図を開く</a>
+</div>
+<div class="note-box">
+<strong>このツールの限界について：</strong>NOTAM MAP Viewは、公開されているNOTAM情報を地図表示する学習・状況把握用のツールであり、SWIMポータルや公式ブリーフィングの代替ではありません。表示される範囲はNOTAM本文の座標を描画したものです。運航判断には、必ず各国の航空情報機関が発行する公式情報を用いてください。
+</div>
 
-    <!-- 🌟 共通ナビゲーション＆全コラム一覧モーダル -->
-    <div id="menu-modal" class="overlay">
-        <div class="modal-content">
-            <div class="modal-header" id="menu-header-title">共通ナビゲーション / 全13コラム一覧</div>
-            <div class="modal-body">
-                <a href="https://www.majosystem.com/" class="nav-link" id="menu-home">🗺️ NOTAM MAP View トップページ (Map Home)</a>
-                <a href="https://www.majosystem.com/about.html" class="nav-link" id="menu-about">ℹ️ About &amp; Guide (概要・使い方)</a>
-                <a href="https://www.majosystem.com/privacy.html" class="nav-link" id="menu-privacy">🛡️ Privacy Policy (プライバシーポリシー)</a>
-                <a href="https://www.majosystem.com/contact.html" class="nav-link" id="menu-contact">✉️ Contact Us (お問い合わせ)</a>
-                <hr style="border: 0; border-top: 1px solid #444; margin: 4px 0; width: 100%;">
-                <a href="https://www.majosystem.com/article-notam.html" class="nav-link" id="menu-notam">📖 【コラム】初心者向け NOTAMの基礎知識と読み方</a>
-                <a href="https://www.majosystem.com/article-icao.html" class="nav-link" id="menu-icao">📖 【コラム】ICAOコードとは？空港を識別する4文字の秘密</a>
-                <a href="https://www.majosystem.com/article-swim.html" class="nav-link" id="menu-swim">📖 【コラム】AIS JapanからSWIMへ！日本の航空情報システムの進化</a>
-                <a href="https://www.majosystem.com/article-fir.html" class="nav-link" id="menu-fir">📖 【コラム】FIR（飛行情報区）とは？空の境界線と広域NOTAMの読み解き方</a>
-                <a href="https://www.majosystem.com/article-drone.html" class="nav-link" id="menu-drone">📖 【コラム】ドローンの法律改正（イエローゾーン1000m）とNOTAM表記</a>
-                <a href="https://www.majosystem.com/article-military.html" class="nav-link" id="menu-military">📖 【コラム】民間と軍事で違う？特殊なNOTAMと空域制限</a>
-                <a href="https://www.majosystem.com/article-weather.html" class="nav-link" id="menu-weather">📖 【コラム】METAR・TAF（気象）とNOTAMの違いと組み合わせ方</a>
-                <a href="https://www.majosystem.com/article-faa.html" class="nav-link" id="menu-faa">📖 【コラム】海外のNOTAMはどう違う？FAAフォーマットの落とし穴</a>
-                <a href="https://www.majosystem.com/article-qcode.html" class="nav-link" id="menu-qcode">📖 【コラム】Qコード（Q-Code）とは？NOTAMの5文字の暗号を解読する方法</a>
-                <a href="https://www.majosystem.com/article-tfr.html" class="nav-link" id="menu-tfr">📖 【コラム】TFR（一時飛行制限空域）とは？VIP移動やイベント時の空域規制</a>
-                <a href="https://www.majosystem.com/article-airspace.html" class="nav-link" id="menu-airspace">📖 【コラム】NOTAMの高度表記（FL・AMSL・AGL）と空域クラス（Class A〜G）</a>
-                <a href="https://www.majosystem.com/article-gps-jamming.html" class="nav-link" id="menu-gps-jamming">📖 【コラム】GNSS・GPS妨害（ジャミング・スプーフィング）NOTAMの読み方</a>
-                <a href="https://www.majosystem.com/article-snowtam.html" class="nav-link" id="menu-snowtam">📖 【コラム】SNOWTAM（スノーナム）とは？冬季の滑走路状態（RWYCC・GRF）</a>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="modal-btn" id="menu-close-btn" onclick="closeMenuModal()">閉じる</button>
-            </div>
-        </div>
-    </div>
+<h2>7. よくある質問</h2>
+<h3>Q. SWIMは「航空業界のクラウド」なのですか？</h3>
+<p>比喩としては分かりやすいものの、正確ではありません。SWIMは単一のクラウドやデータベースではなく、標準・インフラ・ガバナンスからなる情報交換の枠組みです。各機関が自らの情報をサービスとして公開し、利用者が購読・取得する分散型の考え方です。</p>
+<h3>Q. AIS Japanはもう使えないのですか？</h3>
+<p>はい。AIS JapanのWebサイトは2025年2月10日をもって閉鎖され、航空情報の閲覧はSWIMポータルサイトを通じた提供へ移行しました。古いブックマークや解説記事のリンクは使えない場合があります。</p>
+<h3>Q. デジタルNOTAMになると、テキストNOTAMはなくなるのですか？</h3>
+<p>直ちにはなくなりません。移行期は構造化データとテキストNOTAMの併行提供が想定されており、人が読む形式も維持されます。将来的に機械可読データの比重が高まる方向ですが、略語の読み方を学ぶ意義は当面残ります。</p>
+<h3>Q. SWIMの情報は誰でも自由に使えますか？</h3>
+<p>サービスによって異なります。ブラウザ閲覧の一部はアカウント登録後すぐに使えるものもありますが、API利用など審査が必要なサービスもあります。利用条件はSWIMポータルの案内を確認してください。</p>
+<h3>Q. AFTNやAMHSはSWIMで廃止されるのですか？</h3>
+<p>段階的な移行が前提です。従来の電文交換は当面併存し、SWIMの情報サービスが拡充されるにつれて役割が移っていく形です。「ある日一斉に切り替わる」ものではありません。</p>
+<h3>Q. ドローン運航者にもSWIMは関係ありますか？</h3>
+<p>直接の利用対象は主に航空関係者ですが、空域制限やNOTAMが機械可読になることで、ドローン向けの空域情報サービスへの連携も進みやすくなります。現時点では、DIPS2.0の飛行計画通報やNOTAM確認が実務の中心です。</p>
 
-    <script>
-        function openMenuModal() { document.getElementById('menu-modal').style.display = 'flex'; }
-        function closeMenuModal() { document.getElementById('menu-modal').style.display = 'none'; }
+<h2>出典・参考情報</h2>
+<ul>
+<li><a href="https://www.mlit.go.jp/report/press/kouku13_hh_000173.html" target="_blank" rel="noopener">国土交通省：航空情報共有基盤（SWIM）の運用を開始します</a>（2025年1月10日運用開始、AIS Japanの停止とSWIMポータルへの移行）</li>
+<li><a href="https://www.mlit.go.jp/koku/koku_fr15_000037.html" target="_blank" rel="noopener">国土交通省：Japan SWIM</a>（サービスカテゴリ、SWIMポータル、SWIMEEコミュニティの案内）</li>
+<li><a href="https://www.icao.int/sites/default/files/APAC/Meetings/2024/2024%20AAITF-19/3-Working%20Papers/WP20-Implementation-Status-of-Digital-NOTAM-Service-in-Japan.pdf" target="_blank" rel="noopener">ICAO AAITF/19 WP/20：Implementation Status of Digital NOTAM Service in Japan</a>（日本のデジタルNOTAM開発・サービス計画）</li>
+<li><a href="http://store.icao.int/en/manual-on-the-system-wide-information-management-concept-doc-10039" target="_blank" rel="noopener">ICAO：Manual on the System-wide Information Management Concept (Doc 10039)</a>（SWIM概念マニュアル）</li>
+<li><a href="https://www.mlit.go.jp/koku/15_bf_000320.html" target="_blank" rel="noopener">国土交通省：航空 用語集</a>（AIM、AIS、SWIM等の定義）</li>
+</ul>
 
-        function applyNavLanguage(isJa) {
-            document.getElementById('header-brand-link').href = isJa ? 'https://www.majosystem.com/' : 'https://www.majosystem.com/?lang=en';
-            document.getElementById('top-nav-home').innerText = isJa ? '🗺️ マップ (Home)' : '🗺️ Map Home';
-            document.getElementById('top-nav-home').href = isJa ? 'https://www.majosystem.com/' : 'https://www.majosystem.com/?lang=en';
-            document.getElementById('top-nav-about').innerText = isJa ? 'ℹ️ 概要・使い方' : 'ℹ️ About & Guide';
-            document.getElementById('top-nav-about').href = isJa ? 'https://www.majosystem.com/about.html' : 'https://www.majosystem.com/about.html?lang=en';
-            document.getElementById('top-nav-columns').innerText = isJa ? '📖 全13コラム一覧 ▾' : '📖 All 13 Guides ▾';
-            document.getElementById('top-nav-privacy').innerText = isJa ? '🛡️ プライバシーポリシー' : '🛡️ Privacy Policy';
-            document.getElementById('top-nav-privacy').href = isJa ? 'https://www.majosystem.com/privacy.html' : 'https://www.majosystem.com/privacy.html?lang=en';
-            document.getElementById('top-nav-contact').innerText = isJa ? '✉️ お問い合わせ' : '✉️ Contact';
-            document.getElementById('top-nav-contact').href = isJa ? 'https://www.majosystem.com/contact.html' : 'https://www.majosystem.com/contact.html?lang=en';
-            document.getElementById('menu-btn-el').innerText = isJa ? 'Menu / コラム' : 'Menu / Guides';
+<div class="related-box">
+<h2>関連記事</h2>
+<ul class="column-grid">
+<li><a href="https://www.majosystem.com/article-notam.html">📖 初心者向け NOTAMの基礎知識と読み方</a></li>
+<li><a href="https://www.majosystem.com/article-qcode.html">📖 Qコード（Q-Code）とは？NOTAMの5文字の暗号を解読する方法</a></li>
+<li><a href="https://www.majosystem.com/article-fir.html">📖 FIR（飛行情報区）とは？空の境界線と広域NOTAMの読み解き方</a></li>
+<li><a href="https://www.majosystem.com/article-gps-jamming.html">📖 GNSS・GPS妨害（ジャミング・スプーフィング）NOTAMの読み方</a></li>
+</ul>
+</div>
+</article>
+</div>
 
-            document.getElementById('footer-home').innerText = isJa ? '🗺️ NOTAM MAP View (トップ)' : '🗺️ NOTAM MAP View (Map Home)';
-            document.getElementById('footer-home').href = isJa ? 'https://www.majosystem.com/' : 'https://www.majosystem.com/?lang=en';
-            document.getElementById('footer-about').innerText = isJa ? 'ℹ️ About & Guide (概要・使い方)' : 'ℹ️ About & Guide';
-            document.getElementById('footer-about').href = isJa ? 'https://www.majosystem.com/about.html' : 'https://www.majosystem.com/about.html?lang=en';
-            document.getElementById('footer-privacy').innerText = isJa ? '🛡️ Privacy Policy (プライバシーポリシー)' : '🛡️ Privacy Policy';
-            document.getElementById('footer-privacy').href = isJa ? 'https://www.majosystem.com/privacy.html' : 'https://www.majosystem.com/privacy.html?lang=en';
-            document.getElementById('footer-contact').innerText = isJa ? '✉️ Contact Us (お問い合わせ)' : '✉️ Contact Us';
-            document.getElementById('footer-contact').href = isJa ? 'https://www.majosystem.com/contact.html' : 'https://www.majosystem.com/contact.html?lang=en';
-
-            document.getElementById('menu-header-title').innerText = isJa ? '共通ナビゲーション / 全13コラム一覧' : 'Navigation & All 13 Aviation Guides';
-            document.getElementById('menu-close-btn').innerText = isJa ? '閉じる' : 'Close';
-            document.getElementById('menu-home').innerHTML = isJa ? '🗺️ NOTAM MAP View トップページ (Map Home)' : '🗺️ NOTAM MAP View Map Home';
-            document.getElementById('menu-home').href = isJa ? 'https://www.majosystem.com/' : 'https://www.majosystem.com/?lang=en';
-            document.getElementById('menu-about').innerHTML = isJa ? 'ℹ️ About &amp; Guide (概要・使い方)' : 'ℹ️ About &amp; Guide';
-            document.getElementById('menu-about').href = isJa ? 'https://www.majosystem.com/about.html' : 'https://www.majosystem.com/about.html?lang=en';
-            document.getElementById('menu-privacy').innerHTML = isJa ? '🛡️ Privacy Policy (プライバシーポリシー)' : '🛡️ Privacy Policy';
-            document.getElementById('menu-privacy').href = isJa ? 'https://www.majosystem.com/privacy.html' : 'https://www.majosystem.com/privacy.html?lang=en';
-            document.getElementById('menu-contact').innerHTML = isJa ? '✉️ Contact Us (お問い合わせ)' : '✉️ Contact Us';
-            document.getElementById('menu-contact').href = isJa ? 'https://www.majosystem.com/contact.html' : 'https://www.majosystem.com/contact.html?lang=en';
-
-            const suffix = isJa ? '' : '?lang=en';
-            document.getElementById('menu-notam').innerHTML = isJa ? '📖 【コラム】初心者向け NOTAMの基礎知識と読み方' : '📖 [Guide] NOTAM Basics &amp; How to Read';
-            document.getElementById('menu-notam').href = 'https://www.majosystem.com/article-notam.html' + suffix;
-            document.getElementById('menu-icao').innerHTML = isJa ? '📖 【コラム】ICAOコードとは？空港を識別する4文字の秘密' : '📖 [Guide] What is an ICAO Code?';
-            document.getElementById('menu-icao').href = 'https://www.majosystem.com/article-icao.html' + suffix;
-            document.getElementById('menu-swim').innerHTML = isJa ? '📖 【コラム】AIS JapanからSWIMへ！日本の航空情報システムの進化' : '📖 [Guide] Evolution of Japan Aeronautical Info: AIS Japan to SWIM';
-            document.getElementById('menu-swim').href = 'https://www.majosystem.com/article-swim.html' + suffix;
-            document.getElementById('menu-fir').innerHTML = isJa ? '📖 【コラム】FIR（飛行情報区）とは？空の境界線と広域NOTAMの読み解き方' : '📖 [Guide] What is a FIR? Understanding Flight Information Regions';
-            document.getElementById('menu-fir').href = 'https://www.majosystem.com/article-fir.html' + suffix;
-            document.getElementById('menu-drone').innerHTML = isJa ? '📖 【コラム】ドローンの法律改正（イエローゾーン1000m）とNOTAM表記' : '📖 [Guide] Drone Law Updates (1000m Yellow Zone) &amp; NOTAM Terminology';
-            document.getElementById('menu-drone').href = 'https://www.majosystem.com/article-drone.html' + suffix;
-            document.getElementById('menu-military').innerHTML = isJa ? '📖 【コラム】民間と軍事で違う？特殊なNOTAMと空域制限' : '📖 [Guide] Civil vs. Military NOTAMs';
-            document.getElementById('menu-military').href = 'https://www.majosystem.com/article-military.html' + suffix;
-            document.getElementById('menu-weather').innerHTML = isJa ? '📖 【コラム】METAR・TAF（気象）とNOTAMの違いと組み合わせ方' : '📖 [Guide] METAR/TAF vs NOTAMs';
-            document.getElementById('menu-weather').href = 'https://www.majosystem.com/article-weather.html' + suffix;
-            document.getElementById('menu-faa').innerHTML = isJa ? '📖 【コラム】海外のNOTAMはどう違う？FAAフォーマットの落とし穴' : '📖 [Guide] FAA vs ICAO NOTAMs';
-            document.getElementById('menu-faa').href = 'https://www.majosystem.com/article-faa.html' + suffix;
-            document.getElementById('menu-qcode').innerHTML = isJa ? '📖 【コラム】Qコード（Q-Code）とは？NOTAMの5文字の暗号を解読する方法' : '📖 [Guide] What is a NOTAM Q-Code? Decoding the 5-Letter Code';
-            document.getElementById('menu-qcode').href = 'https://www.majosystem.com/article-qcode.html' + suffix;
-            document.getElementById('menu-tfr').innerHTML = isJa ? '📖 【コラム】TFR（一時飛行制限空域）とは？VIP移動やイベント時の空域規制' : '📖 [Guide] What is a TFR (Temporary Flight Restriction)?';
-            document.getElementById('menu-tfr').href = 'https://www.majosystem.com/article-tfr.html' + suffix;
-            document.getElementById('menu-airspace').innerHTML = isJa ? '📖 【コラム】NOTAMの高度表記（FL・AMSL・AGL）と空域クラス（Class A〜G）' : '📖 [Guide] NOTAM Altitudes (FL, AMSL, AGL) &amp; Airspace Classes A–G';
-            document.getElementById('menu-airspace').href = 'https://www.majosystem.com/article-airspace.html' + suffix;
-            document.getElementById('menu-gps-jamming').innerHTML = isJa ? '📖 【コラム】GNSS・GPS妨害（ジャミング・スプーフィング）NOTAMの読み方' : '📖 [Guide] Reading GNSS/GPS Jamming &amp; Spoofing NOTAMs';
-            document.getElementById('menu-gps-jamming').href = 'https://www.majosystem.com/article-gps-jamming.html' + suffix;
-            document.getElementById('menu-snowtam').innerHTML = isJa ? '📖 【コラム】SNOWTAM（スノーナム）とは？冬季の滑走路状態（RWYCC・GRF）' : '📖 [Guide] What is a SNOWTAM? Runway Condition Codes (RWYCC)';
-            document.getElementById('menu-snowtam').href = 'https://www.majosystem.com/article-snowtam.html' + suffix;
-        }
-
-        function switchLang(lang) {
-            const isJa = (lang === 'ja');
-            if (isJa) {
-                document.getElementById('content-ja').style.display = 'block';
-                document.getElementById('content-en').style.display = 'none';
-                document.getElementById('btn-ja').classList.add('active');
-                document.getElementById('btn-en').classList.remove('active');
-                document.title = "次世代航空ネットワーク SWIM | NOTAM MAP View";
-                document.documentElement.lang = "ja";
-            } else {
-                document.getElementById('content-ja').style.display = 'none';
-                document.getElementById('content-en').style.display = 'block';
-                document.getElementById('btn-en').classList.add('active');
-                document.getElementById('btn-ja').classList.remove('active');
-                document.title = "SWIM: Next-Gen Aviation Network | NOTAM MAP View";
-                document.documentElement.lang = "en";
-            }
-            applyNavLanguage(isJa);
-        }
-        
-        window.onload = function() {
-            const params = new URLSearchParams(window.location.search);
-            const langParam = (params.get('lang') || '').toLowerCase();
-            if (langParam === 'en') {
-                switchLang('en');
-            } else if (langParam === 'ja') {
-                switchLang('ja');
-            } else {
-                const userLang = (navigator.language || navigator.userLanguage || '').toLowerCase();
-                switchLang(userLang.startsWith('ja') ? 'ja' : 'en');
-            }
-        };
-    </script>
+<footer>
+<div class="footer-links">
+<a href="https://www.majosystem.com/">🗺️ NOTAM MAP View（トップ）</a>
+<a href="https://www.majosystem.com/about.html">ℹ️ 概要・使い方</a>
+<a href="https://www.majosystem.com/privacy.html">🛡️ プライバシーポリシー</a>
+<a href="https://www.majosystem.com/contact.html">✉️ お問い合わせ</a>
+</div>
+<div>&copy; 2026 NOTAM MAP View. All rights reserved.</div>
+</footer>
 </body>
 </html>

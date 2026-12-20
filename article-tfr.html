@@ -1,296 +1,174 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TFR（一時飛行制限空域）とは？VIP移動やイベント時の空域規制とNOTAM確認法｜NOTAM MAP View</title>
-    <meta name="description" content="アメリカFAAのTFR（Temporary Flight Restrictions）や日本の緊急用務空域・一時制限空域の仕組みを解説。無許可進入を防ぐためのNOTAM Mapでの範囲確認方法を紹介します。">
-    <link rel="canonical" href="https://www.majosystem.com/article-tfr.html" />
-    <link rel="icon" href="/icon.png" type="image/png" sizes="any">
-    <link rel="apple-touch-icon" href="/icon.png">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9711360644462159" crossorigin="anonymous"></script>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": "TFR（一時飛行制限空域）とは？VIP移動やイベント時の空域規制とNOTAM確認法",
-      "author": { "@type": "Organization", "name": "NOTAM MAP View" },
-      "publisher": { "@type": "Organization", "name": "majo system", "url": "https://www.majosystem.com/" },
-      "mainEntityOfPage": "https://www.majosystem.com/article-tfr.html"
-    }
-    </script>
-    <style>
-        :root { --bg-color: #121212; --surface-color: #1e1e1e; --surface-variant: #2a2a2a; --primary-color: #d0bcff; --primary-dark: #381e72; --text-main: #ffffff; --text-sub: #cccccc; --orange-accent: #ff9800; }
-        body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--bg-color); color: var(--text-main); line-height: 1.8; }
-
-        /* 🌟 共通ヘッダー＆ナビゲーション */
-        header { background-color: var(--surface-color); padding: 10px 16px; border-bottom: 1px solid #333; display: flex; justify-content: space-between; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 1000; }
-        .brand-link { display: flex; align-items: center; gap: 8px; color: var(--primary-color); text-decoration: none; font-weight: bold; font-size: 16px; flex-shrink: 0; }
-        .brand-link img { width: 28px; height: 28px; border-radius: 6px; }
-        .top-common-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-        .top-common-nav a, .top-common-nav button { background: none; border: none; color: #aaaaaa; text-decoration: none; font-size: 12px; font-weight: bold; padding: 6px 10px; border-radius: 6px; cursor: pointer; font-family: inherit; transition: color 0.2s, background-color 0.2s; white-space: nowrap; }
-        .top-common-nav a:hover, .top-common-nav button:hover { color: var(--primary-color); background-color: var(--surface-variant); }
-        .menu-btn { background-color: var(--surface-variant); color: var(--text-main); border: 1px solid #444; padding: 6px 12px; border-radius: 16px; font-size: 13px; font-weight: bold; cursor: pointer; flex-shrink: 0; }
-        .menu-btn:hover { background-color: #333; border-color: var(--primary-color); color: var(--primary-color); }
-        @media (max-width: 820px) { .top-common-nav { display: none; } }
-
-        .container { max-width: 820px; margin: 28px auto; padding: 0 20px 60px; }
-        .article-card { background-color: var(--surface-color); border: 1px solid #333; border-radius: 12px; padding: 28px; }
-        h1 { color: var(--primary-color); font-size: 24px; margin-top: 0; border-bottom: 2px solid #333; padding-bottom: 12px; }
-        h2 { color: #ffffff; font-size: 18px; margin-top: 28px; border-left: 4px solid var(--orange-accent); padding-left: 10px; }
-        p { color: var(--text-sub); margin-bottom: 16px; }
-        ul { color: var(--text-sub); padding-left: 22px; margin-bottom: 18px; }
-        li { margin-bottom: 8px; }
-        .cta-box { background-color: var(--surface-variant); border: 1px solid var(--primary-color); border-radius: 10px; padding: 20px; margin-top: 32px; text-align: center; }
-        .cta-btn { display: inline-block; background-color: var(--primary-color); color: var(--primary-dark); padding: 12px 24px; border-radius: 24px; text-decoration: none; font-weight: bold; margin-top: 10px; }
-
-        /* 🌟 記事下部の全コラム一覧・共通フッター */
-        .all-columns-box { margin-top: 36px; padding-top: 24px; border-top: 1px solid #333; }
-        .all-columns-box h3 { color: var(--primary-color); font-size: 16px; margin-top: 0; margin-bottom: 12px; }
-        .column-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr; gap: 8px; }
-        .column-grid a { display: block; padding: 10px 14px; background-color: #161616; border: 1px solid #333; border-radius: 8px; color: var(--orange-accent); text-decoration: none; font-size: 13px; font-weight: bold; transition: background-color 0.2s, border-color 0.2s; }
-        .column-grid a:hover { background-color: var(--surface-variant); border-color: var(--primary-color); }
-        .column-grid a.current-article { border-color: var(--primary-color); color: var(--primary-color); background-color: #231d33; }
-
-        footer { background-color: var(--surface-color); border-top: 1px solid #333; padding: 24px 20px; text-align: center; font-size: 13px; color: #888; }
-        .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-bottom: 12px; }
-        .footer-links a { color: var(--text-sub); text-decoration: none; font-weight: bold; }
-        .footer-links a:hover { color: var(--primary-color); }
-
-        /* 🌟 全コラム一覧モーダル */
-        .overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.8); display: none; justify-content: center; align-items: center; z-index: 4000; }
-        .modal-content { background-color: var(--surface-variant); width: 88%; max-width: 560px; max-height: 82vh; border-radius: 16px; display: flex; flex-direction: column; box-shadow: 0 10px 25px rgba(0,0,0,0.8); overflow: hidden; }
-        .modal-header { padding: 18px 20px 12px; font-size: 18px; font-weight: bold; color: var(--primary-color); border-bottom: 1px solid #444; }
-        .modal-body { padding: 16px 20px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 10px; }
-        .nav-link { display: flex; align-items: center; padding: 12px 14px; background-color: var(--surface-color); color: var(--text-main); text-decoration: none; border-radius: 8px; border: 1px solid #444; font-size: 14px; font-weight: bold; }
-        .nav-link:hover { background-color: #333; border-color: var(--primary-color); color: var(--primary-color); }
-        .modal-footer { padding: 10px 20px 16px; display: flex; justify-content: flex-end; }
-        .modal-btn { background: none; border: none; color: var(--primary-color); font-size: 15px; font-weight: bold; cursor: pointer; padding: 8px 16px; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TFR（一時飛行制限空域）とは？VIP移動・災害・イベント時の空域規制とNOTAM確認法｜NOTAM MAP View</title>
+<meta name="description" content="TFR（一時飛行制限）の定義と発出理由、米国FAAの制度と日本の緊急用務空域・一時制限空域との違い、NOTAM表記の読み方と地図での確認手順を解説します。">
+<link rel="canonical" href="https://www.majosystem.com/article-tfr.html">
+<link rel="alternate" hreflang="ja" href="https://www.majosystem.com/article-tfr.html">
+<link rel="alternate" hreflang="en" href="https://www.majosystem.com/en/article-tfr.html">
+<link rel="alternate" hreflang="x-default" href="https://www.majosystem.com/article-tfr.html">
+<link rel="icon" href="/icon.png" type="image/png" sizes="any">
+<link rel="apple-touch-icon" href="/icon.png">
+<meta property="og:title" content="TFR（一時飛行制限空域）とは？VIP移動・災害・イベント時の空域規制とNOTAM確認法">
+<meta property="og:description" content="TFRの発出理由、米国と日本の制度の違い、NOTAM解読例と地図確認手順を解説します。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.majosystem.com/article-tfr.html">
+<meta property="og:image" content="https://www.majosystem.com/icon.png">
+<meta property="og:locale" content="ja_JP">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9711360644462159" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"TFR（一時飛行制限空域）とは？VIP移動・災害・イベント時の空域規制とNOTAM確認法","description":"TFRの発出理由、米国と日本の制度の違い、NOTAM解読例と地図確認手順を解説します。","author":{"@type":"Person","name":"Majo"},"publisher":{"@type":"Organization","name":"majosystem","url":"https://www.majosystem.com/"},"datePublished":"2026-12-10","dateModified":"2026-12-20","image":"https://www.majosystem.com/icon.png","inLanguage":"ja","mainEntityOfPage":"https://www.majosystem.com/article-tfr.html"}
+</script>
+<style>
+:root { --bg-color: #121212; --surface-color: #1e1e1e; --surface-variant: #2a2a2a; --primary-color: #d0bcff; --primary-dark: #381e72; --text-main: #ffffff; --text-sub: #cccccc; --orange-accent: #ff9800;}
+body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--bg-color); color: var(--text-main); line-height: 1.8;}
+header { background-color: var(--surface-color); padding: 10px 16px; border-bottom: 1px solid #333; display: flex; justify-content: space-between; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 1000;}
+.brand-link { display: flex; align-items: center; gap: 8px; color: var(--primary-color); text-decoration: none; font-weight: bold; font-size: 16px; flex-shrink: 0;}
+.brand-link img { width: 28px; height: 28px; border-radius: 6px;}
+.header-right { display: flex; align-items: center; gap: 8px;}
+.top-common-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap;}
+.top-common-nav a { color: #aaaaaa; text-decoration: none; font-size: 12px; font-weight: bold; padding: 6px 10px; border-radius: 6px; white-space: nowrap;}
+.top-common-nav a:hover { color: var(--primary-color); background-color: var(--surface-variant);}
+.lang-link { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 12px; border: 1px solid #444; border-radius: 16px; background-color: var(--surface-variant); color: var(--text-main); font-size: 13px; font-weight: bold; text-decoration: none; white-space: nowrap; flex-shrink: 0;}
+.lang-link:hover { border-color: var(--primary-color); color: var(--primary-color);}
+@media (max-width: 820px) {.top-common-nav { display: none;}}
+.container { max-width: 820px; margin: 28px auto; padding: 0 20px 60px;}
+.article-card { background-color: var(--surface-color); border: 1px solid #333; border-radius: 12px; padding: 28px;}
+@media (max-width: 560px) {.article-card { padding: 20px 16px;}}
+h1 { color: var(--primary-color); font-size: 24px; margin-top: 0; border-bottom: 2px solid #333; padding-bottom: 12px;}
+h2 { color: #ffffff; font-size: 18px; margin-top: 32px; border-left: 4px solid var(--orange-accent); padding-left: 10px;}
+h3 { color: var(--primary-color); font-size: 15px; margin-top: 22px;}
+p { color: var(--text-sub); margin-bottom: 16px;}
+ul, ol { color: var(--text-sub); padding-left: 22px; margin-bottom: 18px;}
+li { margin-bottom: 8px;}
+a { color: var(--primary-color);}
+.article-meta { color: #999; font-size: 13px; margin-bottom: 20px;}
+.table-wrap { overflow-x: auto; margin: 16px 0 20px;}
+table { border-collapse: collapse; width: 100%; font-size: 14px;}
+th, td { border: 1px solid #444; padding: 8px 10px; text-align: left; vertical-align: top;}
+th { background-color: var(--surface-variant); color: var(--primary-color); white-space: nowrap;}
+td { color: var(--text-sub);}
+.code-box { background-color: #161616; border: 1px solid #444; border-radius: 8px; padding: 14px; font-family: monospace; font-size: 13px; color: #ff9800; margin: 16px 0; overflow-x: auto; white-space: pre-wrap; word-break: break-all;}
+.note-box { background-color: #231d33; border: 1px solid var(--primary-color); border-radius: 8px; padding: 14px 16px; margin: 16px 0; font-size: 14px; color: var(--text-sub);}
+.cta-box { background-color: var(--surface-variant); border: 1px solid var(--primary-color); border-radius: 10px; padding: 20px; margin-top: 32px; text-align: center;}
+.cta-btn { display: inline-block; background-color: var(--primary-color); color: var(--primary-dark); padding: 12px 24px; border-radius: 24px; text-decoration: none; font-weight: bold; margin-top: 10px;}
+.related-box { margin-top: 36px; padding-top: 24px; border-top: 1px solid #333;}
+.related-box h2 { border-left: none; padding-left: 0; margin-top: 0; font-size: 16px; color: var(--primary-color);}
+.column-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr; gap: 8px;}
+.column-grid a { display: block; padding: 10px 14px; background-color: #161616; border: 1px solid #333; border-radius: 8px; color: var(--orange-accent); text-decoration: none; font-size: 13px; font-weight: bold;}
+.column-grid a:hover { background-color: var(--surface-variant); border-color: var(--primary-color);}
+footer { background-color: var(--surface-color); border-top: 1px solid #333; padding: 24px 20px; text-align: center; font-size: 13px; color: #888;}
+.footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-bottom: 12px;}
+.footer-links a { color: var(--text-sub); text-decoration: none; font-weight: bold;}
+.footer-links a:hover { color: var(--primary-color);}
+</style>
 </head>
 <body>
-    <header>
-        <a href="https://www.majosystem.com/" class="brand-link" id="header-brand-link">
-            <img src="/icon.png" alt="NOTAM MAP View">
-            <span>NOTAM MAP View</span>
-        </a>
-        <nav class="top-common-nav" aria-label="Global Navigation">
-            <a href="https://www.majosystem.com/" id="top-nav-home">🗺️ マップ (Home)</a>
-            <a href="https://www.majosystem.com/about.html" id="top-nav-about">ℹ️ 概要・使い方</a>
-            <button type="button" onclick="openMenuModal()" id="top-nav-columns">📖 全13コラム一覧 ▾</button>
-            <a href="https://www.majosystem.com/privacy.html" id="top-nav-privacy">🛡️ プライバシーポリシー</a>
-            <a href="https://www.majosystem.com/contact.html" id="top-nav-contact">✉️ お問い合わせ</a>
-        </nav>
-        <button type="button" class="menu-btn" onclick="openMenuModal()" id="menu-btn-el">Menu / コラム</button>
-    </header>
+<header><a href="https://www.majosystem.com/" class="brand-link"><img src="/icon.png" alt="NOTAM MAP View"><span>NOTAM MAP View</span></a><div class="header-right"><nav class="top-common-nav" aria-label="メインナビゲーション"><a href="https://www.majosystem.com/">🗺️ マップ</a><a href="https://www.majosystem.com/about.html">ℹ️ 概要・使い方</a><a href="https://www.majosystem.com/privacy.html">🛡️ プライバシーポリシー</a><a href="https://www.majosystem.com/contact.html">✉️ お問い合わせ</a></nav><a class="lang-link" href="https://www.majosystem.com/en/article-tfr.html" hreflang="en" lang="en">English</a></div></header>
+<div class="container"><article class="article-card">
+<h1>TFR（一時飛行制限空域）とは？VIP移動・災害・イベント時の空域規制とNOTAM確認法</h1>
+<p class="article-meta">著者：Majo ／ 公開日：2026年12月10日 ／ 更新日：2026年12月20日</p>
 
-    <div class="container">
-        <article class="article-card">
-            <h1 id="page-h1">TFR（一時飛行制限空域）とは？VIP移動やイベント時の空域規制とNOTAM確認法</h1>
+<p>TFR（Temporary Flight Restriction、一時飛行制限）は、特定の空域への飛行を、定められた期間だけ制限または禁止する仕組みです。米国では連邦航空局（FAA）がNOTAM（航空情報）を通じて発出し、危険な状況、特別なイベント、要人の移動、安全保障上の理由などから、通常は飛行できる空域が一時的に使えなくなります。常設の禁止空域や制限空域と違い、TFRは発出から発効までが短く、範囲や時間もその都度変わるため、航空図に印刷された情報だけでは把握できません。飛行直前のNOTAM確認が欠かせない理由はここにあります。</p>
+<p>この記事では、TFRが発出される理由と米国の制度上の根拠、日本における似た仕組みとの違い、NOTAM本文での表記の読み方、そしてNOTAM MAP Viewの地図で制限範囲を確認する手順を解説します。NOTAMの基本形式に馴染みがない方は、先に<a href="https://www.majosystem.com/article-notam.html">NOTAMの基礎知識と読み方</a>を読むと理解が早くなります。なお「TFR」は本来米国の制度名であり、日本の空域制限をすべてTFRと呼ぶのは正確ではありません。その区別も本文で明確にします。</p>
 
-            <div id="content-ja">
-                <p>航空機の運航や無人航空機（ドローン）の飛行において、最も注意すべき空域規制の一つが「TFR（Temporary Flight Restrictions：一時飛行制限空域）」です。常設の制限空域とは異なり、特定の期間・時間帯に限って突発的または期間限定で設定されるため、通常の航空図（チャート）には印刷されていません。そのため、飛行直前のNOTAM確認が不可欠となります。</p>
+<h2>1. TFRとは何か――「一時的に、NOTAMで」制限する仕組み</h2>
+<p>FAAの説明では、TFRは危険な状況、特別なイベント、あるいはFAA空域全体への一般的な警告を理由に、航空交通が制限される区域を定めるNOTAMの一種です。ポイントは三つあります。第一に、制限は恒久的ではなく、開始時刻と終了時刻が定められた一時的なものです。第二に、根拠となる規則が種類ごとに分かれており、誰が、どのような運航なら入れるか（あるいは一切入れないか）が規則とNOTAM本文で決まります。第三に、制限の幾何形状は中心点からの半径で示される円形の場合もあれば、複数の座標を結ぶ多角形の場合もあり、高度の上限・下限も併せて指定されます。</p>
+<p>したがって「TFRがある」という情報だけでは不十分で、①どこを中心に、またはどの座標で囲まれた範囲か、②地表から何フィート、あるいはどのフライトレベルまでか、③いつからいつまで有効か、④どのような運航が例外として認められるか、の四点を確認して初めて、自分の飛行に影響するかどうかが判断できます。地図表示は①を直感的に掴む助けになりますが、②〜④は本文を読まなければ分かりません。</p>
 
-                <h2>1. TFRが設定される主なケース</h2>
-                <p>TFRという用語は主にアメリカ連邦航空局（FAA）の航空規則（14 CFR Part 91）で用いられますが、日本を含む世界各国でも同様の一時制限空域（Temporary Restricted Area / 緊急用務空域など）が運用されています。設定される理由は多岐にわたります。</p>
-                <ul>
-                    <li><strong>国家元首・VIPの移動（Security / VIP TFR）</strong>：大統領や首相、国賓の訪問に伴い、滞在先や移動ルートの周辺に広大な円形または多角形の飛行制限空域が設定されます。中心から半径10海里（内側コア）と30海里（外側リング）のように二重構造になることもあります。</li>
-                    <li><strong>災害発生・消火活動（Disaster / Hazard TFR）</strong>：大規模な山火事、地震、火山噴火、捜索救難活動が行われる際、消火機や救助ヘリコプターの安全を確保するために設定されます。</li>
-                    <li><strong>大規模スポーツイベント・宇宙打ち上げ</strong>：スタジアムでの大型試合開催時や、ロケット打ち上げ・航空ショーの会場周辺でも一時的な空域制限が発出されます。</li>
-                </ul>
+<h2>2. TFRが発出される主な理由</h2>
+<p>米国では、TFRの根拠は連邦規則集（14 CFR）Part 91などの条文ごとに整理されています。代表的なものは次のとおりです。</p>
+<div class="table-wrap"><table>
+<tr><th>根拠条文</th><th>対象</th><th>典型例と趣旨</th></tr>
+<tr><td>14 CFR 91.137</td><td>災害・危険区域の近傍</td><td>山火事の消火活動、洪水・地震・火山噴火などの災害救援、危険物漏洩、航空機事故現場。救援機や消火機の安全確保と、見物目的の低空飛行による二次被害の防止が目的</td></tr>
+<tr><td>14 CFR 91.138</td><td>ハワイ州の国家災害区域</td><td>ハワイにおける災害区域近傍のTFRに関する運用要件を定める特別規定</td></tr>
+<tr><td>14 CFR 91.139</td><td>緊急航空交通規則</td><td>安全保障上の理由で緊急の交通規則が発令される場合の制限</td></tr>
+<tr><td>14 CFR 91.141</td><td>大統領・副大統領など要人の近傍</td><td>要人の訪問・移動先周辺の飛行制限。制限内容はNOTAMで公表され、それに反する運航は禁止される</td></tr>
+<tr><td>14 CFR 91.143</td><td>宇宙飛行運用の近傍</td><td>ロケット打ち上げ・再突入など宇宙飛行運用に伴う飛行制限</td></tr>
+<tr><td>14 CFR 91.145</td><td>航空展示・大規模スポーツイベントの近傍</td><td>エアショーや大規模なスポーツイベント会場周辺の制限</td></tr>
+<tr><td>49 U.S.C. 44812</td><td>無人航空機（UAS）</td><td>大規模な人の集まりの上空などにおける無人航空機向けのTFR</td></tr>
+</table></div>
+<p>要人移動に伴うTFR（いわゆるVIP TFR）では、中心から半径10海里の内側区域と30海里の外側区域という二重構造が用いられることが知られています。ただし、これは大統領移動などで典型的に見られる形であって、すべてのVIP TFRや、ましてすべてのTFRに共通する寸法ではありません。実際の半径・高度・例外条件は、その都度のNOTAM本文が正であり、「いつもの10/30海里だろう」と思い込むのは危険です。同様に、災害TFRの半径も火災の規模や地形によって変わります。数字は必ず本文で確認してください。</p>
+<p>また、TFRは有人機だけの話ではありません。無人航空機（ドローン）もTFRの対象となり、許可なく進入すれば処分の対象になります。FAAは、飛行前にNOTAMを確認することを求めており、TFR一覧はFAAのTFRウェブサイトでも公開されています。ドローン運航者にとっても、飛行場所がTFRの範囲内かどうかは、飛行可否を左右する基本確認事項です。</p>
 
-                <h2>2. なぜ地図での視覚確認が重要なのか</h2>
-                <p>TFRや一時制限空域に関するNOTAMの本文（E項）には、制限の境界線を示す多数の緯度・経度座標や、中心点からの半径、有効高度（地表からFL180までなど）、そして有効期間（B項・C項のUTC時刻）が記載されています。しかし、テキストの数字を頭の中で地図に置き換えるのは容易ではなく、複雑な多角形（ポリゴン）になると自分の飛行予定ルートと重なっているかどうかを瞬時に見極めるのが困難です。</p>
-                <p>もし許可なくTFRに進入してしまうと、航空管制からの警告や要撃（インターセプト）、行政処分や罰則の対象となる重大なインシデントにつながります。こうしたリスクを防ぐため、座標データを地図上に直接プロットして確認するプロセスが現代のフライトブリーフィングでは標準となっています。</p>
+<h2>3. 日本の空域制限との違い</h2>
+<p>日本には、米国のTFRと全く同じ制度はありません。代わりに、目的ごとに異なる仕組みが組み合わさっています。代表例が、災害時の「緊急用務空域」です。これは、捜索・救助その他の緊急用務を行う航空機の飛行の安全を確保するため、国土交通大臣が指定する空域で、その空域では原則として無人航空機の飛行が禁止されます（100グラム未満の模型航空機も対象です）。指定は災害の規模に応じてその都度行われ、国土交通省のホームページなどで公示されます。無人航空機の操縦者には、飛行前に当該空域が緊急用務空域に該当するか確認する義務があり、空港周辺や人口集中地区などの許可を持っていても、緊急用務空域を飛行させることはできません。</p>
+<p>ここで注意したいのは、緊急用務空域が主に無人航空機を対象とした禁止の仕組みである点です。これを「日本のTFR」と一括りにすると、有人機に対する制限と混同してしまいます。有人機については、日本でも訓練空域や制限空域の使用、イベントや要人来訪に伴う空域調整などがNOTAMで周知されることがあり、国際標準形式のNOTAMでは「一時制限空域（Temporary Restricted Area）」として、Qコードでは「QRTCA」（RT＝一時制限空域、CA＝有効化）のように表記されます。つまり、米国では「TFR」という制度名で呼ばれるものが、ICAO形式のNOTAMの世界では一時制限空域や危険空域の有効化として表現される、と理解すると整理しやすくなります。</p>
+<div class="table-wrap"><table>
+<tr><th>観点</th><th>米国のTFR</th><th>日本の主な仕組み</th></tr>
+<tr><td>制度の単位</td><td>14 CFR Part 91などの条文ごとに類型化された一時飛行制限</td><td>目的別の仕組みの組み合わせ（緊急用務空域、制限空域・訓練空域のNOTAM周知など）</td></tr>
+<tr><td>主な対象</td><td>有人機・無人機の双方（条文により異なる）</td><td>緊急用務空域は無人航空機の飛行禁止が中心</td></tr>
+<tr><td>周知方法</td><td>NOTAM（FDC NOTAM等）で発出、FAAのTFR一覧でも公開</td><td>国土交通省の公示、NOTAM、SWIM等の航空情報サービス</td></tr>
+<tr><td>範囲の示し方</td><td>中心点＋半径、または座標列による多角形。高度範囲を併記</td><td>指定区域の範囲と期間を公示。NOTAMでは座標・半径・高度で表記</td></tr>
+</table></div>
+<p>日本の航空情報の提供基盤は、従来のAIS JAPANからSWIM（System-Wide Information Management）による情報サービスへ移行が進められています。国土交通省航空局の周知では、2026年3月4日からSWIMによる情報サービスが順次開始され、AIS JAPANのNOTAM検索機能は同日に終了するとされています。公式確認の窓口は時期によって変わるため、運航判断に使う情報源は、最新の公式案内で確認してください。</p>
 
-                <h2>3. NOTAM MAP View でのチェック手順</h2>
-                <p>「NOTAM MAP View（NOTAM Map）」では、対象のFIR（例：福岡FIRのRJJJやアメリカのKZLAなど）や空港のICAOコードを入力するだけで、テキスト内のポリゴン座標や円形エリアを自動抽出し、地図上にオレンジ色のハイライトとして描画します。さらに画面上部の「Date」フィルターを使えば、自分が飛行する予定日のUTC日付に有効なNOTAMだけに絞り込むことができるため、数週間先の事前確認にも役立ちます。</p>
+<h2>4. NOTAMでの表記の読み方（記載例）</h2>
+<p>以下は、一時制限空域NOTAMの典型的な形式を示す<strong>記載例</strong>です。実在するNOTAMではなく、形式の説明のために作成したものです。</p>
+<div class="code-box">A0456/26 NOTAMN
+Q) RJJJ/QRTCA/IV/NBO/W/000/180/3540N13945E015
+A) RJJJ B) 2612210100 C) 2612210700
+E) TEMPORARY RESTRICTED AREA ACTIVATED WI AREA BOUNDED BY
+3545N13935E 3545N13955E 3535N13955E 3535N13935E 3545N13935E.
+NO FLIGHT PERMITTED EXCEPT AUTHORIZED ACFT.
+F) SFC G) FL180</div>
+<div class="table-wrap"><table>
+<tr><th>項目</th><th>内容</th><th>解読</th></tr>
+<tr><td>Q行</td><td>RJJJ/QRTCA/IV/NBO/W/000/180/3540N13945E015</td><td>福岡FIR（RJJJ）、一時制限空域が有効化（QRTCA）、IFR/VFR両対象、航行警報（W）、地表からFL180まで、中心座標から半径15海里が影響範囲の目安</td></tr>
+<tr><td>A項</td><td>RJJJ</td><td>対象FIRは福岡</td></tr>
+<tr><td>B項 / C項</td><td>2612210100 / 2612210700</td><td>2026年12月21日01:00 UTCから07:00 UTCまで有効（日本時間では10:00〜16:00）</td></tr>
+<tr><td>E項</td><td>TEMPORARY RESTRICTED AREA ACTIVATED...</td><td>座標で囲まれた区域内で一時制限空域が有効。許可された航空機以外は飛行禁止</td></tr>
+<tr><td>F項 / G項</td><td>SFC / FL180</td><td>地表からフライトレベル180までが対象</td></tr>
+</table></div>
+<p>読み解く際の要点は、Qコードで種類を掴み（RT＝一時制限空域、RD＝危険空域、RP＝禁止空域など）、E項で正確な境界と例外条件を確認し、B項・C項（必要に応じてD項の時間帯指定）で有効期間をUTCから現地時刻に換算することです。Q行末尾の中心座標と半径は、ブリーフィングシステムが検索・選別に使う「影響範囲の目安」であり、E項の多角形そのものではありません。地図上で円だけを見て「範囲外だから大丈夫」と判断せず、E項の座標列が描く形と照合してください。</p>
+<p>米国のTFR NOTAMは、ICAO形式とは異なる国内形式で発出されることも多く、中心点の緯度経度や近傍の航法援助施設からの方位・距離で範囲が示される場合があります。形式が違っても、確認すべき四点（範囲・高度・期間・例外）は共通です。</p>
 
-                <div class="cta-box">
-                    <div style="font-weight: bold; color: #fff;">制限空域のポリゴンや円を地図でチェック</div>
-                    <p style="font-size: 13px; margin: 8px 0;">検索バーにFIRコードや空港コードを入力して、現在有効なエリアを確認できます。</p>
-                    <a href="https://www.majosystem.com/" class="cta-btn">NOTAM MAP View で空域を見る</a>
-                </div>
+<h2>5. 地図での確認手順</h2>
+<p>制限空域のNOTAMは、空港宛ではなくFIR宛に発出されることが多いため、空港コードだけでなくFIRコードでの検索が基本になります。日本であれば福岡FIRの「RJJJ」、米国であれば対象地域のARTCC（航空路交通管制センター）に対応するFIRコード、例えばロサンゼルスの「KZLA」やニューヨークの「KZNY」を入力してください。</p>
+<ol>
+<li>検索欄にFIRコード（例：RJJJ）を入力して検索する</li>
+<li>Filterスイッチをオンにし、キーワード欄に「TFR」と入力する。日本国内の制限空域を探す場合は「RESTRICTED」「TEMPO」なども併せて試す</li>
+<li>地図上に描画されたポリゴンや円が、計画中の経路・飛行エリアと重なるか確認する</li>
+<li>リストからNOTAMを選んで詳細を開き、有効期間（B項・C項）、高度範囲（F項・G項）、例外条件（E項）を確認する</li>
+<li>日付フィルターで、運航予定日に有効なNOTAMだけに絞り込む。時刻はUTC表記であることに注意し、現地時刻に換算する</li>
+<li>出発直前にもう一度確認する。TFRは短時間で発出・変更・取消されることがある</li>
+</ol>
+<p>下のボタンからは、RJJJを検索し「TFR」で絞り込んだ状態の地図を直接開けます。別の地域を調べたい場合は、開いた地図の検索欄でコードを書き換えてください。</p>
+<div class="cta-box"><div style="font-weight: bold; color: #fff;">TFR・一時制限空域を地図で確認する</div><p style="font-size: 13px; margin: 8px 0;">RJJJ（福岡FIR）のNOTAMを「TFR」キーワードで絞り込んだ状態で開きます。</p><a href="https://www.majosystem.com/?icao=RJJJ&amp;keyword=TFR&amp;filter=1" class="cta-btn">絞り込み済みの地図を開く</a></div>
 
-                <div class="all-columns-box">
-                    <h3>📖 航空情報・NOTAM解説コラム一覧（全13記事）</h3>
-                    <ul class="column-grid">
-                        <li><a href="https://www.majosystem.com/article-notam.html">📖 【コラム】初心者向け NOTAMの基礎知識と読み方</a></li>
-                        <li><a href="https://www.majosystem.com/article-icao.html">📖 【コラム】ICAOコードとは？空港を識別する4文字の秘密</a></li>
-                        <li><a href="https://www.majosystem.com/article-swim.html">📖 【コラム】AIS JapanからSWIMへ！日本の航空情報システムの進化</a></li>
-                        <li><a href="https://www.majosystem.com/article-fir.html">📖 【コラム】FIR（飛行情報区）とは？空の境界線と広域NOTAMの読み解き方</a></li>
-                        <li><a href="https://www.majosystem.com/article-drone.html">📖 【コラム】ドローンの法律改正（イエローゾーン1000m）とNOTAM表記</a></li>
-                        <li><a href="https://www.majosystem.com/article-military.html">📖 【コラム】民間と軍事で違う？特殊なNOTAMと空域制限</a></li>
-                        <li><a href="https://www.majosystem.com/article-weather.html">📖 【コラム】METAR・TAF（気象）とNOTAMの違いと組み合わせ方</a></li>
-                        <li><a href="https://www.majosystem.com/article-faa.html">📖 【コラム】海外のNOTAMはどう違う？FAAフォーマットの落とし穴</a></li>
-                        <li><a href="https://www.majosystem.com/article-qcode.html">📖 【コラム】Qコード（Q-Code）とは？NOTAMの5文字の暗号を解読する方法</a></li>
-                        <li><a href="https://www.majosystem.com/article-tfr.html" class="current-article">📖 【コラム】TFR（一時飛行制限空域）とは？VIP移動やイベント時の空域規制（閲覧中）</a></li>
-                        <li><a href="https://www.majosystem.com/article-airspace.html">📖 【コラム】NOTAMの高度表記（FL・AMSL・AGL）と空域クラス（Class A〜G）</a></li>
-                        <li><a href="https://www.majosystem.com/article-gps-jamming.html">📖 【コラム】GNSS・GPS妨害（ジャミング・スプーフィング）NOTAMの読み方</a></li>
-                        <li><a href="https://www.majosystem.com/article-snowtam.html">📖 【コラム】SNOWTAM（スノーナム）とは？冬季の滑走路状態（RWYCC・GRF）</a></li>
-                    </ul>
-                </div>
-            </div>
+<h2>6. 進入してしまった場合のリスクと注意点</h2>
+<p>許可なく制限空域に進入すると、管制からの警告や進路変更の指示、場合によっては要撃（インターセプト）の対象となり、行政処分や罰則につながる重大な事態になり得ます。特に要人移動や安全保障関連のTFRでは、対応が厳格です。「知らなかった」は通用しないため、飛行前確認は運航者の責任として位置づけられています。</p>
+<p>実務上の注意点は三つです。第一に、確認のタイミングです。TFRは計画段階では存在せず、出発直前に発出されることがあります。ブリーフィングは飛行直前にも更新してください。第二に、時刻の換算です。NOTAMの時刻はUTCが原則であり、現地時刻との取り違えは典型的なミスです。第三に、例外条件の読み落としです。「IFR機は管制承認があれば進入可」のような条件付きの制限もあれば、一切の飛行を禁じるものもあります。地図の色や形だけで判断せず、本文の例外条件まで読む習慣が重要です。</p>
+<div class="note-box"><strong>このツールの限界について：</strong>NOTAM MAP Viewは、公開されているNOTAM情報を地図表示する学習・状況把握用のツールです。描画される範囲はNOTAM本文の座標に基づくもので、公式の制限区域そのものを保証するものではありません。米国のTFRについてはFAAのTFR一覧や公式NOTAMブリーフィング、日本については国土交通省の公示や公式の航空情報サービスで、必ず最新の公式情報を確認してください。</div>
 
-            <div id="content-en" style="display: none;">
-                <p>Temporary Flight Restrictions (TFRs) and temporary restricted areas are among the most critical airspace regulations for both manned aircraft pilots and drone operators. Unlike permanent prohibited or restricted areas printed on aeronautical charts, TFRs are established dynamically for limited timeframes, making pre-flight NOTAM checks essential.</p>
+<h2>7. よくある質問</h2>
+<h3>Q. TFRと制限空域（Restricted Area）はどう違いますか？</h3>
+<p>制限空域は航空図に恒常的に設定され、条件付きで飛行が制限される空域です。TFRはNOTAMで一時的に設定される制限で、期間が過ぎれば消滅します。急に現れる点がTFRの本質であり、事前確認の重要性もそこから来ます。</p>
+<h3>Q. 空港コードで検索しても制限空域のNOTAMが出てきません。</h3>
+<p>広域の制限はFIR宛に発出されるため、空港コード検索では拾えないことがあります。RJJJのようなFIRコードで検索し、キーワードフィルターで「TFR」「RESTRICTED」を指定してください。</p>
+<h3>Q. VIP TFRは常に半径10海里と30海里の二重構造ですか？</h3>
+<p>いいえ。大統領移動などで典型的に見られる形ではありますが、寸法や条件はその都度のNOTAMで決まります。思い込みで判断せず、本文の半径・高度・例外条件を確認してください。</p>
+<h3>Q. ドローンもTFRの対象ですか？</h3>
+<p>はい。米国では無人航空機もTFRに従う必要があり、日本でも緊急用務空域では原則として無人航空機の飛行が禁止されます。飛行前の確認義務がある点も共通しています。</p>
+<h3>Q. 地図の円の外側なら制限の対象外ですか？</h3>
+<p>Q行の円は影響範囲の目安であり、実際の境界はE項の座標列で定まります。円の外でも多角形の内側ということがあり得るため、本文の座標と照合してください。</p>
+<h3>Q. TFRの有効期間中に天候などで事態が収束したらどうなりますか？</h3>
+<p>制限が不要になれば、取消や期間短縮のNOTAMが出されることがあります。逆に延長されることもあるため、最新のNOTAMが正です。</p>
 
-                <h2>1. Common Reasons for TFRs</h2>
-                <p>While the term TFR originates from FAA regulations (14 CFR Part 91), equivalent temporary restricted zones exist across ICAO member states worldwide. Typical triggers include:</p>
-                <ul>
-                    <li><strong>VIP and Head-of-State Movements</strong>: Security restrictions established around presidential or diplomatic visits, often structured as concentric rings (such as a 10 NM inner core and a 30 NM outer ring) with strict clearance requirements.</li>
-                    <li><strong>Disaster Relief and Firefighting</strong>: Airspace closed to non-participating aircraft during wildfires, earthquakes, volcanic eruptions, or search-and-rescue operations to protect low-flying emergency helicopters and air tankers.</li>
-                    <li><strong>Major Events and Space Launches</strong>: Stadium events, airshows, and rocket launch corridors where high traffic density or hazardous debris poses safety risks.</li>
-                </ul>
+<h2>出典・参考情報</h2>
+<ul>
+<li><a href="https://www.faa.gov/air_traffic/publications/atpubs/foa_html/chap20_section_1.html" target="_blank" rel="noopener">FAA: Chapter 20. Temporary Flight Restrictions (TFRs)</a>（発出理由と根拠条文の一覧）</li>
+<li><a href="https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part2_enr_section_5.1.html" target="_blank" rel="noopener">FAA AIP ENR 5.1: Prohibited, Restricted, and Other Areas</a>（TFRの目的と14 CFR各条文への言及）</li>
+<li><a href="https://tfr.faa.gov/tfr3/AboutTFRWebsite.pdf" target="_blank" rel="noopener">FAA: Temporary Flight Restrictions Website について</a>（TFRの定義と種別）</li>
+<li><a href="https://www.mlit.go.jp/koku/content/001860311.pdf" target="_blank" rel="noopener">国土交通省：無人航空機の飛行の安全に関する教則</a>（緊急用務空域の定義と確認義務）</li>
+<li><a href="https://www.mlit.go.jp/koku/content/001978778.pdf" target="_blank" rel="noopener">国土交通省航空局：SWIMによる情報サービス提供開始のお知らせ</a>（AIS JAPANからSWIMへの移行）</li>
+<li><a href="https://www.faa.gov/air_traffic/publications/atpubs/Notam_html/appendix_b.html" target="_blank" rel="noopener">FAA: International NOTAM (Q) Codes</a>（Qコード解読表）</li>
+</ul>
 
-                <h2>2. Why Visual Plotting Prevents Incursions</h2>
-                <p>TFR NOTAMs define boundaries using sequences of latitude/longitude coordinates, circular radii, altitude floors/ceilings, and UTC start/end times. Reading raw coordinates in text format makes it difficult to judge whether a planned flight path intersects a complex polygon. Unauthorized entry into an active TFR can result in air traffic interception, certificate suspension, or legal penalties.</p>
-
-                <h2>3. Checking Active Zones on NOTAM MAP View</h2>
-                <p>By searching a FIR or airport ICAO code in NOTAM MAP View, polygon boundaries and circular radii are automatically parsed and highlighted on the interactive map. Using the date filter allows pilots to isolate NOTAMs active on a specific UTC date, simplifying both immediate and advance flight planning.</p>
-
-                <div class="cta-box">
-                    <div style="font-weight: bold; color: #fff;">Check Active Polygons and Restricted Zones</div>
-                    <p style="font-size: 13px; margin: 8px 0;">Enter a FIR or airport ICAO code to visualize active boundaries on NOTAM MAP View.</p>
-                    <a href="https://www.majosystem.com/?lang=en" class="cta-btn">Explore NOTAM MAP View</a>
-                </div>
-
-                <div class="all-columns-box">
-                    <h3>📖 All 13 Aviation &amp; NOTAM Guides</h3>
-                    <ul class="column-grid">
-                        <li><a href="https://www.majosystem.com/article-notam.html?lang=en">📖 [Guide] NOTAM Basics &amp; How to Read</a></li>
-                        <li><a href="https://www.majosystem.com/article-icao.html?lang=en">📖 [Guide] What is an ICAO Code?</a></li>
-                        <li><a href="https://www.majosystem.com/article-swim.html?lang=en">📖 [Guide] Evolution of Japan Aeronautical Info: AIS Japan to SWIM</a></li>
-                        <li><a href="https://www.majosystem.com/article-fir.html?lang=en">📖 [Guide] What is a FIR? Understanding Flight Information Regions</a></li>
-                        <li><a href="https://www.majosystem.com/article-drone.html?lang=en">📖 [Guide] Drone Law Updates (1000m Yellow Zone) &amp; NOTAM Terminology</a></li>
-                        <li><a href="https://www.majosystem.com/article-military.html?lang=en">📖 [Guide] Civil vs. Military NOTAMs</a></li>
-                        <li><a href="https://www.majosystem.com/article-weather.html?lang=en">📖 [Guide] METAR/TAF vs NOTAMs</a></li>
-                        <li><a href="https://www.majosystem.com/article-faa.html?lang=en">📖 [Guide] FAA vs ICAO NOTAMs</a></li>
-                        <li><a href="https://www.majosystem.com/article-qcode.html?lang=en">📖 [Guide] What is a NOTAM Q-Code? Decoding the 5-Letter Code</a></li>
-                        <li><a href="https://www.majosystem.com/article-tfr.html?lang=en" class="current-article">📖 [Guide] What is a TFR (Temporary Flight Restriction)? (Current)</a></li>
-                        <li><a href="https://www.majosystem.com/article-airspace.html?lang=en">📖 [Guide] NOTAM Altitudes (FL, AMSL, AGL) &amp; Airspace Classes A–G</a></li>
-                        <li><a href="https://www.majosystem.com/article-gps-jamming.html?lang=en">📖 [Guide] Reading GNSS/GPS Jamming &amp; Spoofing NOTAMs</a></li>
-                        <li><a href="https://www.majosystem.com/article-snowtam.html?lang=en">📖 [Guide] What is a SNOWTAM? Runway Condition Codes (RWYCC)</a></li>
-                    </ul>
-                </div>
-            </div>
-        </article>
-    </div>
-
-    <footer>
-        <div class="footer-links">
-            <a href="https://www.majosystem.com/" id="footer-home">🗺️ NOTAM MAP View (トップ)</a>
-            <a href="https://www.majosystem.com/about.html" id="footer-about">ℹ️ About &amp; Guide (概要・使い方)</a>
-            <a href="https://www.majosystem.com/privacy.html" id="footer-privacy">🛡️ Privacy Policy (プライバシーポリシー)</a>
-            <a href="https://www.majosystem.com/contact.html" id="footer-contact">✉️ Contact Us (お問い合わせ)</a>
-        </div>
-        <div>&copy; 2026 NOTAM MAP View. All rights reserved.</div>
-    </footer>
-
-    <!-- 🌟 共通ナビゲーション＆全コラム一覧モーダル -->
-    <div id="menu-modal" class="overlay">
-        <div class="modal-content">
-            <div class="modal-header" id="menu-header-title">共通ナビゲーション / 全13コラム一覧</div>
-            <div class="modal-body">
-                <a href="https://www.majosystem.com/" class="nav-link" id="menu-home">🗺️ NOTAM MAP View トップページ (Map Home)</a>
-                <a href="https://www.majosystem.com/about.html" class="nav-link" id="menu-about">ℹ️ About &amp; Guide (概要・使い方)</a>
-                <a href="https://www.majosystem.com/privacy.html" class="nav-link" id="menu-privacy">🛡️ Privacy Policy (プライバシーポリシー)</a>
-                <a href="https://www.majosystem.com/contact.html" class="nav-link" id="menu-contact">✉️ Contact Us (お問い合わせ)</a>
-                <hr style="border: 0; border-top: 1px solid #444; margin: 4px 0; width: 100%;">
-                <a href="https://www.majosystem.com/article-notam.html" class="nav-link" id="menu-notam">📖 【コラム】初心者向け NOTAMの基礎知識と読み方</a>
-                <a href="https://www.majosystem.com/article-icao.html" class="nav-link" id="menu-icao">📖 【コラム】ICAOコードとは？空港を識別する4文字の秘密</a>
-                <a href="https://www.majosystem.com/article-swim.html" class="nav-link" id="menu-swim">📖 【コラム】AIS JapanからSWIMへ！日本の航空情報システムの進化</a>
-                <a href="https://www.majosystem.com/article-fir.html" class="nav-link" id="menu-fir">📖 【コラム】FIR（飛行情報区）とは？空の境界線と広域NOTAMの読み解き方</a>
-                <a href="https://www.majosystem.com/article-drone.html" class="nav-link" id="menu-drone">📖 【コラム】ドローンの法律改正（イエローゾーン1000m）とNOTAM表記</a>
-                <a href="https://www.majosystem.com/article-military.html" class="nav-link" id="menu-military">📖 【コラム】民間と軍事で違う？特殊なNOTAMと空域制限</a>
-                <a href="https://www.majosystem.com/article-weather.html" class="nav-link" id="menu-weather">📖 【コラム】METAR・TAF（気象）とNOTAMの違いと組み合わせ方</a>
-                <a href="https://www.majosystem.com/article-faa.html" class="nav-link" id="menu-faa">📖 【コラム】海外のNOTAMはどう違う？FAAフォーマットの落とし穴</a>
-                <a href="https://www.majosystem.com/article-qcode.html" class="nav-link" id="menu-qcode">📖 【コラム】Qコード（Q-Code）とは？NOTAMの5文字の暗号を解読する方法</a>
-                <a href="https://www.majosystem.com/article-tfr.html" class="nav-link" id="menu-tfr">📖 【コラム】TFR（一時飛行制限空域）とは？VIP移動やイベント時の空域規制</a>
-                <a href="https://www.majosystem.com/article-airspace.html" class="nav-link" id="menu-airspace">📖 【コラム】NOTAMの高度表記（FL・AMSL・AGL）と空域クラス（Class A〜G）</a>
-                <a href="https://www.majosystem.com/article-gps-jamming.html" class="nav-link" id="menu-gps-jamming">📖 【コラム】GNSS・GPS妨害（ジャミング・スプーフィング）NOTAMの読み方</a>
-                <a href="https://www.majosystem.com/article-snowtam.html" class="nav-link" id="menu-snowtam">📖 【コラム】SNOWTAM（スノーナム）とは？冬季の滑走路状態（RWYCC・GRF）</a>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="modal-btn" id="menu-close-btn" onclick="closeMenuModal()">閉じる</button>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        function openMenuModal() { document.getElementById('menu-modal').style.display = 'flex'; }
-        function closeMenuModal() { document.getElementById('menu-modal').style.display = 'none'; }
-
-        const params = new URLSearchParams(window.location.search);
-        const lang = (params.get('lang') || '').toLowerCase();
-        const isJa = lang === 'en' ? false : (lang === 'ja' ? true : (navigator.language || '').toLowerCase().startsWith('ja'));
-        document.documentElement.lang = isJa ? 'ja' : 'en';
-
-        if (!isJa) {
-            document.title = 'What is a TFR (Temporary Flight Restriction)? How to Check Airspace NOTAMs | NOTAM MAP View';
-            document.getElementById('page-h1').innerText = 'What is a TFR (Temporary Flight Restriction)? How to Check Airspace NOTAMs';
-            document.getElementById('content-ja').style.display = 'none';
-            document.getElementById('content-en').style.display = 'block';
-
-            document.getElementById('header-brand-link').href = 'https://www.majosystem.com/?lang=en';
-            document.getElementById('top-nav-home').innerText = '🗺️ Map Home';
-            document.getElementById('top-nav-home').href = 'https://www.majosystem.com/?lang=en';
-            document.getElementById('top-nav-about').innerText = 'ℹ️ About & Guide';
-            document.getElementById('top-nav-about').href = 'https://www.majosystem.com/about.html?lang=en';
-            document.getElementById('top-nav-columns').innerText = '📖 All 13 Guides ▾';
-            document.getElementById('top-nav-privacy').innerText = '🛡️ Privacy Policy';
-            document.getElementById('top-nav-privacy').href = 'https://www.majosystem.com/privacy.html?lang=en';
-            document.getElementById('top-nav-contact').innerText = '✉️ Contact';
-            document.getElementById('top-nav-contact').href = 'https://www.majosystem.com/contact.html?lang=en';
-            document.getElementById('menu-btn-el').innerText = 'Menu / Guides';
-
-            document.getElementById('footer-home').innerText = '🗺️ NOTAM MAP View (Map Home)';
-            document.getElementById('footer-home').href = 'https://www.majosystem.com/?lang=en';
-            document.getElementById('footer-about').innerText = 'ℹ️ About & Guide';
-            document.getElementById('footer-about').href = 'https://www.majosystem.com/about.html?lang=en';
-            document.getElementById('footer-privacy').innerText = '🛡️ Privacy Policy';
-            document.getElementById('footer-privacy').href = 'https://www.majosystem.com/privacy.html?lang=en';
-            document.getElementById('footer-contact').innerText = '✉️ Contact Us';
-            document.getElementById('footer-contact').href = 'https://www.majosystem.com/contact.html?lang=en';
-
-            document.getElementById('menu-header-title').innerText = 'Navigation & All 13 Aviation Guides';
-            document.getElementById('menu-close-btn').innerText = 'Close';
-            document.getElementById('menu-home').innerHTML = '🗺️ NOTAM MAP View Map Home';
-            document.getElementById('menu-home').href = 'https://www.majosystem.com/?lang=en';
-            document.getElementById('menu-about').innerHTML = 'ℹ️ About &amp; Guide';
-            document.getElementById('menu-about').href = 'https://www.majosystem.com/about.html?lang=en';
-            document.getElementById('menu-privacy').innerHTML = '🛡️ Privacy Policy';
-            document.getElementById('menu-privacy').href = 'https://www.majosystem.com/privacy.html?lang=en';
-            document.getElementById('menu-contact').innerHTML = '✉️ Contact Us';
-            document.getElementById('menu-contact').href = 'https://www.majosystem.com/contact.html?lang=en';
-
-            document.getElementById('menu-notam').innerHTML = '📖 [Guide] NOTAM Basics &amp; How to Read';
-            document.getElementById('menu-notam').href = 'https://www.majosystem.com/article-notam.html?lang=en';
-            document.getElementById('menu-icao').innerHTML = '📖 [Guide] What is an ICAO Code?';
-            document.getElementById('menu-icao').href = 'https://www.majosystem.com/article-icao.html?lang=en';
-            document.getElementById('menu-swim').innerHTML = '📖 [Guide] Evolution of Japan Aeronautical Info: AIS Japan to SWIM';
-            document.getElementById('menu-swim').href = 'https://www.majosystem.com/article-swim.html?lang=en';
-            document.getElementById('menu-fir').innerHTML = '📖 [Guide] What is a FIR? Understanding Flight Information Regions';
-            document.getElementById('menu-fir').href = 'https://www.majosystem.com/article-fir.html?lang=en';
-            document.getElementById('menu-drone').innerHTML = '📖 [Guide] Drone Law Updates (1000m Yellow Zone) &amp; NOTAM Terminology';
-            document.getElementById('menu-drone').href = 'https://www.majosystem.com/article-drone.html?lang=en';
-            document.getElementById('menu-military').innerHTML = '📖 [Guide] Civil vs. Military NOTAMs';
-            document.getElementById('menu-military').href = 'https://www.majosystem.com/article-military.html?lang=en';
-            document.getElementById('menu-weather').innerHTML = '📖 [Guide] METAR/TAF vs NOTAMs';
-            document.getElementById('menu-weather').href = 'https://www.majosystem.com/article-weather.html?lang=en';
-            document.getElementById('menu-faa').innerHTML = '📖 [Guide] FAA vs ICAO NOTAMs';
-            document.getElementById('menu-faa').href = 'https://www.majosystem.com/article-faa.html?lang=en';
-            document.getElementById('menu-qcode').innerHTML = '📖 [Guide] What is a NOTAM Q-Code? Decoding the 5-Letter Code';
-            document.getElementById('menu-qcode').href = 'https://www.majosystem.com/article-qcode.html?lang=en';
-            document.getElementById('menu-tfr').innerHTML = '📖 [Guide] What is a TFR (Temporary Flight Restriction)?';
-            document.getElementById('menu-tfr').href = 'https://www.majosystem.com/article-tfr.html?lang=en';
-            document.getElementById('menu-airspace').innerHTML = '📖 [Guide] NOTAM Altitudes (FL, AMSL, AGL) &amp; Airspace Classes A–G';
-            document.getElementById('menu-airspace').href = 'https://www.majosystem.com/article-airspace.html?lang=en';
-            document.getElementById('menu-gps-jamming').innerHTML = '📖 [Guide] Reading GNSS/GPS Jamming &amp; Spoofing NOTAMs';
-            document.getElementById('menu-gps-jamming').href = 'https://www.majosystem.com/article-gps-jamming.html?lang=en';
-            document.getElementById('menu-snowtam').innerHTML = '📖 [Guide] What is a SNOWTAM? Runway Condition Codes (RWYCC)';
-            document.getElementById('menu-snowtam').href = 'https://www.majosystem.com/article-snowtam.html?lang=en';
-        }
-    </script>
+<div class="related-box"><h2>関連記事</h2><ul class="column-grid"><li><a href="https://www.majosystem.com/article-notam.html">📖 初心者向け NOTAMの基礎知識と読み方</a></li><li><a href="https://www.majosystem.com/article-fir.html">📖 FIR（飛行情報区）とは？空の境界線と広域NOTAMの読み解き方</a></li><li><a href="https://www.majosystem.com/article-qcode.html">📖 Qコード（Q-Code）とは？NOTAMの5文字の暗号を解読する方法</a></li><li><a href="https://www.majosystem.com/article-gps-jamming.html">📖 GNSS・GPS妨害（ジャミング・スプーフィング）NOTAMの読み方</a></li></ul></div>
+</article></div>
+<footer><div class="footer-links"><a href="https://www.majosystem.com/">🗺️ NOTAM MAP View（トップ）</a><a href="https://www.majosystem.com/about.html">ℹ️ 概要・使い方</a><a href="https://www.majosystem.com/privacy.html">🛡️ プライバシーポリシー</a><a href="https://www.majosystem.com/contact.html">✉️ お問い合わせ</a></div><div>&copy; 2026 NOTAM MAP View. All rights reserved.</div></footer>
 </body>
 </html>

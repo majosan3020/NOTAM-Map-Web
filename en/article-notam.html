@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Does NOTAM Mean? How to Read a NOTAM (Q-Line and Items A-G) | NOTAM MAP View</title>
+<meta name="description" content="What NOTAM means and how to read one: the Q-line decoded field by field, items A to G, NOTAMN/NOTAMR/NOTAMC types, validity times in UTC (EST, PERM, schedules), common abbreviations, and a worked example.">
+<link rel="canonical" href="https://www.majosystem.com/en/article-notam.html">
+<link rel="alternate" hreflang="ja" href="https://www.majosystem.com/article-notam.html">
+<link rel="alternate" hreflang="en" href="https://www.majosystem.com/en/article-notam.html">
+<link rel="alternate" hreflang="x-default" href="https://www.majosystem.com/article-notam.html">
+<link rel="icon" href="/icon.png" type="image/png" sizes="any">
+<link rel="apple-touch-icon" href="/icon.png">
+<meta property="og:title" content="What Does NOTAM Mean? How to Read a NOTAM (Q-Line and Items A–G)">
+<meta property="og:description" content="A complete guide to NOTAM meaning and format: Q-line, items A-G, types, validity periods, abbreviations and a worked example.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.majosystem.com/en/article-notam.html">
+<meta property="og:image" content="https://www.majosystem.com/icon.png">
+<meta property="og:locale" content="en_US">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9711360644462159" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "What Does NOTAM Mean? How to Read a NOTAM (Q-Line and Items A–G)",
+ "description": "What NOTAM means and how to read one: the Q-line decoded field by field, items A to G, NOTAMN/NOTAMR/NOTAMC types, validity times in UTC (EST, PERM, schedules), common abbreviations, and a worked example.",
+ "author": {
+  "@type": "Person",
+  "name": "Majo"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "majosystem",
+  "url": "https://www.majosystem.com/"
+ },
+ "datePublished": "2026-12-10",
+ "dateModified": "2026-12-20",
+ "image": "https://www.majosystem.com/icon.png",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://www.majosystem.com/en/article-notam.html"
+}
+</script>
+<style>
+:root { --bg-color: #121212; --surface-color: #1e1e1e; --surface-variant: #2a2a2a; --primary-color: #d0bcff; --primary-dark: #381e72; --text-main: #ffffff; --text-sub: #cccccc; --orange-accent: #ff9800;}
+body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--bg-color); color: var(--text-main); line-height: 1.8;}
+header { background-color: var(--surface-color); padding: 10px 16px; border-bottom: 1px solid #333; display: flex; justify-content: space-between; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 1000;}
+.brand-link { display: flex; align-items: center; gap: 8px; color: var(--primary-color); text-decoration: none; font-weight: bold; font-size: 16px; flex-shrink: 0;}
+.brand-link img { width: 28px; height: 28px; border-radius: 6px;}
+.header-right { display: flex; align-items: center; gap: 8px;}
+.top-common-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap;}
+.top-common-nav a { color: #aaaaaa; text-decoration: none; font-size: 12px; font-weight: bold; padding: 6px 10px; border-radius: 6px; white-space: nowrap;}
+.top-common-nav a:hover { color: var(--primary-color); background-color: var(--surface-variant);}
+.lang-link { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 12px; border: 1px solid #444; border-radius: 16px; background-color: var(--surface-variant); color: var(--text-main); font-size: 13px; font-weight: bold; text-decoration: none; white-space: nowrap; flex-shrink: 0;}
+.lang-link:hover { border-color: var(--primary-color); color: var(--primary-color);}
+@media (max-width: 820px) {.top-common-nav { display: none;}}
+.container { max-width: 820px; margin: 28px auto; padding: 0 20px 60px;}
+.article-card { background-color: var(--surface-color); border: 1px solid #333; border-radius: 12px; padding: 28px;}
+@media (max-width: 560px) {.article-card { padding: 20px 16px;}}
+h1 { color: var(--primary-color); font-size: 24px; margin-top: 0; border-bottom: 2px solid #333; padding-bottom: 12px;}
+h2 { color: #ffffff; font-size: 18px; margin-top: 32px; border-left: 4px solid var(--orange-accent); padding-left: 10px;}
+h3 { color: var(--primary-color); font-size: 15px; margin-top: 22px;}
+p { color: var(--text-sub); margin-bottom: 16px;}
+ul, ol { color: var(--text-sub); padding-left: 22px; margin-bottom: 18px;}
+li { margin-bottom: 8px;}
+a { color: var(--primary-color);}
+.article-meta { color: #999; font-size: 13px; margin-bottom: 20px;}
+.table-wrap { overflow-x: auto; margin: 16px 0 20px;}
+table { border-collapse: collapse; width: 100%; font-size: 14px;}
+th, td { border: 1px solid #444; padding: 8px 10px; text-align: left; vertical-align: top;}
+th { background-color: var(--surface-variant); color: var(--primary-color); white-space: nowrap;}
+td { color: var(--text-sub);}
+.code-box { background-color: #161616; border: 1px solid #444; border-radius: 8px; padding: 14px; font-family: monospace; font-size: 13px; color: #ff9800; margin: 16px 0; overflow-x: auto; white-space: pre-wrap; word-break: break-all;}
+.note-box { background-color: #231d33; border: 1px solid var(--primary-color); border-radius: 8px; padding: 14px 16px; margin: 16px 0; font-size: 14px; color: var(--text-sub);}
+.cta-box { background-color: var(--surface-variant); border: 1px solid var(--primary-color); border-radius: 10px; padding: 20px; margin-top: 32px; text-align: center;}
+.cta-btn { display: inline-block; background-color: var(--primary-color); color: var(--primary-dark); padding: 12px 24px; border-radius: 24px; text-decoration: none; font-weight: bold; margin-top: 10px;}
+.related-box { margin-top: 36px; padding-top: 24px; border-top: 1px solid #333;}
+.related-box h2 { border-left: none; padding-left: 0; margin-top: 0; font-size: 16px; color: var(--primary-color);}
+.column-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr; gap: 8px;}
+.column-grid a { display: block; padding: 10px 14px; background-color: #161616; border: 1px solid #333; border-radius: 8px; color: var(--orange-accent); text-decoration: none; font-size: 13px; font-weight: bold;}
+.column-grid a:hover { background-color: var(--surface-variant); border-color: var(--primary-color);}
+footer { background-color: var(--surface-color); border-top: 1px solid #333; padding: 24px 20px; text-align: center; font-size: 13px; color: #888;}
+.footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-bottom: 12px;}
+.footer-links a { color: var(--text-sub); text-decoration: none; font-weight: bold;}
+.footer-links a:hover { color: var(--primary-color);}
+</style>
+</head>
+<body>
+<header>
+<a href="https://www.majosystem.com/en/" class="brand-link">
+<img src="/icon.png" alt="NOTAM MAP View">
+<span>NOTAM MAP View</span>
+</a>
+<div class="header-right">
+<nav class="top-common-nav" aria-label="Main navigation">
+<a href="https://www.majosystem.com/en/">🗺️ Map</a>
+<a href="https://www.majosystem.com/en/about.html">ℹ️ About &amp; Guide</a>
+<a href="https://www.majosystem.com/en/privacy.html">🛡️ Privacy Policy</a>
+<a href="https://www.majosystem.com/en/contact.html">✉️ Contact</a>
+</nav>
+<a class="lang-link" href="https://www.majosystem.com/article-notam.html" hreflang="ja" lang="ja">日本語</a>
+</div>
+</header>
+
+<div class="container">
+<article class="article-card">
+<h1>What Does NOTAM Mean? How to Read a NOTAM (Q-Line and Items A–G)</h1>
+<p class="article-meta">By Majo ／ Published: December 10, 2026 ／ Updated: December 20, 2026</p>
+
+
+<p>If you have ever searched for what "NOTAM" means, the short answer is this: a NOTAM is an official notice that tells pilots, dispatchers and other flight operations personnel about a temporary change or hazard that could affect a flight — a closed runway, an unserviceable navigation aid, a restricted area, a crane near an airport, military exercises, fireworks, or GNSS interference. The International Civil Aviation Organization (ICAO) defines it in Annex 15, <em>Aeronautical Information Services</em>, as "a notice distributed by means of telecommunication containing information concerning the establishment, condition or change in any aeronautical facility, service, procedure or hazard, the timely knowledge of which is essential to personnel concerned with flight operations."</p>
+<p>The word itself is an acronym. ICAO has traditionally expanded it as "Notice to Airmen". The U.S. Federal Aviation Administration (FAA) changed its expansion to "Notice to Air Missions" in December 2021, then changed it back to "Notice to Airmen" with effect from 10 February 2025. The abbreviation NOTAM never changed, and neither did the system behind it, which is why you will see both expansions in material of different ages. Whatever the expansion, the practical meaning is the same: this is the channel through which time-critical aeronautical changes are published.</p>
+<p>A NOTAM looks cryptic at first sight, but it is built from a small number of predictable parts. Once you can read the header line, the Q-line and items A to G, you can read a NOTAM from any country, because the format is standardised worldwide under ICAO Annex 15 and the Procedures for Air Navigation Services — Aeronautical Information Management (PANS-AIM, Doc 10066). This guide walks through each part, explains the three NOTAM types (new, replace, cancel), shows how validity times work, and finishes with a briefing procedure you can apply on a map. If the four-letter location codes are unfamiliar, our guide to <a href="https://www.majosystem.com/en/article-icao.html">ICAO codes</a> is a useful companion.</p>
+
+<h2>1. What NOTAMs Are Used For</h2>
+<p>NOTAMs exist to publish the difference between the permanent picture and today's reality. Charts and the Aeronautical Information Publication (AIP) describe the normal, enduring state of airports, airspace and procedures. Anything temporary, short-notice or newly changed is promulgated by NOTAM instead. Typical subjects include:</p>
+<ul>
+<li><strong>Aerodrome conditions</strong> — runway and taxiway closures, construction work, lighting failures, apron restrictions, changes to rescue and fire-fighting category.</li>
+<li><strong>Navigation, communication and surveillance facilities</strong> — a VOR, ILS or radar out of service or operating with limitations.</li>
+<li><strong>Airspace restrictions and hazards</strong> — military exercises, live firing, temporary restricted or danger areas, air shows, fireworks, balloon releases and unmanned aircraft activity.</li>
+<li><strong>Obstacles</strong> — temporary cranes or other obstacles, with their position and height.</li>
+<li><strong>Procedure and service changes</strong> — suspended instrument approaches, GNSS interference warnings, changes to air traffic services.</li>
+<li><strong>Other operationally significant events</strong> — search and rescue activity, volcanic activity, bird concentrations and similar hazards.</li>
+</ul>
+<p>The word "temporary" matters. ICAO guidance is that information of a temporary nature and short duration belongs in a NOTAM, while temporary changes lasting three months or longer should be published as an AIP Supplement, and permanent changes should be incorporated into the AIP itself. The ICAO global campaign on NOTAM improvement was launched precisely because old, long-lived NOTAMs had accumulated in briefing systems, burying the genuinely urgent information. In Japan, aeronautical information including digital NOTAMs and the AIP is provided by the Japan Civil Aviation Bureau through its System-Wide Information Management (SWIM) platform, into which the former AIS Japan service has been integrated.</p>
+<p>For the pilot in command, checking NOTAMs is part of the legal pre-flight preparation: you are expected to become familiar with all available information concerning the intended flight. In practice that means reviewing NOTAMs for the departure, destination and alternate aerodromes and for every flight information region (FIR) along the route, alongside weather information such as METAR and TAF.</p>
+
+<h2>2. NOTAM Types: NOTAMN, NOTAMR and NOTAMC</h2>
+<p>Every ICAO-format NOTAM begins with a header such as "A1234/26 NOTAMN". The first letter is the series, allocated by the issuing state according to subject or region; the number is a serial within the year; "/26" is the year 2026. The final group tells you the type of NOTAM.</p>
+<div class="table-wrap">
+<table>
+<tr><th>Designator</th><th>Meaning</th><th>How to treat it</th></tr>
+<tr><td>NOTAMN</td><td>New NOTAM</td><td>Publishes new information</td></tr>
+<tr><td>NOTAMR</td><td>Replacement NOTAM</td><td>Replaces an earlier NOTAM, whose number is quoted; the earlier one ceases to be valid</td></tr>
+<tr><td>NOTAMC</td><td>Cancellation NOTAM</td><td>Cancels an earlier NOTAM, for example when the activity ends early</td></tr>
+</table>
+</div>
+<p>States also issue periodic checklist NOTAMs listing the numbers of all NOTAMs currently in force in each series, so that users can verify they have not missed a message. When a condition is extended beyond its originally published end time, the normal mechanism is a NOTAMR with a new end time. This is why a briefing should always be based on the current set of NOTAMs rather than a printout from days earlier: a replacement or cancellation may have changed the picture.</p>
+
+<h2>3. The Q-Line: A Machine-Readable Summary</h2>
+<p>After the header comes the Q-line, a coded summary that briefing systems use to sort, filter and select NOTAMs for a particular flight. It consists of eight fields separated by slashes. The following is an <strong>illustrative example</strong> created to explain the format; it is not a real NOTAM.</p>
+<div class="code-box">Q) RJJJ/QRTCA/IV/BO/W/000/100/3530N13945E010</div>
+<div class="table-wrap">
+<table>
+<tr><th>Field</th><th>Example</th><th>Meaning</th></tr>
+<tr><td>FIR</td><td>RJJJ</td><td>Flight information region containing the subject; RJJJ is the Fukuoka FIR covering Japan</td></tr>
+<tr><td>NOTAM code (Q-code)</td><td>QRTCA</td><td>Five letters: Q, then a two-letter subject (RT = temporary restricted area), then a two-letter condition (CA = activated)</td></tr>
+<tr><td>Traffic</td><td>IV</td><td>I = IFR, V = VFR, IV = both; K is used for checklists</td></tr>
+<tr><td>Purpose</td><td>BO</td><td>N = immediate attention of flight crew, B = selected for the pre-flight information bulletin, O = concerning flight operations, M = miscellaneous</td></tr>
+<tr><td>Scope</td><td>W</td><td>A = aerodrome, E = en-route, W = navigation warning; combinations such as AE and AW occur</td></tr>
+<tr><td>Lower / upper limits</td><td>000/100</td><td>Vertical extent in flight levels for filtering; 000 indicates the surface and 999 indicates unlimited</td></tr>
+<tr><td>Centre and radius</td><td>3530N13945E010</td><td>Centre at 35°30′N 139°45′E with a radius of influence of 10 NM</td></tr>
+</table>
+</div>
+<p>Two points cause frequent confusion. First, the NOTAM code is five letters long, not four: the leading Q is part of the code, followed by two letters for the subject and two for the condition. QMRLC means a runway (MR) is closed (LC); QWMLW means missile, gun or rocket firing (WM) will take place (LW); QGWLF means area-wide GNSS (GW) interference (LF). Second, the Q-line coordinates, radius and flight levels are an approximate frame for computer filtering. The authoritative description of the area is in item E, and the exact vertical limits are in items F and G.</p>
+
+<h2>4. Items A to G: A Worked Example</h2>
+<p>The lettered items that follow the Q-line are the human-readable part of the message. Here is a complete <strong>illustrative example</strong> — again, not a real restriction — decoded item by item.</p>
+<div class="code-box">A1234/26 NOTAMN
+Q) RJJJ/QRTCA/IV/BO/W/000/100/3530N13945E010
+A) RJJJ B) 2612200000 C) 2612270600
+D) DAILY 0000-0600
+E) TEMPO RESTRICTED AREA ESTABLISHED WI AREA BOUNDED BY
+3535N13935E 3535N13955E 3525N13955E 3525N13935E 3535N13935E
+DUE TO MIL EXER. ACFT EXC MIL ACFT SHALL NOT ENTER.
+F) SFC G) FL100</div>
+<div class="table-wrap">
+<table>
+<tr><th>Item</th><th>Content</th><th>Decoded</th></tr>
+<tr><td>Header</td><td>A1234/26 NOTAMN</td><td>Series A, number 1234 of 2026, new NOTAM</td></tr>
+<tr><td>A)</td><td>RJJJ</td><td>Location: the Fukuoka FIR. An aerodrome NOTAM would carry an aerodrome code such as RJTT instead</td></tr>
+<tr><td>B)</td><td>2612200000</td><td>Start of validity: 00:00 UTC on 20 December 2026</td></tr>
+<tr><td>C)</td><td>2612270600</td><td>End of validity: 06:00 UTC on 27 December 2026</td></tr>
+<tr><td>D)</td><td>DAILY 0000-0600</td><td>Schedule: active only from 00:00 to 06:00 UTC each day within the B–C period</td></tr>
+<tr><td>E)</td><td>TEMPO RESTRICTED AREA...</td><td>A temporary restricted area is established within the bounded coordinates because of a military exercise; aircraft other than military aircraft must not enter</td></tr>
+<tr><td>F) / G)</td><td>SFC / FL100</td><td>Lower limit surface, upper limit flight level 100</td></tr>
+</table>
+</div>
+<p>A useful mental model is: A) where, B) and C) when, D) at what times within that period, E) what is happening, and F) and G) between which heights. Item D is present only when the activity is not continuous between B and C; without it, the NOTAM is valid throughout. Items F and G appear mainly on navigation warnings and airspace restrictions; a runway-closure NOTAM for an aerodrome normally has neither. Item E is written in plain language but with ICAO standard abbreviations, of which these are among the most common:</p>
+<div class="table-wrap">
+<table>
+<tr><th>Abbreviation</th><th>Meaning</th><th>Abbreviation</th><th>Meaning</th></tr>
+<tr><td>CLSD</td><td>Closed</td><td>U/S</td><td>Unserviceable</td></tr>
+<tr><td>AVBL / NOT AVBL</td><td>Available / not available</td><td>WI</td><td>Within</td></tr>
+<tr><td>BTN</td><td>Between</td><td>EXC</td><td>Except</td></tr>
+<tr><td>DUE TO</td><td>Because of</td><td>WIP</td><td>Work in progress</td></tr>
+<tr><td>OBST</td><td>Obstacle</td><td>TEMPO</td><td>Temporary</td></tr>
+<tr><td>EST</td><td>Estimated</td><td>PERM</td><td>Permanent</td></tr>
+<tr><td>H24</td><td>Continuous, 24 hours</td><td>UFN</td><td>Until further notice</td></tr>
+</table>
+</div>
+
+<h2>5. Reading Validity Times: UTC, EST and PERM</h2>
+<p>Items B and C use a ten-digit date-time group, YYMMDDHHMM, always in UTC. "2612200000" is therefore 20 December 2026 at 00:00 UTC — 09:00 the same morning in Japan, which is UTC+9. Because aviation works in UTC everywhere, the safest habit is to compare NOTAM times with your planned times in UTC first, and convert to local time only for intuition. Date changes around midnight UTC are a classic source of error.</p>
+<ul>
+<li><strong>EST after item C</strong> means the end time is estimated. Expect a replacement or cancellation NOTAM before that time; do not assume the condition simply evaporates at the stated moment.</li>
+<li><strong>PERM in item C</strong> means the change is permanent. It will be incorporated into the AIP or charts, after which the NOTAM is cancelled.</li>
+<li><strong>Item D schedules</strong> may specify days of the week (for example MON-FRI), lists of dates, or several time bands per day. The B–C window alone does not mean the activity is continuous.</li>
+<li><strong>Already-active NOTAMs</strong> have a B time in the past; that simply means the condition is in force now.</li>
+</ul>
+<p>When checking a NOTAM against a planned flight, test three things together: does the flight fall inside the B–C period, does it fall inside any item D schedule, and does the vertical band in items F and G overlap your planned altitude? A NOTAM that fails any one of the three may still deserve a glance — for example if your route or timing could change — but it does not constrain the flight as planned.</p>
+
+<h2>6. How to Brief NOTAMs Without Drowning</h2>
+<p>A search for a major airport or an entire FIR can return hundreds of NOTAMs. Reading every one in full is neither possible nor necessary; the skill is triage — separating the handful that affect your flight from the rest. The Q-line exists to help computers do exactly that, and a map helps you do it visually, because a polygon either overlaps your route or it does not. A practical procedure with NOTAM MAP View is:</p>
+<ol>
+<li>Search both the aerodrome codes for departure, destination and alternates (for example RJTT) and the FIR codes along the route (for example RJJJ). Wide-area warnings are addressed to the FIR, so an aerodrome-only search can miss them.</li>
+<li>Use the date filter to show only NOTAMs valid on the planned date of flight.</li>
+<li>Use the keyword filter for subjects you care about, such as RWY, CLSD, GNSS or EXER.</li>
+<li>Open first the NOTAMs whose circles or polygons overlap your route or destination, and read item E together with the validity period and vertical limits.</li>
+<li>Note the numbers of the NOTAMs that matter, and re-check shortly before departure for replacements or cancellations.</li>
+</ol>
+<div class="cta-box">
+<div style="font-weight: bold; color: #fff;">See Real NOTAMs on the Map</div>
+<p style="font-size: 13px; margin: 8px 0;">Opens NOTAMs for RJJJ (Fukuoka FIR). To look at a specific airport, replace the code in the search box, for example with RJTT.</p>
+<a href="https://www.majosystem.com/en/?icao=RJJJ" class="cta-btn">Open the RJJJ Map</a>
+</div>
+<div class="note-box">
+<strong>Limits of this tool:</strong> NOTAM MAP View plots published NOTAM information on a map for study and situational awareness. It is not a substitute for an official briefing. For operational decisions, always use the NOTAM briefing provided by the relevant aeronautical information service — in Japan, the Civil Aviation Bureau's SWIM services; in the United States, FAA NOTAM Search or Flight Service.
+</div>
+
+<h2>7. Frequently Asked Questions</h2>
+<h3>What does NOTAM stand for?</h3>
+<p>Notice to Airmen in ICAO usage and, since February 2025, again in FAA usage. The FAA used "Notice to Air Missions" between December 2021 and February 2025. The abbreviation and the system were unchanged throughout.</p>
+<h3>Who issues NOTAMs?</h3>
+<p>Each state's aeronautical information service issues them through its international NOTAM office, based on information supplied by aerodrome operators, air traffic services, the military and other originators. An individual controller does not publish NOTAMs directly.</p>
+<h3>Why does an airport search miss airspace restrictions?</h3>
+<p>Because wide-area restrictions and warnings are addressed to the FIR, with the FIR code in item A, rather than to a single aerodrome. Search by FIR code as well as by aerodrome code. Note the difference between the FIR field in the Q-line, which is present on every NOTAM, and item A, which shows what the NOTAM is actually addressed to.</p>
+<h3>Are NOTAM times local or UTC?</h3>
+<p>Always UTC, in items B, C and D alike. Convert carefully, especially when the local date differs from the UTC date.</p>
+<h3>If a NOTAM ends with EST, is it safe after the end time?</h3>
+<p>EST marks the end as an estimate, and a replacement or cancellation is expected before it. Treat the condition as unresolved until you have seen the current NOTAM set.</p>
+<h3>How do NOTAMs differ from the AIP?</h3>
+<p>The AIP and charts carry permanent information; NOTAMs carry temporary changes and short-duration hazards; AIP Supplements carry longer temporary changes. A complete briefing layers the NOTAM changes on top of the permanent AIP picture.</p>
+<h3>Do drone operators need to check NOTAMs?</h3>
+<p>Low-level activities such as fireworks, exercises and other unmanned aircraft operations are notified by NOTAM, so checking the FIR for your operating area, with attention to low vertical limits, is worthwhile. Separate national rules on drone flight still apply.</p>
+
+<h2>Sources and Further Reading</h2>
+<ul>
+<li><a href="https://www.icao.int/global-campaign-notam-improvement-notam2021" target="_blank" rel="noopener">ICAO: Global campaign on NOTAM improvement (NOTAM2021)</a> — the Annex 15 definition of a NOTAM and the treatment of long-duration NOTAMs</li>
+<li><a href="https://www.faa.gov/Air_traffic/Publications/atpubs/aim_html/chap_5.html" target="_blank" rel="noopener">FAA: Aeronautical Information Manual, Chapter 5</a> — section 5-1-3, Notice to Airmen (NOTAM) System</li>
+<li><a href="https://www.faa.gov/regulations_policies/orders_notices/index.cfm/go/document.information/documentID/1043524" target="_blank" rel="noopener">FAA: Notice (GENOT) 7930.114</a> — the February 2025 change from Notice to Air Missions back to Notice to Airmen</li>
+<li><a href="https://www.faa.gov/air_traffic/publications/atpubs/Notam_html/appendix_b.html" target="_blank" rel="noopener">FAA: International NOTAM (Q) Codes</a> — Q-code decoding tables</li>
+<li><a href="https://www.mlit.go.jp/report/press/content/001982794.pdf" target="_blank" rel="noopener">Japan Civil Aviation Bureau: SWIM information services</a> — digital NOTAM and AIP provision, and the integration of AIS Japan into SWIM (in Japanese)</li>
+</ul>
+
+
+<div class="related-box">
+<h2>Related Guides</h2>
+<ul class="column-grid">
+<li><a href="https://www.majosystem.com/en/article-icao.html">📖 What Is an ICAO Code? The 4-Letter Airport Code Explained</a></li>
+<li><a href="https://www.majosystem.com/en/article-fir.html">📖 What Is a FIR? Flight Information Regions and Wide-Area NOTAMs</a></li>
+<li><a href="https://www.majosystem.com/en/article-qcode.html">📖 NOTAM Q-Codes: Decoding the Five-Letter Code</a></li>
+<li><a href="https://www.majosystem.com/en/article-gps-jamming.html">📖 GNSS Jamming Map Guide: How to Read GPS Jamming and Spoofing NOTAMs</a></li>
+</ul>
+</div>
+</article>
+</div>
+
+<footer>
+<div class="footer-links">
+<a href="https://www.majosystem.com/en/">🗺️ NOTAM MAP View (Map)</a>
+<a href="https://www.majosystem.com/en/about.html">ℹ️ About &amp; Guide</a>
+<a href="https://www.majosystem.com/en/privacy.html">🛡️ Privacy Policy</a>
+<a href="https://www.majosystem.com/en/contact.html">✉️ Contact</a>
+</div>
+<div>&copy; 2026 NOTAM MAP View. All rights reserved.</div>
+</footer>
+</body>
+</html>

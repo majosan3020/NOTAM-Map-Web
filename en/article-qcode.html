@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOTAM Q-Codes Explained: The Five-Letter Structure, Code Tables and Search Tips | NOTAM MAP View</title>
+<meta name="description" content="How the five-letter NOTAM Q-code works (Q plus subject plus condition), tables of common subject codes such as QFA, QMR and QGW and condition codes such as LC, CA and AU, a decoded Q-line, and search tips.">
+<link rel="canonical" href="https://www.majosystem.com/en/article-qcode.html">
+<link rel="alternate" hreflang="ja" href="https://www.majosystem.com/article-qcode.html">
+<link rel="alternate" hreflang="en" href="https://www.majosystem.com/en/article-qcode.html">
+<link rel="alternate" hreflang="x-default" href="https://www.majosystem.com/article-qcode.html">
+<link rel="icon" href="/icon.png" type="image/png" sizes="any">
+<link rel="apple-touch-icon" href="/icon.png">
+<meta property="og:title" content="NOTAM Q-Codes Explained: The Five-Letter Structure, Code Tables and Search Tips">
+<meta property="og:description" content="Q-code structure, subject and condition tables, a decoded example, and search tips.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.majosystem.com/en/article-qcode.html">
+<meta property="og:image" content="https://www.majosystem.com/icon.png">
+<meta property="og:locale" content="en_US">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9711360644462159" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"NOTAM Q-Codes Explained: The Five-Letter Structure, Code Tables and Search Tips","description":"Q-code structure, subject and condition tables, a decoded example, and search tips.","author":{"@type":"Person","name":"Majo"},"publisher":{"@type":"Organization","name":"majosystem","url":"https://www.majosystem.com/"},"datePublished":"2026-12-10","dateModified":"2026-12-20","image":"https://www.majosystem.com/icon.png","inLanguage":"en","mainEntityOfPage":"https://www.majosystem.com/en/article-qcode.html"}
+</script>
+<style>
+:root { --bg-color: #121212; --surface-color: #1e1e1e; --surface-variant: #2a2a2a; --primary-color: #d0bcff; --primary-dark: #381e72; --text-main: #ffffff; --text-sub: #cccccc; --orange-accent: #ff9800;}
+body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--bg-color); color: var(--text-main); line-height: 1.8;}
+header { background-color: var(--surface-color); padding: 10px 16px; border-bottom: 1px solid #333; display: flex; justify-content: space-between; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 1000;}
+.brand-link { display: flex; align-items: center; gap: 8px; color: var(--primary-color); text-decoration: none; font-weight: bold; font-size: 16px; flex-shrink: 0;}
+.brand-link img { width: 28px; height: 28px; border-radius: 6px;}
+.header-right { display: flex; align-items: center; gap: 8px;}
+.top-common-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap;}
+.top-common-nav a { color: #aaaaaa; text-decoration: none; font-size: 12px; font-weight: bold; padding: 6px 10px; border-radius: 6px; white-space: nowrap;}
+.top-common-nav a:hover { color: var(--primary-color); background-color: var(--surface-variant);}
+.lang-link { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 12px; border: 1px solid #444; border-radius: 16px; background-color: var(--surface-variant); color: var(--text-main); font-size: 13px; font-weight: bold; text-decoration: none; white-space: nowrap; flex-shrink: 0;}
+.lang-link:hover { border-color: var(--primary-color); color: var(--primary-color);}
+@media (max-width: 820px) {.top-common-nav { display: none;}}
+.container { max-width: 820px; margin: 28px auto; padding: 0 20px 60px;}
+.article-card { background-color: var(--surface-color); border: 1px solid #333; border-radius: 12px; padding: 28px;}
+@media (max-width: 560px) {.article-card { padding: 20px 16px;}}
+h1 { color: var(--primary-color); font-size: 24px; margin-top: 0; border-bottom: 2px solid #333; padding-bottom: 12px;}
+h2 { color: #ffffff; font-size: 18px; margin-top: 32px; border-left: 4px solid var(--orange-accent); padding-left: 10px;}
+h3 { color: var(--primary-color); font-size: 15px; margin-top: 22px;}
+p { color: var(--text-sub); margin-bottom: 16px;}
+ul, ol { color: var(--text-sub); padding-left: 22px; margin-bottom: 18px;}
+li { margin-bottom: 8px;}
+a { color: var(--primary-color);}
+.article-meta { color: #999; font-size: 13px; margin-bottom: 20px;}
+.table-wrap { overflow-x: auto; margin: 16px 0 20px;}
+table { border-collapse: collapse; width: 100%; font-size: 14px;}
+th, td { border: 1px solid #444; padding: 8px 10px; text-align: left; vertical-align: top;}
+th { background-color: var(--surface-variant); color: var(--primary-color); white-space: nowrap;}
+td { color: var(--text-sub);}
+.code-box { background-color: #161616; border: 1px solid #444; border-radius: 8px; padding: 14px; font-family: monospace; font-size: 13px; color: #ff9800; margin: 16px 0; overflow-x: auto; white-space: pre-wrap; word-break: break-all;}
+.note-box { background-color: #231d33; border: 1px solid var(--primary-color); border-radius: 8px; padding: 14px 16px; margin: 16px 0; font-size: 14px; color: var(--text-sub);}
+.cta-box { background-color: var(--surface-variant); border: 1px solid var(--primary-color); border-radius: 10px; padding: 20px; margin-top: 32px; text-align: center;}
+.cta-btn { display: inline-block; background-color: var(--primary-color); color: var(--primary-dark); padding: 12px 24px; border-radius: 24px; text-decoration: none; font-weight: bold; margin-top: 10px;}
+.related-box { margin-top: 36px; padding-top: 24px; border-top: 1px solid #333;}
+.related-box h2 { border-left: none; padding-left: 0; margin-top: 0; font-size: 16px; color: var(--primary-color);}
+.column-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr; gap: 8px;}
+.column-grid a { display: block; padding: 10px 14px; background-color: #161616; border: 1px solid #333; border-radius: 8px; color: var(--orange-accent); text-decoration: none; font-size: 13px; font-weight: bold;}
+.column-grid a:hover { background-color: var(--surface-variant); border-color: var(--primary-color);}
+footer { background-color: var(--surface-color); border-top: 1px solid #333; padding: 24px 20px; text-align: center; font-size: 13px; color: #888;}
+.footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-bottom: 12px;}
+.footer-links a { color: var(--text-sub); text-decoration: none; font-weight: bold;}
+.footer-links a:hover { color: var(--primary-color);}
+</style>
+</head>
+<body>
+<header><a href="https://www.majosystem.com/en/" class="brand-link"><img src="/icon.png" alt="NOTAM MAP View"><span>NOTAM MAP View</span></a><div class="header-right"><nav class="top-common-nav" aria-label="Main navigation"><a href="https://www.majosystem.com/en/">🗺️ Map</a><a href="https://www.majosystem.com/en/about.html">ℹ️ About &amp; Guide</a><a href="https://www.majosystem.com/en/privacy.html">🛡️ Privacy Policy</a><a href="https://www.majosystem.com/en/contact.html">✉️ Contact</a></nav><a class="lang-link" href="https://www.majosystem.com/article-qcode.html" hreflang="ja" lang="ja">日本語</a></div></header>
+<div class="container"><article class="article-card">
+<h1>NOTAM Q-Codes Explained: The Five-Letter Structure, Code Tables and Search Tips</h1>
+<p class="article-meta">By Majo ／ Published: December 10, 2026 ／ Updated: December 20, 2026</p>
+
+<p>In an ICAO-format NOTAM, the element that puzzles most first-time readers is the five-letter group in the Q) line: strings such as "QMRLC" or "QRTCA". This is the NOTAM code, commonly called the Q-code. It is a standardised classification that tells briefing systems worldwide what a NOTAM is about and what state that subject is in, so that notices can be sorted, filtered and selected for a flight without anyone having to parse free text first. Where the plain language in item E varies with the issuing state and the individual drafter, the Q-code comes from a shared dictionary, which makes it the most language-independent part of the message.</p>
+<p>This guide explains the five-letter structure, tabulates the subject and condition codes you will meet most often, shows how to read the whole Q-line, decodes a worked example, and sets out how to use Q-codes when searching NOTAMs and checking them on a map with NOTAM MAP View. If the basic NOTAM format is new to you, our <a href="https://www.majosystem.com/en/article-notam.html">NOTAM basics guide</a> is a good starting point. For a topic where the subject code is the decisive clue, see also our guide to <a href="https://www.majosystem.com/en/article-gps-jamming.html">GNSS jamming and spoofing NOTAMs</a>.</p>
+
+<h2>1. The Structure: Q Plus Subject Plus Condition</h2>
+<p>Every NOTAM code has exactly five letters. The first letter is always Q, identifying the group as a NOTAM code. The second and third letters identify the subject being reported — what the notice is about. The fourth and fifth letters identify the condition or status of that subject — what has happened to it. So QMRLC divides into Q, MR for runway, and LC for closed: a runway is closed. QRTCA divides into Q, RT for temporary restricted area, and CA for activated: a temporary restricted area is being activated. Five letters, read in the right chunks, summarise the notice before you reach the plain language.</p>
+<div class="table-wrap"><table>
+<tr><th>Position</th><th>Role</th><th>Example: QMRLC</th><th>Example: QRTCA</th></tr>
+<tr><td>1st letter</td><td>Fixed identifier</td><td>Q</td><td>Q</td></tr>
+<tr><td>2nd and 3rd letters</td><td>Subject (what it is about)</td><td>MR = runway</td><td>RT = temporary restricted area</td></tr>
+<tr><td>4th and 5th letters</td><td>Condition (what state it is in)</td><td>LC = closed</td><td>CA = activated</td></tr>
+</table></div>
+<p>The first letter of the subject pair also carries a category meaning, which helps you guess the territory of an unfamiliar code. A covers airspace organisation, C communications and surveillance facilities, F aerodrome facilities and services, G GNSS services, I instrument and microwave landing systems, L lighting facilities, M movement and landing areas, N terminal and en-route navigation facilities, P air traffic procedures, R airspace restrictions, and W navigation warnings. A subject beginning with M is about runways, taxiways and aprons; one beginning with R is an airspace restriction. Condition codes are categorised too: those beginning with A concern availability, C changes, H hazard conditions, and L limitations.</p>
+<p>When a situation cannot be expressed with the listed condition codes, the code ends in XX, meaning that the condition is described in plain language in item E. QFAXX, for example, means "aerodrome — see item E". Treat XX as an instruction to stop decoding and start reading: the code deliberately declines to summarise that notice.</p>
+
+<h2>2. Common Subject Codes (2nd and 3rd Letters)</h2>
+<p>More than a hundred subject combinations are defined, but a manageable set accounts for most of what appears in everyday briefing.</p>
+<div class="table-wrap"><table>
+<tr><th>Code</th><th>Subject</th><th>Typical NOTAM</th></tr>
+<tr><td>FA</td><td>Aerodrome</td><td>Whole-airport closure or operating restriction (QFALC)</td></tr>
+<tr><td>MR</td><td>Runway</td><td>Runway closure or work in progress (QMRLC, QMRHW)</td></tr>
+<tr><td>MX</td><td>Taxiway(s)</td><td>Taxiway closure (QMXLC)</td></tr>
+<tr><td>MN / MP</td><td>Apron / aircraft stands</td><td>Parking area restrictions and closures</td></tr>
+<tr><td>IC / IL / IG</td><td>ILS / localizer / glide path</td><td>Instrument landing system unserviceable (QICAS)</td></tr>
+<tr><td>NV / ND / NM</td><td>VOR / DME / VOR-DME</td><td>Radio navigation aid outages</td></tr>
+<tr><td>GA / GW</td><td>GNSS, airfield-specific / area-wide</td><td>GNSS interference or unavailability (QGWLF, QGWAU)</td></tr>
+<tr><td>RT / RD / RP / RR</td><td>Temporary restricted / danger / prohibited / restricted area</td><td>Airspace activation (QRTCA, QRDCA)</td></tr>
+<tr><td>OB</td><td>Obstacle</td><td>Crane or other obstacle erected (QOBCE)</td></tr>
+<tr><td>LP</td><td>PAPI</td><td>Precision approach path indicator unserviceable</td></tr>
+<tr><td>AF / AR</td><td>Flight information region / ATS route</td><td>FIR or route closures and restrictions</td></tr>
+<tr><td>WE / WU / WP</td><td>Exercises / unmanned aircraft / parachute jumping and similar</td><td>Activities promulgated as navigation warnings</td></tr>
+</table></div>
+<p>Two traps are worth naming explicitly, because they appear in published summaries. First, a standalone DME is ND; NM means VOR/DME. Second, the ILS subject code is IC; there is no NI subject code in the standard table. Guessing codes from the initials of the English name is unreliable, which is why the table, not intuition, should settle doubtful cases. A related trap is that the same two letters can exist in both dictionaries with unrelated meanings: as a subject, LC is runway centre line lights, while as a condition, LC means closed. Position decides meaning, so always split the five letters before interpreting any of them.</p>
+
+<h2>3. Condition Codes (4th and 5th Letters)</h2>
+<div class="table-wrap"><table>
+<tr><th>Code</th><th>Condition</th><th>What to take from it</th></tr>
+<tr><td>LC</td><td>Closed</td><td>Frequent for runways, taxiways and aerodromes</td></tr>
+<tr><td>AS</td><td>Unserviceable</td><td>A facility or aid is not fit for use</td></tr>
+<tr><td>AU</td><td>Not available</td><td>A service, such as GNSS, is unavailable</td></tr>
+<tr><td>AK</td><td>Resumed normal operations</td><td>A previous restriction or outage has ended</td></tr>
+<tr><td>CA</td><td>Activated</td><td>Restricted and danger areas being activated</td></tr>
+<tr><td>CD / CN</td><td>Deactivated / canceled</td><td>End or cancellation of an activation</td></tr>
+<tr><td>CH</td><td>Changed</td><td>Frequencies, declared distances and similar data changed</td></tr>
+<tr><td>CE</td><td>Erected</td><td>Obstacles erected (QOBCE)</td></tr>
+<tr><td>HW</td><td>Work in progress</td><td>Runway and taxiway works (QMRHW)</td></tr>
+<tr><td>LT</td><td>Limited to</td><td>Use permitted only under stated limits</td></tr>
+<tr><td>LI / LV</td><td>Closed to IFR / closed to VFR operations</td><td>Not the same as unserviceable</td></tr>
+<tr><td>LF</td><td>Interference</td><td>GNSS interference (QGWLF) and similar</td></tr>
+<tr><td>LW</td><td>Will take place</td><td>Exercises and activities scheduled</td></tr>
+<tr><td>XX</td><td>See plain language</td><td>Item E must be read; the code does not summarise</td></tr>
+</table></div>
+<p>Condition codes have their own false friends. LI does not mean unserviceable; it means closed to IFR operations, while unserviceable is AS. AU and AS look similar but are used differently: AU says a service is not available, as in QGWAU for area-wide GNSS, while AS says a facility is unserviceable. And CL as a condition means realigned, not closed; closure is LC. Each of these errors is easy to make by expanding the letters as English abbreviations, and each changes the operational meaning, so verify against the table whenever a code is unfamiliar.</p>
+
+<h2>4. Reading the Whole Q-Line: A Worked Example</h2>
+<p>The Q-code is one element of the qualifier line, which has eight slash-separated fields: the FIR, the NOTAM code, the traffic affected, the purpose, the scope, the lower and upper limits, and a centre position with radius of influence. The following is an <strong>illustrative example</strong> in the typical format. It is not a real NOTAM; it was created to explain the format.</p>
+<div class="code-box">A0789/26 NOTAMN
+Q) RJJJ/QMRLC/IV/NBO/A/000/999/3545N14023E005
+A) RJAA B) 2612221500 C) 2612222100
+E) RWY 16R/34L CLSD DUE TO MAINT.</div>
+<div class="table-wrap"><table>
+<tr><th>Element</th><th>Example</th><th>Decoded</th></tr>
+<tr><td>FIR</td><td>RJJJ</td><td>Fukuoka FIR</td></tr>
+<tr><td>NOTAM code</td><td>QMRLC</td><td>Runway (MR) closed (LC)</td></tr>
+<tr><td>Traffic</td><td>IV</td><td>Both IFR and VFR traffic</td></tr>
+<tr><td>Purpose</td><td>NBO</td><td>Immediate attention (N), pre-flight information bulletin (B), operationally significant (O)</td></tr>
+<tr><td>Scope</td><td>A</td><td>Aerodrome; E is en-route, W is navigation warning, K is checklist</td></tr>
+<tr><td>Limits</td><td>000/999</td><td>Lower and upper limits in hundreds of feet; 000/999 means effectively no vertical limit</td></tr>
+<tr><td>Centre and radius</td><td>3545N14023E005</td><td>Centre 35°45′N 140°23′E, radius of influence 5 NM</td></tr>
+<tr><td>A)</td><td>RJAA</td><td>The aerodrome is Narita International</td></tr>
+<tr><td>B) / C)</td><td>2612221500 / 2612222100</td><td>Valid 15:00 to 21:00 UTC on 22 December 2026</td></tr>
+<tr><td>E)</td><td>RWY 16R/34L CLSD DUE TO MAINT.</td><td>Runway 16R/34L closed due to maintenance</td></tr>
+</table></div>
+<p>The centre and radius deserve a warning. They define a circle of influence that briefing systems use to decide whether a NOTAM is relevant to your route or aerodrome; they are not necessarily the boundary of the affected area. For a temporary restricted area, the exact boundary is the coordinate polygon in item E, which may extend beyond the Q-line circle in one direction and fall short in another. Scope matters for searching, too: aerodrome-scope NOTAMs are found by airport code, while en-route and navigation-warning NOTAMs are addressed to the FIR and can be missed by an airport-only search. Understanding the Q-line is therefore not academic; it determines whether your search retrieves the notices that affect you.</p>
+
+<h2>5. Using Q-Codes in Search and on the Map</h2>
+<p>Q-codes make keyword searching more reliable. Plain language varies — CLSD, CLOSED, UNSERVICEABLE, U/S — but the code is fixed, so searching by code reduces misses caused by wording differences between states.</p>
+<ol>
+<li>Enter an FIR code such as RJJJ, or an airport code, in the search box; wide-area information calls for the FIR code</li>
+<li>Switch the keyword filter on and type the Q-code you want, for example QMRLC, QRTCA or QGW</li>
+<li>If nothing matches, try the subject alone, such as QMR, and plain-language keywords such as CLSD or RESTRICTED</li>
+<li>Check whether the areas drawn on the map overlap your route or destination, then open the NOTAM details</li>
+<li>Read item E for the specific runway, exact boundary and exceptions, and convert items B and C from UTC to local time</li>
+<li>Use the date filter to keep only NOTAMs active on your planned date of flight</li>
+</ol>
+<p>The button below opens the map with RJJJ already searched and filtered by the keyword "Q". Once the map opens, replace the keyword with the specific code you are investigating, such as QMRLC.</p>
+<div class="cta-box"><div style="font-weight: bold; color: #fff;">Filter NOTAMs by Q-Code and Check Them on the Map</div><p style="font-size: 13px; margin: 8px 0;">Opens RJJJ (Fukuoka FIR) NOTAMs pre-filtered by the keyword "Q".</p><a href="https://www.majosystem.com/en/?icao=RJJJ&amp;keyword=Q&amp;filter=1" class="cta-btn">Open the Filtered Map</a></div>
+<div class="note-box"><strong>Limits of this tool:</strong> NOTAM MAP View plots published NOTAM information on a map for study and situational awareness. A Q-code is a classification symbol; operational decisions require the full official NOTAM briefing, including item E, the affected facility or area, the validity period and any exceptions.</div>
+
+<h2>6. Frequently Asked Questions</h2>
+<h3>Does the letter Q itself mean anything?</h3>
+<p>It is the fixed identifier showing that the group is a NOTAM code. The meaning sits in the following four letters: two for the subject and two for the condition.</p>
+<h3>Why do the same two letters appear as both subject and condition?</h3>
+<p>Because the subject and condition dictionaries are separate. LC as a subject means runway centre line lights; LC as a condition means closed. Position within the five letters decides which dictionary applies.</p>
+<h3>What does XX mean in a code such as QFAXX?</h3>
+<p>It means the condition cannot be expressed with the listed codes and is described in plain language in item E. Do not judge such a NOTAM by its code; read the text.</p>
+<h3>Do United States domestic NOTAMs have Q-codes?</h3>
+<p>Often not. Domestic-format NOTAMs may have no Q-line and rely on plain language, while ICAO-format NOTAMs carry the code. Choose search keywords with the format in mind.</p>
+<h3>Can I make operational decisions from the Q-code alone?</h3>
+<p>No. The code classifies the notice, but the specific runway, exact boundary, exceptions and validity period are in the body of the NOTAM. Use the code as a fast way to grasp what a notice concerns, then read it.</p>
+<h3>Where can I check the full code tables?</h3>
+<p>The FAA publishes the International NOTAM (Q) Codes decode tables covering both subject and condition codes; the link is in the sources below.</p>
+
+<h2>7. Traffic, Purpose and Scope: The Rest of the Q-Line</h2>
+<p>Three further Q-line fields repay attention because they explain why a notice appears in one briefing and not another. The traffic field shows whether the notice concerns IFR traffic (I), VFR traffic (V), both (IV), or is a checklist (K). A VFR-only restriction will not trouble an IFR flight, and recognising the field prevents both false alarms and false reassurance. The purpose field combines letters such as N for immediate attention, B for inclusion in pre-flight information bulletins, O for operational significance, M for miscellaneous information and K for checklists; briefing systems use these letters to decide what belongs in a standard pre-flight package. The scope field distinguishes aerodrome (A), en-route (E) and navigation warning (W) notices, with combinations possible. Scope is the field behind a common search failure: an en-route or warning notice addressed to the FIR simply is not attached to your destination aerodrome, so an airport-only search returns a clean-looking but incomplete result.</p>
+<p>The NOTAM type suffix completes the picture. NOTAMN is a new notice, NOTAMR replaces an earlier notice, and NOTAMC cancels one, each referring to the number it replaces or cancels. When a restriction is extended, the replacement notice is the authoritative version and the original should be disregarded, even if a search tool still displays both. Checking the type and the referenced number is a quick way to avoid briefing from a superseded text — a real risk when a temporary restricted area is repeatedly extended during a long event or exercise. Together with the Q-code, these fields turn a long list of notices into a structured set that can be filtered by subject, condition, traffic, scope and currency before a single line of plain language is read.</p>
+<h2>Sources and Further Reading</h2>
+<ul>
+<li><a href="https://www.faa.gov/air_traffic/publications/atpubs/Notam_html/appendix_b.html" target="_blank" rel="noopener">FAA: International NOTAM (Q) Codes</a> — subject and condition decode tables</li>
+<li><a href="https://www.mlit.go.jp/koku/content/001978778.pdf" target="_blank" rel="noopener">Japan Civil Aviation Bureau: Start of SWIM information services</a> — transition from AIS JAPAN to SWIM (in Japanese)</li>
+</ul>
+
+<div class="related-box"><h2>Related Guides</h2><ul class="column-grid"><li><a href="https://www.majosystem.com/en/article-notam.html">📖 NOTAM Basics and How to Read Them</a></li><li><a href="https://www.majosystem.com/en/article-gps-jamming.html">📖 GNSS Jamming Map Guide: How to Read GPS Jamming and Spoofing NOTAMs</a></li><li><a href="https://www.majosystem.com/en/article-tfr.html">📖 What Is a TFR (Temporary Flight Restriction)?</a></li><li><a href="https://www.majosystem.com/en/article-fir.html">📖 What Is a FIR? Flight Information Regions Explained</a></li></ul></div>
+</article></div>
+<footer><div class="footer-links"><a href="https://www.majosystem.com/en/">🗺️ NOTAM MAP View (Map)</a><a href="https://www.majosystem.com/en/about.html">ℹ️ About &amp; Guide</a><a href="https://www.majosystem.com/en/privacy.html">🛡️ Privacy Policy</a><a href="https://www.majosystem.com/en/contact.html">✉️ Contact</a></div><div>&copy; 2026 NOTAM MAP View. All rights reserved.</div></footer>
+</body>
+</html>

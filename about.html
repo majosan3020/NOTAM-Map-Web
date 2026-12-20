@@ -1,617 +1,218 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About &amp; Guide - NOTAM MAP View｜サイト概要・使い方・航空コラム一覧</title>
-    <meta name="description" content="NOTAM MAP View（NOTAM Map）の概要、使い方、約4分間隔の自動データ同期システム、よくある質問（FAQ）、および全13本のNOTAM・航空情報解説コラム一覧です。">
-    <link rel="canonical" href="https://www.majosystem.com/about.html" />
-    <link rel="icon" href="/icon.png" type="image/png" sizes="any">
-    <link rel="apple-touch-icon" href="/icon.png">
-
-    <!-- 構造化データ (JSON-LD) -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "AboutPage",
-      "name": "About & Guide - NOTAM MAP View",
-      "url": "https://www.majosystem.com/about.html",
-      "isPartOf": {
-        "@type": "WebSite",
-        "name": "NOTAM MAP View",
-        "url": "https://www.majosystem.com/"
-      }
-    }
-    </script>
-
-    <style>
-        :root {
-            --bg-color: #121212;
-            --surface-color: #1e1e1e;
-            --surface-variant: #2a2a2a;
-            --primary-color: #d0bcff;
-            --primary-dark: #381e72;
-            --text-main: #ffffff;
-            --text-sub: #cccccc;
-            --orange-accent: #ff9800;
-        }
-        body {
-            margin: 0;
-            padding: 0;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            line-height: 1.8;
-        }
-
-        /* 🌟 共通ヘッダー＆ナビゲーション */
-        header {
-            background-color: var(--surface-color);
-            padding: 10px 16px;
-            border-bottom: 1px solid #333;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-        .brand-link {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            color: var(--primary-color);
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 16px;
-            flex-shrink: 0;
-        }
-        .brand-link img {
-            width: 28px;
-            height: 28px;
-            border-radius: 6px;
-        }
-        .top-common-nav {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
-        .top-common-nav a,
-        .top-common-nav button {
-            background: none;
-            border: none;
-            color: #aaaaaa;
-            text-decoration: none;
-            font-size: 12px;
-            font-weight: bold;
-            padding: 6px 10px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-family: inherit;
-            transition: color 0.2s, background-color 0.2s;
-            white-space: nowrap;
-        }
-        .top-common-nav a:hover,
-        .top-common-nav button:hover {
-            color: var(--primary-color);
-            background-color: var(--surface-variant);
-        }
-        .top-common-nav a.active {
-            color: var(--primary-color);
-            background-color: var(--surface-variant);
-        }
-        .menu-btn {
-            background-color: var(--surface-variant);
-            color: var(--text-main);
-            border: 1px solid #444;
-            padding: 6px 12px;
-            border-radius: 16px;
-            font-size: 13px;
-            font-weight: bold;
-            cursor: pointer;
-            flex-shrink: 0;
-        }
-        .menu-btn:hover {
-            background-color: #333;
-            border-color: var(--primary-color);
-            color: var(--primary-color);
-        }
-        @media (max-width: 820px) {
-            .top-common-nav { display: none; }
-        }
-
-        .container {
-            max-width: 820px;
-            margin: 28px auto;
-            padding: 0 20px 60px;
-        }
-        .about-card {
-            background-color: var(--surface-color);
-            border: 1px solid #333;
-            border-radius: 12px;
-            padding: 28px;
-        }
-        h1, .page-title {
-            color: var(--primary-color);
-            font-size: 24px;
-            font-weight: bold;
-            border-bottom: 2px solid #333;
-            padding-bottom: 12px;
-            margin-top: 0;
-            margin-bottom: 20px;
-        }
-        h2:not(.page-title) {
-            color: #ffffff;
-            font-size: 18px;
-            border-left: 4px solid var(--orange-accent);
-            padding-left: 10px;
-            margin-top: 36px;
-            margin-bottom: 14px;
-        }
-        p {
-            color: var(--text-sub);
-            margin-bottom: 16px;
-        }
-        ul {
-            color: var(--text-sub);
-            margin-bottom: 20px;
-        }
-        li {
-            margin-bottom: 8px;
-        }
-        a { color: var(--orange-accent); text-decoration: none; }
-        a:hover { text-decoration: underline; }
-        .lang-en { display: none; }
-
-        .qa-box {
-            background-color: #161616;
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 15px;
-            border-left: 4px solid var(--primary-color);
-        }
-        .disclaimer-box {
-            background-color: #3a2e1f;
-            border: 1px solid var(--orange-accent);
-            padding: 16px;
-            border-radius: 8px;
-            margin-top: 10px;
-        }
-        .tech-box {
-            background-color: #1a2332;
-            border: 1px solid #2b4c7e;
-            padding: 16px;
-            border-radius: 8px;
-            margin-top: 10px;
-            margin-bottom: 15px;
-        }
-        .column-list {
-            background-color: #161616;
-            border: 1px solid #333;
-            border-radius: 8px;
-            padding: 18px 20px 18px 36px;
-        }
-        .cta-btn {
-            display: inline-block;
-            background-color: var(--primary-color);
-            color: var(--primary-dark);
-            padding: 12px 24px;
-            border-radius: 24px;
-            text-decoration: none;
-            font-weight: bold;
-            margin-top: 10px;
-        }
-        .cta-btn:hover {
-            opacity: 0.9;
-            text-decoration: none;
-        }
-
-        /* 🌟 共通フッター */
-        footer {
-            background-color: var(--surface-color);
-            border-top: 1px solid #333;
-            padding: 24px 20px;
-            text-align: center;
-            font-size: 13px;
-            color: #888;
-        }
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 16px;
-            margin-bottom: 12px;
-        }
-        .footer-links a {
-            color: var(--text-sub);
-            text-decoration: none;
-            font-weight: bold;
-        }
-        .footer-links a:hover {
-            color: var(--primary-color);
-        }
-
-        /* 🌟 全コラム一覧モーダル */
-        .overlay {
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(0,0,0,0.8);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 4000;
-        }
-        .modal-content {
-            background-color: var(--surface-variant);
-            width: 88%;
-            max-width: 560px;
-            max-height: 82vh;
-            border-radius: 16px;
-            display: flex;
-            flex-direction: column;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.8);
-            overflow: hidden;
-        }
-        .modal-header {
-            padding: 18px 20px 12px;
-            font-size: 18px;
-            font-weight: bold;
-            color: var(--primary-color);
-            border-bottom: 1px solid #444;
-        }
-        .modal-body {
-            padding: 16px 20px;
-            overflow-y: auto;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-        .nav-link {
-            display: flex;
-            align-items: center;
-            padding: 12px 14px;
-            background-color: var(--surface-color);
-            color: var(--text-main);
-            text-decoration: none;
-            border-radius: 8px;
-            border: 1px solid #444;
-            font-size: 14px;
-            font-weight: bold;
-        }
-        .nav-link:hover {
-            background-color: #333;
-            border-color: var(--primary-color);
-            color: var(--primary-color);
-            text-decoration: none;
-        }
-        .modal-footer {
-            padding: 10px 20px 16px;
-            display: flex;
-            justify-content: flex-end;
-        }
-        .modal-btn {
-            background: none;
-            border: none;
-            color: var(--primary-color);
-            font-size: 15px;
-            font-weight: bold;
-            cursor: pointer;
-            padding: 8px 16px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>サイト概要・使い方・運営者情報｜NOTAM MAP View</title>
+<meta name="description" content="NOTAM MAP View（NOTAM Map）の概要、使い方、約4分間隔の自動データ同期システム、運営者情報、よくある質問（FAQ）、および全13本のNOTAM・航空情報解説コラム一覧です。">
+<link rel="canonical" href="https://www.majosystem.com/about.html">
+<link rel="alternate" hreflang="ja" href="https://www.majosystem.com/about.html">
+<link rel="alternate" hreflang="en" href="https://www.majosystem.com/en/about.html">
+<link rel="alternate" hreflang="x-default" href="https://www.majosystem.com/about.html">
+<link rel="icon" href="/icon.png" type="image/png" sizes="any">
+<link rel="apple-touch-icon" href="/icon.png">
+<meta property="og:title" content="NOTAM MAP View について｜サイト概要・使い方・運営者情報">
+<meta property="og:description" content="NOTAMを地図で確認できるNOTAM MAP Viewの概要、使い方、データ出典、運営者情報と全13本の解説コラム一覧。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.majosystem.com/about.html">
+<meta property="og:image" content="https://www.majosystem.com/icon.png">
+<meta property="og:locale" content="ja_JP">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9711360644462159" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "name": "NOTAM MAP View について",
+  "description": "NOTAM MAP View（NOTAM Map）の概要、使い方、約4分間隔の自動データ同期システム、運営者情報、よくある質問（FAQ）、および全13本のNOTAM・航空情報解説コラム一覧です。",
+  "url": "https://www.majosystem.com/about.html",
+  "inLanguage": "ja",
+  "publisher": {
+    "@type": "Organization",
+    "name": "majosystem",
+    "url": "https://www.majosystem.com/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "NOTAM MAP View",
+    "url": "https://www.majosystem.com/"
+  },
+  "mainEntityOfPage": "https://www.majosystem.com/about.html",
+  "author": {
+    "@type": "Person",
+    "name": "Majo"
+  }
+}
+</script>
+<style>
+:root { --bg-color: #121212; --surface-color: #1e1e1e; --surface-variant: #2a2a2a; --primary-color: #d0bcff; --primary-dark: #381e72; --text-main: #ffffff; --text-sub: #cccccc; --orange-accent: #ff9800;}
+body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--bg-color); color: var(--text-main); line-height: 1.8;}
+header { background-color: var(--surface-color); padding: 10px 16px; border-bottom: 1px solid #333; display: flex; justify-content: space-between; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 1000;}
+.brand-link { display: flex; align-items: center; gap: 8px; color: var(--primary-color); text-decoration: none; font-weight: bold; font-size: 16px; flex-shrink: 0;}
+.brand-link img { width: 28px; height: 28px; border-radius: 6px;}
+.header-right { display: flex; align-items: center; gap: 8px;}
+.top-common-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap;}
+.top-common-nav a { color: #aaaaaa; text-decoration: none; font-size: 12px; font-weight: bold; padding: 6px 10px; border-radius: 6px; white-space: nowrap;}
+.top-common-nav a:hover { color: var(--primary-color); background-color: var(--surface-variant);}
+.lang-link { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 12px; border: 1px solid #444; border-radius: 16px; background-color: var(--surface-variant); color: var(--text-main); font-size: 13px; font-weight: bold; text-decoration: none; white-space: nowrap; flex-shrink: 0;}
+.lang-link:hover { border-color: var(--primary-color); color: var(--primary-color);}
+@media (max-width: 820px) {.top-common-nav { display: none;}}
+.container { max-width: 820px; margin: 28px auto; padding: 0 20px 60px;}
+.article-card { background-color: var(--surface-color); border: 1px solid #333; border-radius: 12px; padding: 28px;}
+@media (max-width: 560px) {.article-card { padding: 20px 16px;}}
+h1 { color: var(--primary-color); font-size: 24px; margin-top: 0; border-bottom: 2px solid #333; padding-bottom: 12px;}
+h2 { color: #ffffff; font-size: 18px; margin-top: 32px; border-left: 4px solid var(--orange-accent); padding-left: 10px;}
+h3 { color: var(--primary-color); font-size: 15px; margin-top: 22px;}
+p { color: var(--text-sub); margin-bottom: 16px;}
+ul, ol { color: var(--text-sub); padding-left: 22px; margin-bottom: 18px;}
+li { margin-bottom: 8px;}
+a { color: var(--primary-color);}
+.article-meta { color: #999; font-size: 13px; margin-bottom: 20px;}
+.table-wrap { overflow-x: auto; margin: 16px 0 20px;}
+table { border-collapse: collapse; width: 100%; font-size: 14px;}
+th, td { border: 1px solid #444; padding: 8px 10px; text-align: left; vertical-align: top;}
+th { background-color: var(--surface-variant); color: var(--primary-color); white-space: nowrap;}
+td { color: var(--text-sub);}
+.code-box { background-color: #161616; border: 1px solid #444; border-radius: 8px; padding: 14px; font-family: monospace; font-size: 13px; color: #ff9800; margin: 16px 0; overflow-x: auto; white-space: pre-wrap; word-break: break-all;}
+.note-box { background-color: #231d33; border: 1px solid var(--primary-color); border-radius: 8px; padding: 14px 16px; margin: 16px 0; font-size: 14px; color: var(--text-sub);}
+.info-box { background-color: #161616; border: 1px solid #444; border-radius: 8px; padding: 14px 16px; margin: 16px 0; font-size: 14px; color: var(--text-sub);}
+.cta-box { background-color: var(--surface-variant); border: 1px solid var(--primary-color); border-radius: 10px; padding: 20px; margin-top: 32px; text-align: center;}
+.cta-btn { display: inline-block; background-color: var(--primary-color); color: var(--primary-dark); padding: 12px 24px; border-radius: 24px; text-decoration: none; font-weight: bold; margin-top: 10px;}
+.related-box { margin-top: 36px; padding-top: 24px; border-top: 1px solid #333;}
+.related-box h2 { border-left: none; padding-left: 0; margin-top: 0; font-size: 16px; color: var(--primary-color);}
+.column-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr; gap: 8px;}
+.column-grid a { display: block; padding: 10px 14px; background-color: #161616; border: 1px solid #333; border-radius: 8px; color: var(--orange-accent); text-decoration: none; font-size: 13px; font-weight: bold;}
+.column-grid a:hover { background-color: var(--surface-variant); border-color: var(--primary-color);}
+footer { background-color: var(--surface-color); border-top: 1px solid #333; padding: 24px 20px; text-align: center; font-size: 13px; color: #888;}
+.footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-bottom: 12px;}
+.footer-links a { color: var(--text-sub); text-decoration: none; font-weight: bold;}
+.footer-links a:hover { color: var(--primary-color);}
+</style>
 </head>
 <body>
-    <header>
-        <a href="https://www.majosystem.com/" class="brand-link" id="header-brand-link">
-            <img src="/icon.png" alt="NOTAM MAP View">
-            <span>NOTAM MAP View</span>
-        </a>
-        <nav class="top-common-nav" aria-label="Global Navigation">
-            <a href="https://www.majosystem.com/" id="top-nav-home">🗺️ マップ (Home)</a>
-            <a href="https://www.majosystem.com/about.html" class="active" id="top-nav-about">ℹ️ 概要・使い方</a>
-            <button type="button" onclick="openMenuModal()" id="top-nav-columns">📖 全13コラム一覧 ▾</button>
-            <a href="https://www.majosystem.com/privacy.html" id="top-nav-privacy">🛡️ プライバシーポリシー</a>
-            <a href="https://www.majosystem.com/contact.html" id="top-nav-contact">✉️ お問い合わせ</a>
-        </nav>
-        <button type="button" class="menu-btn" onclick="openMenuModal()" id="menu-btn-el">Menu / コラム</button>
-    </header>
+<header>
+<a href="https://www.majosystem.com/" class="brand-link">
+<img src="/icon.png" alt="NOTAM MAP View">
+<span>NOTAM MAP View</span>
+</a>
+<div class="header-right">
+<nav class="top-common-nav" aria-label="メインナビゲーション">
+<a href="https://www.majosystem.com/">🗺️ マップ</a>
+<a href="https://www.majosystem.com/about.html">ℹ️ 概要・使い方</a>
+<a href="https://www.majosystem.com/privacy.html">🛡️ プライバシーポリシー</a>
+<a href="https://www.majosystem.com/contact.html">✉️ お問い合わせ</a>
+</nav>
+<a class="lang-link" href="https://www.majosystem.com/en/about.html" hreflang="en" lang="en">English</a>
+</div>
+</header>
 
-    <div class="container">
-        <div class="about-card">
-            <!-- 🇯🇵 日本語コンテンツ -->
-            <div class="lang-ja">
-                <h1 class="page-title">NOTAM MAP View について</h1>
-                <p>NOTAM MAP View（NOTAM Map）は、世界中の航空情報（NOTAM）を地図上で視覚的に確認できるウェブサービスです。これまでテキストベースで解読が難しかったNOTAM情報を、直感的なインターフェースでマッピングし、航空関係者や航空ファン、バーチャルパイロットの情報収集を強力にサポートします。</p>
+<div class="container">
+<article class="article-card">
 
-                <h2>NOTAM（ノータム）とは？</h2>
-                <p>NOTAM（Notice to Air Missions）とは、航空機の運航に関わる施設、業務、方式、および危険等の設定、状態、変更に関する公式な情報です。空港の滑走路閉鎖、空域の制限、航法無線施設のメンテナンスなど、安全な運航に欠かせない最新の通知が含まれます。当サイトでは、これらのテキストデータを解析し、地図上の該当エリアへ正確にマッピングしています。</p>
+<h1>NOTAM MAP View について</h1>
+<p class="article-meta">運営者: Majo ／ 更新日：2026年12月20日</p>
 
-                <h2>なぜNOTAMの視覚化が必要なのか？（開発の背景）</h2>
-                <p>従来のNOTAMは、大文字の英数字や専門的な略語で構成されたテキストデータとして配信されるため、解読には高度な専門知識と時間が必要です。さらに、座標データだけでは「実際にどの範囲の空域に影響があるのか」を瞬時にイメージすることが困難でした。</p>
-                <p>当サイトは、この複雑な情報を地図上に直接描画することで、テキストを読み解くストレスを軽減し、誰でも一目で空域の状況を把握できるようにすることを目指して個人開発されました。</p>
+<p>NOTAM MAP View（NOTAM Map）は、世界中の航空情報（NOTAM）を地図上で視覚的に確認できるウェブサービスです。これまでテキストベースで解読が難しかったNOTAM情報を、直感的なインターフェースでマッピングし、航空関係者や航空ファン、バーチャルパイロットの情報収集をサポートします。空港の滑走路閉鎖や空域制限、航法無線施設の停止といった通知は、もともと大文字の英数字と略語で書かれた短い電文として配信されます。本サイトでは、その電文に含まれる座標や半径の情報を解析して地図上に図形として描画し、「どこで・いつ・何が起きているのか」を一目で把握できるようにしています。</p>
+<p>あわせて、NOTAMの読み方や航空システムの仕組みを解説するコラムを公開しています。地図で実際のNOTAMを見ながら、コラムで略語や形式の意味を確認するという使い方ができるよう、ツールと解説記事を一体で提供しているのが本サイトの特徴です。</p>
 
-                <h2>システムの仕組みとデータ更新について</h2>
-                <div class="tech-box">
-                    <p><strong>🔄 自動同期と更新頻度</strong><br>
-                    当サイトのバックエンドサーバーでは、FAA（米国連邦航空局）等の公式データソースから提供される最新のNOTAM情報を取得し、<strong>約4分間隔で自動同期（アップデート）</strong>を行っています。常に最新の空域状況を反映できるよう、システムは24時間体制で稼働しています。</p>
-                    <p style="margin-bottom: 0;"><strong>⚡ 検索システムと再検索のお願い</strong><br>
-                    大量のデータからでもミリ秒単位で瞬時に結果を返すよう、最適化されたインデックス検索を採用しています。ただし、<strong>サーバー側のデータキャッシュ更新タイミングやバックグラウンドでのデータ再構築の瞬間と重なった場合、一時的に検索がヒットしない、あるいはエラーになることがあります</strong>。その場合は、数秒ほどお待ちいただいた上で再度検索をお試しください。</p>
-                </div>
+<h2>運営者情報</h2>
+<div class="table-wrap">
+<table>
+<tr><th>項目</th><th>内容</th></tr>
+<tr><td>サイト名</td><td>NOTAM MAP View</td></tr>
+<tr><td>運営者</td><td>Majo</td></tr>
+<tr><td>サイトURL</td><td><a href="https://www.majosystem.com/">https://www.majosystem.com/</a></td></tr>
+<tr><td>解説コラムの著者</td><td>Majo</td></tr>
+<tr><td>お問い合わせ</td><td><a href="https://www.majosystem.com/contact.html">お問い合わせフォーム</a>（不具合のご報告、機能のご要望、記事内容に関するご指摘など）</td></tr>
+</table>
+</div>
+<p>本サイトは、運営者であるMajoが個人で開発・運営しています。地図ツールの開発、データ同期システムの保守、解説コラムの執筆はいずれも運営者が行っています。航空情報は専門性が高く、表記や制度も国によって異なるため、コラムの執筆にあたってはICAO、FAA、EASAなど公的機関が公開している資料を確認しながら、できるだけ正確で分かりやすい説明を心がけています。それでも誤りや古くなった記述が残る可能性はあるため、後述する修正方針に基づいて随時見直しを行います。</p>
 
-                <h2>こんな方におすすめです（活用シーン）</h2>
-                <ul>
-                    <li><strong>航空ファン・スポッター:</strong> 航空祭などのイベントに伴う一時的な空域制限や、特別な飛行ルートの確認など、撮影や見学の事前準備の参考に。</li>
-                    <li><strong>バーチャルパイロット:</strong> フライトシミュレーター（MSFSやX-Planeなど）において、現実世界に近いリアルな運航環境を再現するための情報収集に。</li>
-                    <li><strong>ドローン（無人航空機）操縦者:</strong> 飛行予定エリア周辺での突発的な空域制限や、注意すべき障害物情報の事前確認の補助として。</li>
-                    <li><strong>航空情報の学習者:</strong> NOTAMの略語やフォーマットを勉強中の方が、実際の地図上の場所とテキストを照らし合わせて学習するためのツールとして。</li>
-                </ul>
+<h2>NOTAM（ノータム）とは？</h2>
+<p>NOTAM（Notice to Air Missions）とは、航空機の運航に関わる施設、業務、方式、および危険等の設定、状態、変更に関する公式な情報です。空港の滑走路閉鎖、空域の制限、航法無線施設のメンテナンスなど、安全な運航に欠かせない最新の通知が含まれます。チャートやAIP（航空路誌）に載る恒久的な情報とは違い、NOTAMは「今まさに起きている変化」を伝えるための速報性の高い情報です。たとえば工事による誘導路の閉鎖、軍事演習に伴う一時的な空域制限、GNSS（衛星測位）への干渉の報告などが、毎日世界中で大量に発出されています。</p>
+<p>NOTAMの電文には、対象となる空港やFIR（飛行情報区）、有効期間、高度範囲、そして本文（E項）が含まれます。本文には座標列で囲まれた区域や、中心点からの半径といった形で影響範囲が示されることが多く、この座標情報こそが地図表示の手がかりになります。当サイトでは、これらのテキストデータを解析し、地図上の該当エリアへマッピングしています。</p>
 
-                <h2>主な機能と使い方</h2>
-                <ul>
-                    <li><strong>地図上での視覚化:</strong> 取得したNOTAM情報をマップ上にピンポイントで表示し、影響範囲を直感的に把握できます。</li>
-                    <li><strong>グローバル対応:</strong> 世界中の主要な空港・FIR（飛行情報区）の情報を網羅しています。</li>
-                    <li><strong>シンプルな操作性:</strong>
-                        <ul>
-                            <li>画面上部の検索バーに目的のICAOコード（例: RJTT, RJJJ, EGLL 等）を入力して検索します。</li>
-                            <li>マップ上に表示されているNOTAMの図形やルートをクリック・タップします。</li>
-                            <li>画面上に、該当エリアで発出されているNOTAMの詳細（制限内容、有効期間など）が表示されます。</li>
-                        </ul>
-                    </li>
-                </ul>
+<h2>開発の背景：座標の文字列を地図で見たかった</h2>
+<p>開発のきっかけは、NOTAM本文に並ぶ座標の文字列を、地図の上で直接見たいという単純な動機でした。従来のNOTAMは、大文字の英数字や専門的な略語で構成されたテキストデータとして配信されるため、解読には専門知識と時間が必要です。さらに、「3500N13700E 3700N13700E …」のような座標列だけでは、実際にどの範囲の空域に影響があるのか、自分の関心のある空港や経路と重なるのかを瞬時にイメージすることが困難でした。座標を一つひとつ地図に落として確認する作業は、慣れた人でも手間のかかるものです。</p>
+<p>そこで、この複雑な情報を地図上に直接描画することで、テキストを読み解くストレスを軽減し、誰でも一目で空域の状況を把握できるようにすることを目指して、本サイトを個人開発しました。ポリゴンや円として描かれた影響範囲を見れば、広域の制限なのか空港周辺だけの話なのかが直感的に分かりますし、図形をクリックすれば元のNOTAM本文もその場で確認できます。「まず地図で大まかに掴み、次に原文で正確に読む」という流れを、ブラウザだけで完結できることが本ツールの狙いです。</p>
 
-                <div style="text-align: center; margin: 24px 0;">
-                    <a href="https://www.majosystem.com/" class="cta-btn">🗺️ NOTAM MAP View を開く</a>
-                </div>
+<h2>主な機能と使い方</h2>
+<p>基本的な使い方は次のとおりです。登録やログインは不要で、PCでもスマートフォンやタブレットのブラウザでも利用できます。</p>
+<ol>
+<li>画面上部の検索バーに、目的のICAOコードを入力して検索します。空港を調べる場合はRJTT（東京・羽田）やEGLL（ロンドン・ヒースロー）のような空港コード、広域の空域制限を調べる場合はRJJJ（福岡FIR）のようなFIRコードが適しています。GNSS干渉のような広域警告はFIR宛に発出されるため、空港コードだけでは拾えないことがあります。</li>
+<li>地図上に、該当するNOTAMの影響範囲がポリゴンや円などの図形で描画されます。気になる図形やリストの項目をクリック・タップすると、制限内容や有効期間などの詳細が表示されます。</li>
+<li>キーワードフィルターをオンにすると、「GNSS」「GPS」「CLOSED」などのキーワードでNOTAMを絞り込めます。大量のNOTAMの中から目的の情報だけを取り出したいときに有効です。</li>
+<li>日付フィルターを使うと、特定の日に有効なNOTAMだけを表示できます。先の日程の状況を確認したり、逆に期限切れの情報を除いたりするのに使えます。</li>
+<li>詳細表示では、有効期間（B項・C項、UTC表記）や高度範囲（F項・G項）もあわせて確認してください。地図の図形は水平方向の範囲を示すもので、高度や時間帯の条件は原文で読む必要があります。</li>
+</ol>
+<p>主な機能として、地図上での視覚化に加え、世界中の主要な空港・FIR（飛行情報区）の情報を網羅するグローバル対応、そして検索から詳細確認までを数クリックで済ませられるシンプルな操作性を備えています。</p>
+<div class="cta-box">
+<div style="font-weight: bold; color: #fff;">NOTAMを地図で確認する</div>
+<p style="font-size: 13px; margin: 8px 0;">ICAOコードを入力して、空港・FIRのNOTAMを地図上に表示できます。</p>
+<a href="https://www.majosystem.com/" class="cta-btn">🗺️ NOTAM MAP View を開く</a>
+</div>
 
-                <h2>NOTAM・航空システム解説コラム一覧</h2>
-                <p>NOTAMの読み解き方や航空システムの仕組みを深く理解するための解説記事を公開しています。地図ツールとあわせてご活用ください。</p>
-                <ul class="column-list">
-                    <li><a href="https://www.majosystem.com/article-notam.html">📖 【コラム】初心者向け NOTAMの基礎知識と読み方</a></li>
-                    <li><a href="https://www.majosystem.com/article-icao.html">📖 【コラム】ICAOコードとは？空港を識別する4文字の秘密</a></li>
-                    <li><a href="https://www.majosystem.com/article-swim.html">📖 【コラム】AIS JapanからSWIMへ！日本の航空情報システムの進化</a></li>
-                    <li><a href="https://www.majosystem.com/article-fir.html">📖 【コラム】FIR（飛行情報区）とは？空の境界線と広域NOTAMの読み解き方</a></li>
-                    <li><a href="https://www.majosystem.com/article-drone.html">📖 【コラム】ドローンの法律改正（イエローゾーン1000m）とNOTAM表記</a></li>
-                    <li><a href="https://www.majosystem.com/article-military.html">📖 【コラム】民間と軍事で違う？特殊なNOTAMと空域制限</a></li>
-                    <li><a href="https://www.majosystem.com/article-weather.html">📖 【コラム】METAR・TAF（気象）とNOTAMの違いと組み合わせ方</a></li>
-                    <li><a href="https://www.majosystem.com/article-faa.html">📖 【コラム】海外のNOTAMはどう違う？FAAフォーマットの落とし穴</a></li>
-                    <li><a href="https://www.majosystem.com/article-qcode.html">📖 【コラム】Qコード（Q-Code）とは？NOTAMの5文字の暗号を解読する方法</a></li>
-                    <li><a href="https://www.majosystem.com/article-tfr.html">📖 【コラム】TFR（一時飛行制限空域）とは？VIP移動やイベント時の空域規制</a></li>
-                    <li><a href="https://www.majosystem.com/article-airspace.html">📖 【コラム】NOTAMの高度表記（FL・AMSL・AGL）と空域クラス（Class A〜G）</a></li>
-                    <li><a href="https://www.majosystem.com/article-gps-jamming.html">📖 【コラム】GNSS・GPS妨害（ジャミング・スプーフィング）NOTAMの読み方</a></li>
-                    <li><a href="https://www.majosystem.com/article-snowtam.html">📖 【コラム】SNOWTAM（スノーナム）とは？冬季の滑走路状態（RWYCC・GRF）</a></li>
-                </ul>
+<h2>こんな方におすすめです（活用シーン）</h2>
+<ul>
+<li><strong>航空ファン・スポッター:</strong> 航空祭などのイベントに伴う一時的な空域制限や、特別な飛行ルートの確認など、撮影や見学の事前準備の参考に。</li>
+<li><strong>バーチャルパイロット:</strong> フライトシミュレーター（MSFSやX-Planeなど）において、現実世界に近いリアルな運航環境を再現するための情報収集に。</li>
+<li><strong>ドローン（無人航空機）操縦者:</strong> 飛行予定エリア周辺での突発的な空域制限や、注意すべき障害物情報の事前確認の補助として。</li>
+<li><strong>航空情報の学習者:</strong> NOTAMの略語やフォーマットを勉強中の方が、実際の地図上の場所とテキストを照らし合わせて学習するためのツールとして。</li>
+</ul>
 
-                <h2>よくある質問 (FAQ)</h2>
-                <div class="qa-box">
-                    <p style="margin-bottom: 0;"><strong>Q. 検索してもNOTAMが表示されない、またはエラーになることがあります</strong><br>
-                    A. バックエンドのデータ更新（約4分おきの同期処理）のタイミングと重なった場合、一時的に検索結果が返らないことがあります。数秒〜1分ほど経過した後に、もう一度検索をお試しください。また、入力されたICAOコードに誤りがないかもご確認ください。</p>
-                </div>
-                <div class="qa-box">
-                    <p style="margin-bottom: 0;"><strong>Q. どのエリアのNOTAMに対応していますか？</strong><br>
-                    A. グローバルなAPIを利用しているため、世界中の主要な空港および空域のNOTAM情報をカバーしています。検索バーから目的のICAOコードを入力してご確認ください。</p>
-                </div>
-                <div class="qa-box">
-                    <p style="margin-bottom: 0;"><strong>Q. スマートフォンやタブレットでも使えますか？</strong><br>
-                    A. はい、レスポンシブデザインに対応しているため、PCだけでなくスマートフォンやタブレットのブラウザからも快適にご利用いただけます。</p>
-                </div>
+<h2>データ出典と更新の仕組み</h2>
+<p>当サイトのバックエンドサーバーでは、FAA（米国連邦航空局）等の公式データソースから提供される最新のNOTAM情報を取得し、<strong>約4分間隔で自動同期（アップデート）</strong>を行っています。常に最新の空域状況を反映できるよう、システムは24時間体制で稼働しています。つまり、表示されているNOTAMは、各国の航空当局が発出した公式のNOTAM情報をもとにしています。ただし、公式情報を取得して地図表示用に解析・描画しているのは当サイトのシステムであり、表示内容そのものが公式のブリーフィングに代わるものではありません。</p>
+<p>検索については、大量のデータからでも素早く結果を返すよう、最適化されたインデックス検索を採用しています。ただし、<strong>サーバー側のデータキャッシュ更新タイミングやバックグラウンドでのデータ再構築の瞬間と重なった場合、一時的に検索がヒットしない、あるいはエラーになることがあります</strong>。その場合は、数秒ほどお待ちいただいた上で再度検索をお試しください。また、同期の間隔や解析処理の都合により、公式情報の発出から本サイトへの反映までに遅延が生じたり、一部のNOTAMが欠落したり、座標の解析に誤りが生じたりする可能性があります。</p>
 
-                <h2>免責事項および広告配信について</h2>
-                <div class="disclaimer-box">
-                    <p><strong>免責事項：</strong>当サイト（NOTAM MAP View）で提供する情報は、外部APIから取得したデータを視覚化したものであり、あくまで参考情報（Reference only）として提供するものです。データの遅延、欠落、または解析エラーが発生する可能性があるため、<strong>実際の飛行計画（フライトプラン）の作成や、現実の航空機の運航には絶対に使用しないでください。</strong> 実運航の際は、必ず各国の航空情報機関（AIS）や関連当局が発行する公式の最新NOTAMをご確認ください。当サイトの利用により生じたいかなる損害についても、運営者は一切の責任を負いかねます。</p>
-                    <p><strong>広告配信について：</strong>当サイトでは、第三者配信の広告サービス（Google AdSense）を利用しています。広告配信事業者は、ユーザーの興味に応じた広告を表示するためにCookieを使用することがあります。</p>
-                    <p style="margin-bottom: 0;"><a href="https://www.majosystem.com/privacy.html">🛡️ プライバシーポリシー</a> ｜ <a href="https://www.majosystem.com/contact.html">✉️ お問い合わせ</a></p>
-                </div>
-            </div>
+<h2>解説コラム一覧（全13本）</h2>
+<p>NOTAMの読み解き方や航空システムの仕組みを深く理解するための解説記事を公開しています。地図ツールとあわせてご活用ください。著者はいずれも運営者のMajoです。</p>
+<ul class="column-grid">
+<li><a href="https://www.majosystem.com/article-notam.html">📖 【コラム】初心者向け NOTAMの基礎知識と読み方</a></li>
+<li><a href="https://www.majosystem.com/article-icao.html">📖 【コラム】ICAOコードとは？空港を識別する4文字の秘密</a></li>
+<li><a href="https://www.majosystem.com/article-swim.html">📖 【コラム】AIS JapanからSWIMへ！日本の航空情報システムの進化</a></li>
+<li><a href="https://www.majosystem.com/article-fir.html">📖 【コラム】FIR（飛行情報区）とは？空の境界線と広域NOTAMの読み解き方</a></li>
+<li><a href="https://www.majosystem.com/article-drone.html">📖 【コラム】ドローンの法律改正（イエローゾーン1000m）とNOTAM表記</a></li>
+<li><a href="https://www.majosystem.com/article-military.html">📖 【コラム】民間と軍事で違う？特殊なNOTAMと空域制限</a></li>
+<li><a href="https://www.majosystem.com/article-weather.html">📖 【コラム】METAR・TAF（気象）とNOTAMの違いと組み合わせ方</a></li>
+<li><a href="https://www.majosystem.com/article-faa.html">📖 【コラム】海外のNOTAMはどう違う？FAAフォーマットの落とし穴</a></li>
+<li><a href="https://www.majosystem.com/article-qcode.html">📖 【コラム】Qコード（Q-Code）とは？NOTAMの5文字の暗号を解読する方法</a></li>
+<li><a href="https://www.majosystem.com/article-tfr.html">📖 【コラム】TFR（一時飛行制限空域）とは？VIP移動やイベント時の空域規制</a></li>
+<li><a href="https://www.majosystem.com/article-airspace.html">📖 【コラム】NOTAMの高度表記（FL・AMSL・AGL）と空域クラス（Class A〜G）</a></li>
+<li><a href="https://www.majosystem.com/article-gps-jamming.html">📖 【コラム】GNSS・GPS妨害（ジャミング・スプーフィング）NOTAMの読み方</a></li>
+<li><a href="https://www.majosystem.com/article-snowtam.html">📖 【コラム】SNOWTAM（スノーナム）とは？冬季の滑走路状態（RWYCC・GRF）</a></li>
+</ul>
 
-            <!-- 🇺🇸 英語コンテンツ -->
-            <div class="lang-en">
-                <h2 class="page-title">About NOTAM MAP View</h2>
-                <p>NOTAM MAP View is a specialized NOTAM Map web service that allows you to visually check aviation information (NOTAMs) from around the world on an interactive map. By mapping NOTAM information—which has traditionally been difficult to decipher in its text-based format—onto an intuitive interface, we support information gathering for aviation professionals, aviation enthusiasts, and virtual pilots.</p>
+<h2>更新方針と修正・お問い合わせについて</h2>
+<p>地図ツールのデータは約4分間隔で自動同期されますが、解説コラムや本ページのような固定ページは、制度や表記の変更、誤りの発見に応じて運営者が随時更新します。内容を修正した場合は、各記事・ページに表示される更新日を改めることを基本とします。航空情報の分野では、NOTAMの形式や各国の制度が少しずつ変わっていくため、古い記述が残っていないか定期的に見直すよう努めます。</p>
+<p>記事の内容に関する誤りのご指摘、不具合のご報告、機能に関するご要望は、<a href="https://www.majosystem.com/contact.html">お問い合わせフォーム</a>からお送りください。ご指摘をいただいた場合は、公的機関の資料などと照らし合わせて内容を確認し、修正が必要と判断したものから順次反映します。個人運営のため、すべてのご要望にお応えできるとは限りませんが、いただいたご意見はサービス改善の参考として大切に扱います。なお、個別の運航判断に関するご相談にはお答えできませんので、その点はご了承ください。</p>
 
-                <h2>What is a NOTAM?</h2>
-                <p>A NOTAM (Notice to Air Missions) is official information containing details concerning the establishment, condition, or change in any aeronautical facility, service, procedure, or hazard. It includes the latest notices essential for safe operations, such as airport runway closures, airspace restrictions, and navigational radio facility maintenance. This site parses these text data and maps them to the corresponding areas on the map.</p>
+<h2>よくある質問 (FAQ)</h2>
+<h3>Q. 検索してもNOTAMが表示されない、またはエラーになることがあります</h3>
+<p>A. バックエンドのデータ更新（約4分おきの同期処理）のタイミングと重なった場合、一時的に検索結果が返らないことがあります。数秒〜1分ほど経過した後に、もう一度検索をお試しください。また、入力されたICAOコードに誤りがないかもご確認ください。広域の警告を探している場合は、空港コードではなくFIRコードでの検索もお試しください。</p>
+<h3>Q. どのエリアのNOTAMに対応していますか？</h3>
+<p>A. 世界中の主要な空港および空域のNOTAM情報をカバーしています。検索バーから目的のICAOコードを入力してご確認ください。</p>
+<h3>Q. スマートフォンやタブレットでも使えますか？</h3>
+<p>A. はい、レスポンシブデザインに対応しているため、PCだけでなくスマートフォンやタブレットのブラウザからも快適にご利用いただけます。</p>
+<h3>Q. 表示されている図形の範囲外なら安全ということですか？</h3>
+<p>A. いいえ。図形はNOTAM本文に記載された座標や半径を描画したものであり、実際の影響範囲と完全に一致するとは限りません。高度や時間帯によって条件が変わる場合もあります。必ずNOTAM原文と公式情報をあわせて確認してください。</p>
 
-                <h2>Why visualize NOTAMs? (Development Background)</h2>
-                <p>Traditional NOTAMs are distributed as text data composed of uppercase alphanumeric characters and specialized abbreviations, requiring specialized knowledge and time to decipher. Furthermore, it has been difficult to instantly visualize "which airspace is actually affected" using only coordinate data.</p>
-                <p>This site was developed independently with the aim of reducing the stress of deciphering text and enabling anyone to grasp the airspace situation at a glance by drawing this complex information directly on a map.</p>
+<h2>免責事項および広告配信について</h2>
+<div class="note-box">
+<p><strong>免責事項：</strong>当サイト（NOTAM MAP View）は公式の航空情報源ではなく、提供する情報は、外部APIから取得したデータを視覚化した参考情報（Reference only）です。データの遅延、欠落、または解析エラーが発生する可能性があるため、<strong>実際の飛行計画（フライトプラン）の作成や、現実の航空機・無人航空機の運航判断には絶対に使用しないでください。</strong>実運航の際は、必ず各国の航空情報機関（AIS）や関連当局が発行する公式の最新NOTAMをご確認ください。当サイトの利用により生じたいかなる損害についても、運営者は一切の責任を負いかねます。</p>
+<p><strong>広告配信について：</strong>当サイトでは、第三者配信の広告サービス（Google AdSense）を利用しています。広告配信事業者は、ユーザーの興味に応じた広告を表示するためにCookieを使用することがあります。</p>
+<p style="margin-bottom: 0;"><a href="https://www.majosystem.com/privacy.html">🛡️ プライバシーポリシー</a> ｜ <a href="https://www.majosystem.com/contact.html">✉️ お問い合わせ</a></p>
+</div>
 
-                <h2>System Architecture &amp; Data Updates</h2>
-                <div class="tech-box">
-                    <p><strong>🔄 Automatic Synchronization &amp; Update Interval</strong><br>
-                    Our backend server automatically fetches the latest NOTAM information from official data sources such as the FAA (Federal Aviation Administration) and updates/synchronizes the database <strong>approximately every 4 minutes</strong> to ensure up-to-date airspace status 24/7.</p>
-                    <p style="margin-bottom: 0;"><strong>⚡ Search Performance &amp; Retry Guidance</strong><br>
-                    We utilize in-memory search indexes for instant response times. However, <strong>due to cache updates or background index rebuilding cycles, you may occasionally experience a temporary search failure or delay</strong>. If this occurs, please wait a few seconds and try your search again.</p>
-                </div>
+</article>
+</div>
 
-                <h2>Recommended for (Use Cases)</h2>
-                <ul>
-                    <li><strong>Aviation Enthusiasts &amp; Spotters:</strong> For reference in advance preparation for photography and observation, such as temporary airspace restrictions accompanying air shows or special flight routes.</li>
-                    <li><strong>Virtual Pilots:</strong> For gathering information to recreate realistic flight environments close to the real world in flight simulators (such as MSFS or X-Plane).</li>
-                    <li><strong>Drone (UAV) Operators:</strong> As an aid for checking in advance for sudden airspace restrictions or obstacle information around planned flight areas.</li>
-                    <li><strong>Aviation Learners:</strong> As a tool for studying NOTAM abbreviations and formats by comparing text with actual map locations.</li>
-                </ul>
-
-                <h2>Key Features &amp; Usage</h2>
-                <ul>
-                    <li><strong>Map Visualization:</strong> Displays fetched NOTAM data precisely on the map for intuitive spatial awareness.</li>
-                    <li><strong>Global Coverage:</strong> Covers major airports and FIRs (Flight Information Regions) worldwide.</li>
-                    <li><strong>Simple Operation:</strong>
-                        <ul>
-                            <li>Enter the target ICAO code (e.g., RJTT, RJJJ, EGLL) in the search bar at the top of the screen.</li>
-                            <li>Click or tap on any NOTAM shape or route displayed on the map.</li>
-                            <li>View detailed restriction information and effective periods instantly.</li>
-                        </ul>
-                    </li>
-                </ul>
-
-                <div style="text-align: center; margin: 24px 0;">
-                    <a href="https://www.majosystem.com/?lang=en" class="cta-btn">🗺️ Open NOTAM MAP View</a>
-                </div>
-
-                <h2>Aviation Columns &amp; NOTAM Guides</h2>
-                <p>Explore our in-depth guides covering NOTAM formats, ICAO codes, airspace rules, and specialized aeronautical notices:</p>
-                <ul class="column-list">
-                    <li><a href="https://www.majosystem.com/article-notam.html?lang=en">📖 [Guide] NOTAM Basics &amp; How to Read</a></li>
-                    <li><a href="https://www.majosystem.com/article-icao.html?lang=en">📖 [Guide] What is an ICAO Code?</a></li>
-                    <li><a href="https://www.majosystem.com/article-swim.html?lang=en">📖 [Guide] Evolution of Japan Aeronautical Info: AIS Japan to SWIM</a></li>
-                    <li><a href="https://www.majosystem.com/article-fir.html?lang=en">📖 [Guide] What is a FIR? Understanding Flight Information Regions</a></li>
-                    <li><a href="https://www.majosystem.com/article-drone.html?lang=en">📖 [Guide] Drone Law Updates (1000m Yellow Zone) &amp; NOTAM Terminology</a></li>
-                    <li><a href="https://www.majosystem.com/article-military.html?lang=en">📖 [Guide] Civil vs. Military NOTAMs</a></li>
-                    <li><a href="https://www.majosystem.com/article-weather.html?lang=en">📖 [Guide] METAR/TAF vs NOTAMs</a></li>
-                    <li><a href="https://www.majosystem.com/article-faa.html?lang=en">📖 [Guide] FAA vs ICAO NOTAMs</a></li>
-                    <li><a href="https://www.majosystem.com/article-qcode.html?lang=en">📖 [Guide] What is a NOTAM Q-Code? Decoding the 5-Letter Code</a></li>
-                    <li><a href="https://www.majosystem.com/article-tfr.html?lang=en">📖 [Guide] What is a TFR (Temporary Flight Restriction)?</a></li>
-                    <li><a href="https://www.majosystem.com/article-airspace.html?lang=en">📖 [Guide] NOTAM Altitudes (FL, AMSL, AGL) &amp; Airspace Classes A–G</a></li>
-                    <li><a href="https://www.majosystem.com/article-gps-jamming.html?lang=en">📖 [Guide] Reading GNSS/GPS Jamming &amp; Spoofing NOTAMs</a></li>
-                    <li><a href="https://www.majosystem.com/article-snowtam.html?lang=en">📖 [Guide] What is a SNOWTAM? Runway Condition Codes (RWYCC)</a></li>
-                </ul>
-
-                <h2>Frequently Asked Questions (FAQ)</h2>
-                <div class="qa-box">
-                    <p style="margin-bottom: 0;"><strong>Q. Sometimes a search returns no results or an error. What should I do?</strong><br>
-                    A. This may happen if your search coincides with our backend data synchronization cycle (which runs every ~4 minutes). Please wait a moment and try your search again. Also, verify that the ICAO code is correct.</p>
-                </div>
-                <div class="qa-box">
-                    <p style="margin-bottom: 0;"><strong>Q. Which areas are supported?</strong><br>
-                    A. We cover worldwide major airports and airspaces using global aeronautical APIs. Enter any valid ICAO code to check.</p>
-                </div>
-                <div class="qa-box">
-                    <p style="margin-bottom: 0;"><strong>Q. Is mobile supported?</strong><br>
-                    A. Yes, our responsive design ensures a smooth experience on both desktop and mobile/tablet browsers.</p>
-                </div>
-
-                <h2>Disclaimer &amp; Advertising Policy</h2>
-                <div class="disclaimer-box">
-                    <p><strong>Disclaimer:</strong> The information provided on this site (NOTAM MAP View) is a visualization of external API data and is provided strictly for reference only. <strong>Because data delays, omissions, or parsing errors may occur, NEVER use this site for creating actual flight plans or operating real aircraft.</strong> Always consult official NOTAMs issued by the AIS or relevant aviation authorities. The operator assumes no responsibility for any damages arising from the use of this site.</p>
-                    <p><strong>Advertising:</strong> This site uses third-party advertising services (Google AdSense), which may use cookies to display ads based on user interests.</p>
-                    <p style="margin-bottom: 0;"><a href="https://www.majosystem.com/privacy.html?lang=en">🛡️ Privacy Policy</a> ｜ <a href="https://www.majosystem.com/contact.html?lang=en">✉️ Contact Us</a></p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <footer>
-        <div class="footer-links">
-            <a href="https://www.majosystem.com/" id="footer-home">🗺️ NOTAM MAP View (トップ)</a>
-            <a href="https://www.majosystem.com/about.html" id="footer-about">ℹ️ About &amp; Guide (概要・使い方)</a>
-            <a href="https://www.majosystem.com/privacy.html" id="footer-privacy">🛡️ Privacy Policy (プライバシーポリシー)</a>
-            <a href="https://www.majosystem.com/contact.html" id="footer-contact">✉️ Contact Us (お問い合わせ)</a>
-        </div>
-        <div>&copy; majosystem - NOTAM MAP View</div>
-    </footer>
-
-    <!-- 🌟 共通ナビゲーション＆全コラム一覧モーダル -->
-    <div id="menu-modal" class="overlay">
-        <div class="modal-content">
-            <div class="modal-header" id="menu-header-title">共通ナビゲーション / 全13コラム一覧</div>
-            <div class="modal-body">
-                <a href="https://www.majosystem.com/" class="nav-link" id="menu-home">🗺️ NOTAM MAP View トップページ (Map Home)</a>
-                <a href="https://www.majosystem.com/about.html" class="nav-link" id="menu-about">ℹ️ About &amp; Guide (概要・使い方)</a>
-                <a href="https://www.majosystem.com/privacy.html" class="nav-link" id="menu-privacy">🛡️ Privacy Policy (プライバシーポリシー)</a>
-                <a href="https://www.majosystem.com/contact.html" class="nav-link" id="menu-contact">✉️ Contact Us (お問い合わせ)</a>
-                <hr style="border: 0; border-top: 1px solid #444; margin: 4px 0; width: 100%;">
-                <a href="https://www.majosystem.com/article-notam.html" class="nav-link" id="menu-notam">📖 【コラム】初心者向け NOTAMの基礎知識と読み方</a>
-                <a href="https://www.majosystem.com/article-icao.html" class="nav-link" id="menu-icao">📖 【コラム】ICAOコードとは？空港を識別する4文字の秘密</a>
-                <a href="https://www.majosystem.com/article-swim.html" class="nav-link" id="menu-swim">📖 【コラム】AIS JapanからSWIMへ！日本の航空情報システムの進化</a>
-                <a href="https://www.majosystem.com/article-fir.html" class="nav-link" id="menu-fir">📖 【コラム】FIR（飛行情報区）とは？空の境界線と広域NOTAMの読み解き方</a>
-                <a href="https://www.majosystem.com/article-drone.html" class="nav-link" id="menu-drone">📖 【コラム】ドローンの法律改正（イエローゾーン1000m）とNOTAM表記</a>
-                <a href="https://www.majosystem.com/article-military.html" class="nav-link" id="menu-military">📖 【コラム】民間と軍事で違う？特殊なNOTAMと空域制限</a>
-                <a href="https://www.majosystem.com/article-weather.html" class="nav-link" id="menu-weather">📖 【コラム】METAR・TAF（気象）とNOTAMの違いと組み合わせ方</a>
-                <a href="https://www.majosystem.com/article-faa.html" class="nav-link" id="menu-faa">📖 【コラム】海外のNOTAMはどう違う？FAAフォーマットの落とし穴</a>
-                <a href="https://www.majosystem.com/article-qcode.html" class="nav-link" id="menu-qcode">📖 【コラム】Qコード（Q-Code）とは？NOTAMの5文字の暗号を解読する方法</a>
-                <a href="https://www.majosystem.com/article-tfr.html" class="nav-link" id="menu-tfr">📖 【コラム】TFR（一時飛行制限空域）とは？VIP移動やイベント時の空域規制</a>
-                <a href="https://www.majosystem.com/article-airspace.html" class="nav-link" id="menu-airspace">📖 【コラム】NOTAMの高度表記（FL・AMSL・AGL）と空域クラス（Class A〜G）</a>
-                <a href="https://www.majosystem.com/article-gps-jamming.html" class="nav-link" id="menu-gps-jamming">📖 【コラム】GNSS・GPS妨害（ジャミング・スプーフィング）NOTAMの読み方</a>
-                <a href="https://www.majosystem.com/article-snowtam.html" class="nav-link" id="menu-snowtam">📖 【コラム】SNOWTAM（スノーナム）とは？冬季の滑走路状態（RWYCC・GRF）</a>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="modal-btn" id="menu-close-btn" onclick="closeMenuModal()">閉じる</button>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        function openMenuModal() { document.getElementById('menu-modal').style.display = 'flex'; }
-        function closeMenuModal() { document.getElementById('menu-modal').style.display = 'none'; }
-
-        document.addEventListener('DOMContentLoaded', () => {
-            const params = new URLSearchParams(window.location.search);
-            const langParam = (params.get('lang') || '').toLowerCase();
-            const isJa = langParam === 'en'
-                ? false
-                : (langParam === 'ja' ? true : (navigator.language || navigator.userLanguage || '').toLowerCase().startsWith('ja'));
-
-            document.documentElement.lang = isJa ? 'ja' : 'en';
-
-            if (!isJa) {
-                document.title = 'About & Guide - NOTAM MAP View | Real-Time NOTAM Map Tool';
-                document.querySelector('.lang-ja').style.display = 'none';
-                document.querySelector('.lang-en').style.display = 'block';
-
-                document.getElementById('header-brand-link').href = 'https://www.majosystem.com/?lang=en';
-                document.getElementById('top-nav-home').innerText = '🗺️ Map Home';
-                document.getElementById('top-nav-home').href = 'https://www.majosystem.com/?lang=en';
-                document.getElementById('top-nav-about').innerText = 'ℹ️ About & Guide';
-                document.getElementById('top-nav-about').href = 'https://www.majosystem.com/about.html?lang=en';
-                document.getElementById('top-nav-columns').innerText = '📖 All 13 Guides ▾';
-                document.getElementById('top-nav-privacy').innerText = '🛡️ Privacy Policy';
-                document.getElementById('top-nav-privacy').href = 'https://www.majosystem.com/privacy.html?lang=en';
-                document.getElementById('top-nav-contact').innerText = '✉️ Contact';
-                document.getElementById('top-nav-contact').href = 'https://www.majosystem.com/contact.html?lang=en';
-                document.getElementById('menu-btn-el').innerText = 'Menu / Guides';
-
-                document.getElementById('footer-home').innerText = '🗺️ NOTAM MAP View (Map Home)';
-                document.getElementById('footer-home').href = 'https://www.majosystem.com/?lang=en';
-                document.getElementById('footer-about').innerText = 'ℹ️ About & Guide';
-                document.getElementById('footer-about').href = 'https://www.majosystem.com/about.html?lang=en';
-                document.getElementById('footer-privacy').innerText = '🛡️ Privacy Policy';
-                document.getElementById('footer-privacy').href = 'https://www.majosystem.com/privacy.html?lang=en';
-                document.getElementById('footer-contact').innerText = '✉️ Contact Us';
-                document.getElementById('footer-contact').href = 'https://www.majosystem.com/contact.html?lang=en';
-
-                document.getElementById('menu-header-title').innerText = 'Navigation & All 13 Aviation Guides';
-                document.getElementById('menu-close-btn').innerText = 'Close';
-                document.getElementById('menu-home').innerHTML = '🗺️ NOTAM MAP View Map Home';
-                document.getElementById('menu-home').href = 'https://www.majosystem.com/?lang=en';
-                document.getElementById('menu-about').innerHTML = 'ℹ️ About &amp; Guide';
-                document.getElementById('menu-about').href = 'https://www.majosystem.com/about.html?lang=en';
-                document.getElementById('menu-privacy').innerHTML = '🛡️ Privacy Policy';
-                document.getElementById('menu-privacy').href = 'https://www.majosystem.com/privacy.html?lang=en';
-                document.getElementById('menu-contact').innerHTML = '✉️ Contact Us';
-                document.getElementById('menu-contact').href = 'https://www.majosystem.com/contact.html?lang=en';
-
-                const suffix = '?lang=en';
-                document.getElementById('menu-notam').innerHTML = '📖 [Guide] NOTAM Basics &amp; How to Read';
-                document.getElementById('menu-notam').href = 'https://www.majosystem.com/article-notam.html' + suffix;
-                document.getElementById('menu-icao').innerHTML = '📖 [Guide] What is an ICAO Code?';
-                document.getElementById('menu-icao').href = 'https://www.majosystem.com/article-icao.html' + suffix;
-                document.getElementById('menu-swim').innerHTML = '📖 [Guide] Evolution of Japan Aeronautical Info: AIS Japan to SWIM';
-                document.getElementById('menu-swim').href = 'https://www.majosystem.com/article-swim.html' + suffix;
-                document.getElementById('menu-fir').innerHTML = '📖 [Guide] What is a FIR? Understanding Flight Information Regions';
-                document.getElementById('menu-fir').href = 'https://www.majosystem.com/article-fir.html' + suffix;
-                document.getElementById('menu-drone').innerHTML = '📖 [Guide] Drone Law Updates (1000m Yellow Zone) &amp; NOTAM Terminology';
-                document.getElementById('menu-drone').href = 'https://www.majosystem.com/article-drone.html' + suffix;
-                document.getElementById('menu-military').innerHTML = '📖 [Guide] Civil vs. Military NOTAMs';
-                document.getElementById('menu-military').href = 'https://www.majosystem.com/article-military.html' + suffix;
-                document.getElementById('menu-weather').innerHTML = '📖 [Guide] METAR/TAF vs NOTAMs';
-                document.getElementById('menu-weather').href = 'https://www.majosystem.com/article-weather.html' + suffix;
-                document.getElementById('menu-faa').innerHTML = '📖 [Guide] FAA vs ICAO NOTAMs';
-                document.getElementById('menu-faa').href = 'https://www.majosystem.com/article-faa.html' + suffix;
-                document.getElementById('menu-qcode').innerHTML = '📖 [Guide] What is a NOTAM Q-Code? Decoding the 5-Letter Code';
-                document.getElementById('menu-qcode').href = 'https://www.majosystem.com/article-qcode.html' + suffix;
-                document.getElementById('menu-tfr').innerHTML = '📖 [Guide] What is a TFR (Temporary Flight Restriction)?';
-                document.getElementById('menu-tfr').href = 'https://www.majosystem.com/article-tfr.html' + suffix;
-                document.getElementById('menu-airspace').innerHTML = '📖 [Guide] NOTAM Altitudes (FL, AMSL, AGL) &amp; Airspace Classes A–G';
-                document.getElementById('menu-airspace').href = 'https://www.majosystem.com/article-airspace.html' + suffix;
-                document.getElementById('menu-gps-jamming').innerHTML = '📖 [Guide] Reading GNSS/GPS Jamming &amp; Spoofing NOTAMs';
-                document.getElementById('menu-gps-jamming').href = 'https://www.majosystem.com/article-gps-jamming.html' + suffix;
-                document.getElementById('menu-snowtam').innerHTML = '📖 [Guide] What is a SNOWTAM? Runway Condition Codes (RWYCC)';
-                document.getElementById('menu-snowtam').href = 'https://www.majosystem.com/article-snowtam.html' + suffix;
-            }
-        });
-    </script>
+<footer>
+<div class="footer-links">
+<a href="https://www.majosystem.com/">🗺️ NOTAM MAP View（トップ）</a>
+<a href="https://www.majosystem.com/about.html">ℹ️ 概要・使い方</a>
+<a href="https://www.majosystem.com/privacy.html">🛡️ プライバシーポリシー</a>
+<a href="https://www.majosystem.com/contact.html">✉️ お問い合わせ</a>
+</div>
+<div>&copy; 2026 NOTAM MAP View. All rights reserved.</div>
+</footer>
 </body>
 </html>

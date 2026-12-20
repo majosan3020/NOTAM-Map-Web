@@ -1,327 +1,236 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ICAO（国際民間航空機関）とは？ | NOTAM MAP View</title>
-    <link rel="canonical" href="https://www.majosystem.com/article-icao.html" />
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9711360644462159" crossorigin="anonymous"></script>
-    <link rel="icon" href="/icon.png" type="image/png" sizes="any">
-    <link rel="apple-touch-icon" href="/icon.png">
-    <meta name="description" content="ICAO（国際民間航空機関）の役割とシカゴ条約、SARPs（国際標準と勧告方式）、IATAコードとの違い（4文字のICAO空港コード）を分かりやすく解説します。">
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": "ICAO（国際民間航空機関）とは？世界の空を一つにする国連専門機関",
-      "author": { "@type": "Organization", "name": "NOTAM MAP View" },
-      "publisher": { "@type": "Organization", "name": "majo system", "url": "https://www.majosystem.com/" },
-      "mainEntityOfPage": "https://www.majosystem.com/article-icao.html"
-    }
-    </script>
-    <style>
-        :root { --bg-color: #121212; --surface-color: #1e1e1e; --surface-variant: #2a2a2a; --primary-color: #d0bcff; --primary-dark: #381e72; --text-main: #ffffff; --text-sub: #dddddd; --orange-accent: #ff9800; }
-        body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: var(--bg-color); color: var(--text-main); line-height: 1.8; }
-
-        /* 🌟 共通ヘッダー＆ナビゲーション */
-        .header { background-color: var(--surface-color); padding: 10px 16px; border-bottom: 1px solid #333; display: flex; justify-content: space-between; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 1000; }
-        .brand-link { display: flex; align-items: center; gap: 10px; color: var(--primary-color); text-decoration: none; font-weight: bold; font-size: 16px; flex-shrink: 0; }
-        .brand-link img { width: 28px; height: 28px; border-radius: 6px; }
-        .top-common-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-        .top-common-nav a, .top-common-nav button { background: none; border: none; color: #aaaaaa; text-decoration: none; font-size: 12px; font-weight: bold; padding: 6px 10px; border-radius: 6px; cursor: pointer; font-family: inherit; transition: color 0.2s, background-color 0.2s; white-space: nowrap; }
-        .top-common-nav a:hover, .top-common-nav button:hover { color: var(--primary-color); background-color: var(--surface-variant); }
-        .menu-btn { background-color: var(--surface-variant); color: var(--text-main); border: 1px solid #444; padding: 6px 12px; border-radius: 16px; font-size: 13px; font-weight: bold; cursor: pointer; flex-shrink: 0; }
-        .menu-btn:hover { background-color: #333; border-color: var(--primary-color); color: var(--primary-color); }
-        @media (max-width: 820px) { .top-common-nav { display: none; } }
-
-        .container { max-width: 820px; margin: 0 auto; padding: 28px 20px 60px; }
-        .article-card { background-color: var(--surface-color); border: 1px solid #333; border-radius: 12px; padding: 28px; }
-        h1, .article-main-title { color: var(--primary-color); font-size: 24px; font-weight: bold; border-bottom: 2px solid #333; padding-bottom: 12px; margin-top: 0; margin-bottom: 28px; line-height: 1.4; }
-        h2:not(.article-main-title) { color: var(--orange-accent); font-size: 19px; margin-top: 36px; margin-bottom: 16px; border-left: 4px solid var(--orange-accent); padding-left: 12px; }
-        p { color: var(--text-sub); font-size: 16px; margin-bottom: 20px; letter-spacing: 0.03em; }
-        a { color: var(--orange-accent); text-decoration: none; }
-        a:hover { text-decoration: underline; }
-        .back-btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 24px; background-color: var(--primary-color); border: none; border-radius: 24px; text-decoration: none; color: var(--primary-dark); font-weight: bold; transition: opacity 0.2s; }
-        .back-btn:hover { opacity: 0.9; text-decoration: none; }
-        ul, ol { color: var(--text-sub); font-size: 16px; margin-bottom: 24px; line-height: 1.8; }
-        li { margin-bottom: 10px; }
-        .lang-switch { text-align: right; margin-bottom: 16px; }
-        .lang-switch button { background: var(--surface-color); color: var(--text-main); border: 1px solid #555; padding: 6px 12px; border-radius: 4px; cursor: pointer; margin-left: 8px; font-size: 13px; transition: all 0.2s; }
-        .lang-switch button:hover, .lang-switch button.active { background: var(--primary-color); color: #000; border-color: var(--primary-color); font-weight: bold; }
-
-        /* 🌟 記事下部の全コラム一覧・共通フッター */
-        .all-columns-box { margin-top: 40px; padding-top: 24px; border-top: 1px solid #333; }
-        .all-columns-box h3 { color: var(--primary-color); font-size: 16px; margin-top: 0; margin-bottom: 12px; }
-        .column-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr; gap: 8px; }
-        .column-grid a { display: block; padding: 10px 14px; background-color: #161616; border: 1px solid #333; border-radius: 8px; color: var(--orange-accent); text-decoration: none; font-size: 13px; font-weight: bold; transition: background-color 0.2s, border-color 0.2s; }
-        .column-grid a:hover { background-color: var(--surface-variant); border-color: var(--primary-color); text-decoration: none; }
-        .column-grid a.current-article { border-color: var(--primary-color); color: var(--primary-color); background-color: #231d33; }
-
-        .footer { text-align: center; padding: 24px 20px; color: #888; font-size: 13px; border-top: 1px solid #333; background-color: var(--surface-color); }
-        .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-bottom: 12px; }
-        .footer-links a { color: var(--text-sub); text-decoration: none; font-weight: bold; }
-        .footer-links a:hover { color: var(--primary-color); }
-
-        /* 🌟 全コラム一覧モーダル */
-        .overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.8); display: none; justify-content: center; align-items: center; z-index: 4000; }
-        .modal-content { background-color: var(--surface-variant); width: 88%; max-width: 560px; max-height: 82vh; border-radius: 16px; display: flex; flex-direction: column; box-shadow: 0 10px 25px rgba(0,0,0,0.8); overflow: hidden; }
-        .modal-header { padding: 18px 20px 12px; font-size: 18px; font-weight: bold; color: var(--primary-color); border-bottom: 1px solid #444; }
-        .modal-body { padding: 16px 20px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 10px; }
-        .nav-link { display: flex; align-items: center; padding: 12px 14px; background-color: var(--surface-color); color: var(--text-main); text-decoration: none; border-radius: 8px; border: 1px solid #444; font-size: 14px; font-weight: bold; }
-        .nav-link:hover { background-color: #333; border-color: var(--primary-color); color: var(--primary-color); text-decoration: none; }
-        .modal-footer { padding: 10px 20px 16px; display: flex; justify-content: flex-end; }
-        .modal-btn { background: none; border: none; color: var(--primary-color); font-size: 15px; font-weight: bold; cursor: pointer; padding: 8px 16px; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ICAOコードとは？4文字の構造・日本の主要空港コード一覧と調べ方｜NOTAM MAP View</title>
+<meta name="description" content="ICAOコード（4文字の地点略号）の構造を解説。第1文字の地域、第2文字の国、RJとROの違い、IATAコードとの違い、日本の主要空港・FIRコード一覧、NOTAM検索での使い方とコードの調べ方を紹介します。">
+<link rel="canonical" href="https://www.majosystem.com/article-icao.html">
+<link rel="alternate" hreflang="ja" href="https://www.majosystem.com/article-icao.html">
+<link rel="alternate" hreflang="en" href="https://www.majosystem.com/en/article-icao.html">
+<link rel="alternate" hreflang="x-default" href="https://www.majosystem.com/article-icao.html">
+<link rel="icon" href="/icon.png" type="image/png" sizes="any">
+<link rel="apple-touch-icon" href="/icon.png">
+<meta property="og:title" content="ICAOコードとは？4文字の構造・日本の主要空港コード一覧と調べ方">
+<meta property="og:description" content="ICAOコードの4文字の読み方、IATAコードとの違い、日本の主要空港コード一覧と調べ方を解説します。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.majosystem.com/article-icao.html">
+<meta property="og:image" content="https://www.majosystem.com/icon.png">
+<meta property="og:locale" content="ja_JP">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9711360644462159" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "ICAOコードとは？4文字の構造・日本の主要空港コード一覧と調べ方",
+ "description": "ICAOコード（4文字の地点略号）の構造を解説。第1文字の地域、第2文字の国、RJとROの違い、IATAコードとの違い、日本の主要空港・FIRコード一覧、NOTAM検索での使い方とコードの調べ方を紹介します。",
+ "author": {
+  "@type": "Person",
+  "name": "Majo"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "majosystem",
+  "url": "https://www.majosystem.com/"
+ },
+ "datePublished": "2026-12-10",
+ "dateModified": "2026-12-20",
+ "image": "https://www.majosystem.com/icon.png",
+ "inLanguage": "ja",
+ "mainEntityOfPage": "https://www.majosystem.com/article-icao.html"
+}
+</script>
+<style>
+:root { --bg-color: #121212; --surface-color: #1e1e1e; --surface-variant: #2a2a2a; --primary-color: #d0bcff; --primary-dark: #381e72; --text-main: #ffffff; --text-sub: #cccccc; --orange-accent: #ff9800;}
+body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--bg-color); color: var(--text-main); line-height: 1.8;}
+header { background-color: var(--surface-color); padding: 10px 16px; border-bottom: 1px solid #333; display: flex; justify-content: space-between; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 1000;}
+.brand-link { display: flex; align-items: center; gap: 8px; color: var(--primary-color); text-decoration: none; font-weight: bold; font-size: 16px; flex-shrink: 0;}
+.brand-link img { width: 28px; height: 28px; border-radius: 6px;}
+.header-right { display: flex; align-items: center; gap: 8px;}
+.top-common-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap;}
+.top-common-nav a { color: #aaaaaa; text-decoration: none; font-size: 12px; font-weight: bold; padding: 6px 10px; border-radius: 6px; white-space: nowrap;}
+.top-common-nav a:hover { color: var(--primary-color); background-color: var(--surface-variant);}
+.lang-link { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 12px; border: 1px solid #444; border-radius: 16px; background-color: var(--surface-variant); color: var(--text-main); font-size: 13px; font-weight: bold; text-decoration: none; white-space: nowrap; flex-shrink: 0;}
+.lang-link:hover { border-color: var(--primary-color); color: var(--primary-color);}
+@media (max-width: 820px) {.top-common-nav { display: none;}}
+.container { max-width: 820px; margin: 28px auto; padding: 0 20px 60px;}
+.article-card { background-color: var(--surface-color); border: 1px solid #333; border-radius: 12px; padding: 28px;}
+@media (max-width: 560px) {.article-card { padding: 20px 16px;}}
+h1 { color: var(--primary-color); font-size: 24px; margin-top: 0; border-bottom: 2px solid #333; padding-bottom: 12px;}
+h2 { color: #ffffff; font-size: 18px; margin-top: 32px; border-left: 4px solid var(--orange-accent); padding-left: 10px;}
+h3 { color: var(--primary-color); font-size: 15px; margin-top: 22px;}
+p { color: var(--text-sub); margin-bottom: 16px;}
+ul, ol { color: var(--text-sub); padding-left: 22px; margin-bottom: 18px;}
+li { margin-bottom: 8px;}
+a { color: var(--primary-color);}
+.article-meta { color: #999; font-size: 13px; margin-bottom: 20px;}
+.table-wrap { overflow-x: auto; margin: 16px 0 20px;}
+table { border-collapse: collapse; width: 100%; font-size: 14px;}
+th, td { border: 1px solid #444; padding: 8px 10px; text-align: left; vertical-align: top;}
+th { background-color: var(--surface-variant); color: var(--primary-color); white-space: nowrap;}
+td { color: var(--text-sub);}
+.code-box { background-color: #161616; border: 1px solid #444; border-radius: 8px; padding: 14px; font-family: monospace; font-size: 13px; color: #ff9800; margin: 16px 0; overflow-x: auto; white-space: pre-wrap; word-break: break-all;}
+.note-box { background-color: #231d33; border: 1px solid var(--primary-color); border-radius: 8px; padding: 14px 16px; margin: 16px 0; font-size: 14px; color: var(--text-sub);}
+.cta-box { background-color: var(--surface-variant); border: 1px solid var(--primary-color); border-radius: 10px; padding: 20px; margin-top: 32px; text-align: center;}
+.cta-btn { display: inline-block; background-color: var(--primary-color); color: var(--primary-dark); padding: 12px 24px; border-radius: 24px; text-decoration: none; font-weight: bold; margin-top: 10px;}
+.related-box { margin-top: 36px; padding-top: 24px; border-top: 1px solid #333;}
+.related-box h2 { border-left: none; padding-left: 0; margin-top: 0; font-size: 16px; color: var(--primary-color);}
+.column-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr; gap: 8px;}
+.column-grid a { display: block; padding: 10px 14px; background-color: #161616; border: 1px solid #333; border-radius: 8px; color: var(--orange-accent); text-decoration: none; font-size: 13px; font-weight: bold;}
+.column-grid a:hover { background-color: var(--surface-variant); border-color: var(--primary-color);}
+footer { background-color: var(--surface-color); border-top: 1px solid #333; padding: 24px 20px; text-align: center; font-size: 13px; color: #888;}
+.footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-bottom: 12px;}
+.footer-links a { color: var(--text-sub); text-decoration: none; font-weight: bold;}
+.footer-links a:hover { color: var(--primary-color);}
+</style>
 </head>
 <body>
-    <div class="header">
-        <a href="https://www.majosystem.com/" class="brand-link" id="header-brand-link">
-            <img src="/icon.png" alt="NOTAM MAP View">
-            <span>NOTAM MAP View</span>
-        </a>
-        <nav class="top-common-nav" aria-label="Global Navigation">
-            <a href="https://www.majosystem.com/" id="top-nav-home">🗺️ マップ (Home)</a>
-            <a href="https://www.majosystem.com/about.html" id="top-nav-about">ℹ️ 概要・使い方</a>
-            <button type="button" onclick="openMenuModal()" id="top-nav-columns">📖 全13コラム一覧 ▾</button>
-            <a href="https://www.majosystem.com/privacy.html" id="top-nav-privacy">🛡️ プライバシーポリシー</a>
-            <a href="https://www.majosystem.com/contact.html" id="top-nav-contact">✉️ お問い合わせ</a>
-        </nav>
-        <button type="button" class="menu-btn" onclick="openMenuModal()" id="menu-btn-el">Menu / コラム</button>
-    </div>
+<header>
+<a href="https://www.majosystem.com/" class="brand-link">
+<img src="/icon.png" alt="NOTAM MAP View">
+<span>NOTAM MAP View</span>
+</a>
+<div class="header-right">
+<nav class="top-common-nav" aria-label="メインナビゲーション">
+<a href="https://www.majosystem.com/">🗺️ マップ</a>
+<a href="https://www.majosystem.com/about.html">ℹ️ 概要・使い方</a>
+<a href="https://www.majosystem.com/privacy.html">🛡️ プライバシーポリシー</a>
+<a href="https://www.majosystem.com/contact.html">✉️ お問い合わせ</a>
+</nav>
+<a class="lang-link" href="https://www.majosystem.com/en/article-icao.html" hreflang="en" lang="en">English</a>
+</div>
+</header>
 
-    <div class="container">
-        <div class="lang-switch">
-            <button id="btn-ja" onclick="switchLang('ja')">日本語</button>
-            <button id="btn-en" onclick="switchLang('en')">English</button>
-        </div>
+<div class="container">
+<article class="article-card">
+<h1>ICAOコードとは？4文字の構造・日本の主要空港コード一覧と調べ方</h1>
+<p class="article-meta">著者：Majo ／ 公開日：2026年12月10日 ／ 更新日：2026年12月20日</p>
 
-        <article class="article-card">
-            <div id="content-ja">
-                <h1 class="article-main-title">ICAO（国際民間航空機関）とは？世界の空を一つにする国連専門機関</h1>
-                
-                <h2>世界の空に共通のルールをもたらした「シカゴ条約」</h2>
-                <p>現代において、私たちが当たり前のようにパスポートを持ち、国境を越えて海外へ飛び、安全かつスムーズに目的地へ到着できるのは、「世界中で共通の航空ルール」が厳密に機能しているからです。もし、国ごとに航空管制の言語が異なったり、飛行機の設計基準がバラバラだったりすれば、国際線の運航は絶望的なほど危険で非効率なものになってしまいます。この世界共通のルールを策定し、世界の空を一つにまとめているのが、ICAO（International Civil Aviation Organization：国際民間航空機関）です。</p>
-                <p>ICAOは、第二次世界大戦終結間近の1944年にアメリカのシカゴで開催された国際民間航空会議において採択された「シカゴ条約（国際民間航空条約）」に基づいて設立されました。現在は国際連合（UN）の専門機関の一つとして位置づけられており、カナダのモントリオールに本部を置いています。190を超える加盟国が協力し、民間航空の安全、セキュリティ、効率性、そして環境保護に関するグローバルな方針を決定しています。</p>
-                
-                <h2>SARPs（国際標準と勧告方式）と19の附属書が定める厳格な基準</h2>
-                <p>ICAOの最も重要かつ中核的な役割は、SARPs（Standards and Recommended Practices：国際標準と勧告方式）と呼ばれる技術的・運用的な基準を定めることです。これは、航空機の設計・製造基準から、パイロットや整備士のライセンス要件、航空管制のルール、空港の滑走路の設計、テロ対策に至るまで、航空に関するありとあらゆる事項をカバーしています。これらのルールは、シカゴ条約を補完する「19の附属書（Annexes）」としてまとめられています。</p>
-                <p>例えば、NOTAM（Notice to Air Missions）やAIP（航空路誌）といった航空情報の提供に関するグローバルなルールは、主に「第15附属書（Annex 15: Aeronautical Information Services）」において詳細に規定されています。このAnnex 15のおかげで、日本の管制官が発出したNOTAMを、アメリカやヨーロッパのパイロットがシステム上で即座に同じフォーマットで読み取り、理解することができるのです。情報フォーマットの統一は、ヒューマンエラーを防ぐための最大の防御策です。</p>
-                
-                <h2>なぜICAO空港コードが必要なのか？IATAコードとの決定的な違い</h2>
-                <p>航空業界には、空港を表す2種類の異なるコードが存在し、初心者を混乱させることがあります。私たちが旅行会社のサイトで航空券を予約したり、空港で預けた手荷物のタグに印字されている「HND（羽田）」や「JFK（ニューヨーク）」といった3文字のアルファベットは、IATA（国際航空運送協会）が定めた「IATA空港コード」です。これは主に旅客サービスや商業目的で使用されます。</p>
-                <p>一方、ICAOが定めた「ICAO空港コード」は4文字のアルファベットで構成され、地理的な法則に基づいて体系的に割り当てられています。例えば、日本の羽田空港は「RJTT」、成田空港は「RJAA」、アメリカのJFK空港は「KJFK」となります。パイロットが提出する飛行計画（フライトプラン）や、NOTAMの検索、航空管制システム間のデータ通信においては、商業用のIATAコードではなく、一意性が高くシステマチックなICAO空港コードが例外なく使用されます。NOTAM MAP Viewで特定の空港の情報を検索する際にも、このICAOコードの入力が基本となります。</p>
-                
-                <h2>航空業界のデジタル化を牽引するICAOの次なるビジョン</h2>
-                <p>設立から数十年にわたり、航空情報のやり取りは紙ベースの書類や、テレタイプによるレガシーな通信網（AFTNなど）に依存してきました。しかし、現代の空域はかつてないほど過密化しており、古い通信規格では限界を迎えています。そこでICAOは現在、「ASBU（Aviation System Block Upgrades）」と呼ばれる長期的なロードマップを掲げ、世界の航空インフラの完全なデジタル化とネットワーク化を推進しています。</p>
-                <p>その中核となるのがSWIM（System Wide Information Management）という新しいデータ交換の概念であり、NOTAMも単なるテキストの羅列から、コンピュータが自動処理できるデジタルデータ（AIXMなど）へと進化しようとしています。ICAOは単にルールを作るだけでなく、ドローンの空域統合やサイバーセキュリティ対策、環境負荷低減といった、未来の航空業界が直面する課題に対しても、グローバルなリーダーシップを発揮し続けています。</p>
 
-                <div style="margin-top: 32px; text-align: center;">
-                    <a href="https://www.majosystem.com/" class="back-btn">🗺️ NOTAM MAP View でICAOコード（RJTT等）を検索する</a>
-                </div>
+<p>ICAOコードとは、空港（飛行場）やFIR（飛行情報区）などの地点を世界中で一意に識別するための、4文字の英字コードです。正式には「地点略号（location indicator）」と呼ばれ、国際民間航空機関（ICAO）のDoc 7910『Location Indicators』に掲載されています。たとえば東京国際空港（羽田）はRJTT、成田国際空港はRJAA、日本全体を覆う福岡FIRはRJJJです。航空券や手荷物タグで目にするHNDやNRTといった3文字コードとは別物で、飛行計画、管制、NOTAM、METAR（定時飛行場実況気象通報）といった運航の現場では、こちらが標準として使われます。</p>
+<p>この記事では、4文字の構造（第1文字＝地域、第2文字＝国など）、日本でRJとROが併存する理由、IATAコードとの違い、日本と世界の主要コード一覧、そしてNOTAM検索での使い方とコードの調べ方を解説します。コードを定めるICAO自体は、1944年のシカゴ条約に基づいて設立された国連の専門機関で、本部はカナダのモントリオールにあります。ICAOが定める国際標準と勧告方式（SARPs）はシカゴ条約の19の附属書にまとめられ、航空情報については第15附属書、航空交通業務については第11附属書が関係します。地点略号は、その世界共通のルールの一部です。</p>
 
-                <div class="all-columns-box">
-                    <h3>📖 航空情報・NOTAM解説コラム一覧（全13記事）</h3>
-                    <ul class="column-grid">
-                        <li><a href="https://www.majosystem.com/article-notam.html">📖 【コラム】初心者向け NOTAMの基礎知識と読み方</a></li>
-                        <li><a href="https://www.majosystem.com/article-icao.html" class="current-article">📖 【コラム】ICAOコードとは？空港を識別する4文字の秘密（閲覧中）</a></li>
-                        <li><a href="https://www.majosystem.com/article-swim.html">📖 【コラム】AIS JapanからSWIMへ！日本の航空情報システムの進化</a></li>
-                        <li><a href="https://www.majosystem.com/article-fir.html">📖 【コラム】FIR（飛行情報区）とは？空の境界線と広域NOTAMの読み解き方</a></li>
-                        <li><a href="https://www.majosystem.com/article-drone.html">📖 【コラム】ドローンの法律改正（イエローゾーン1000m）とNOTAM表記</a></li>
-                        <li><a href="https://www.majosystem.com/article-military.html">📖 【コラム】民間と軍事で違う？特殊なNOTAMと空域制限</a></li>
-                        <li><a href="https://www.majosystem.com/article-weather.html">📖 【コラム】METAR・TAF（気象）とNOTAMの違いと組み合わせ方</a></li>
-                        <li><a href="https://www.majosystem.com/article-faa.html">📖 【コラム】海外のNOTAMはどう違う？FAAフォーマットの落とし穴</a></li>
-                        <li><a href="https://www.majosystem.com/article-qcode.html">📖 【コラム】Qコード（Q-Code）とは？NOTAMの5文字の暗号を解読する方法</a></li>
-                        <li><a href="https://www.majosystem.com/article-tfr.html">📖 【コラム】TFR（一時飛行制限空域）とは？VIP移動やイベント時の空域規制</a></li>
-                        <li><a href="https://www.majosystem.com/article-airspace.html">📖 【コラム】NOTAMの高度表記（FL・AMSL・AGL）と空域クラス（Class A〜G）</a></li>
-                        <li><a href="https://www.majosystem.com/article-gps-jamming.html">📖 【コラム】GNSS・GPS妨害（ジャミング・スプーフィング）NOTAMの読み方</a></li>
-                        <li><a href="https://www.majosystem.com/article-snowtam.html">📖 【コラム】SNOWTAM（スノーナム）とは？冬季の滑走路状態（RWYCC・GRF）</a></li>
-                    </ul>
-                </div>
-            </div>
+<h2>1. 4文字の構造：第1文字は地域、第2文字は国</h2>
+<p>ICAOコードの最大の特徴は、地理的な体系を持っていることです。原則として、第1文字が世界の大まかな地域を、第2文字が国（または国の中の大きな区分）を表し、第3・第4文字で個別の飛行場や施設を識別します。コードを見るだけで、どこの空港かおおよそ見当がつく仕組みです。</p>
+<div class="table-wrap">
+<table>
+<tr><th>第1文字</th><th>地域</th><th>例</th></tr>
+<tr><td>R</td><td>東アジア（日本、韓国、台湾、フィリピンなど）</td><td>RJTT 羽田、RKSI 仁川、RCTP 台北桃園、RPLL マニラ</td></tr>
+<tr><td>Z</td><td>中国、モンゴル、北朝鮮</td><td>ZBAA 北京首都、ZSPD 上海浦東</td></tr>
+<tr><td>V</td><td>南アジア・東南アジアの一部</td><td>VHHH 香港、VTBS バンコク・スワンナプーム</td></tr>
+<tr><td>E</td><td>北ヨーロッパ</td><td>EGLL ロンドン・ヒースロー（EG＝英国）、EDDF フランクフルト（ED＝ドイツ）</td></tr>
+<tr><td>L</td><td>南ヨーロッパ、トルコなど</td><td>LFPG パリ・シャルル・ド・ゴール（LF＝フランス）、LTFM イスタンブール</td></tr>
+<tr><td>K</td><td>米国本土</td><td>KJFK ニューヨークJFK、KLAX ロサンゼルス</td></tr>
+<tr><td>C</td><td>カナダ</td><td>CYYZ トロント・ピアソン、CYVR バンクーバー</td></tr>
+<tr><td>P</td><td>北太平洋（アラスカ、ハワイ、グアムなど）</td><td>PANC アンカレッジ、PHNL ホノルル</td></tr>
+<tr><td>O</td><td>中東、パキスタンなど</td><td>OMDB ドバイ（OM＝アラブ首長国連邦）、OTHH ドーハ</td></tr>
+<tr><td>Y</td><td>オーストラリア</td><td>YSSY シドニー、YMML メルボルン</td></tr>
+<tr><td>S</td><td>南アメリカ</td><td>SBGR サンパウロ・グアルーリョス（SB＝ブラジル）</td></tr>
+<tr><td>U</td><td>ロシアなど</td><td>UUEE モスクワ・シェレメーチエヴォ</td></tr>
+</table>
+</div>
+<p>解読例としてRJTTを見ると、Rが東アジア、Jが日本、残りのTTが羽田を表します。EGLLではEGが英国、LLがヒースローです。ただし例外もあります。米国本土（K）とカナダ（C）は第1文字だけで国が決まるため、残り3文字がそのまま空港を表します。KJFKが「K＋JFK」になっているのはそのためです。逆にアラスカやハワイはP地域のため、ホノルルはKHNLではなくPHNLです。「K＋IATAコード」で機械的に変換すると間違える代表例です。</p>
 
-            <div id="content-en" style="display: none;">
-                <h2 class="article-main-title">What is ICAO? The UN Specialized Agency Uniting the World's Skies</h2>
-                
-                <h2>The "Chicago Convention" That Established Common Rules for the Skies</h2>
-                <p>Today, we take it for granted that we can grab a passport, cross international borders, and arrive safely and smoothly at our overseas destinations. This seamless global travel is entirely made possible because "common global aviation rules" function strictly worldwide. If every country had a different language for air traffic control or completely different design standards for aircraft, international flight would be disastrously dangerous and inefficient. The organization responsible for formulating these universal rules and uniting the global skies is ICAO (International Civil Aviation Organization).</p>
-                <p>ICAO was established based on the "Chicago Convention" (Convention on International Civil Aviation), drafted during the International Civil Aviation Conference held in Chicago in 1944, near the end of World War II. Today, it operates as a specialized agency of the United Nations (UN), with its headquarters located in Montreal, Canada. Over 190 member states collaborate within ICAO to determine global policies regarding aviation safety, security, operational efficiency, and environmental protection.</p>
-                
-                <h2>The Strict Standards Set by SARPs and the 19 Annexes</h2>
-                <p>The most vital and core function of ICAO is the establishment of technical and operational benchmarks known as SARPs (Standards and Recommended Practices). These comprehensive standards cover virtually every aspect of civil aviation—ranging from aircraft design and manufacturing criteria, pilot and mechanic licensing requirements, and air traffic control procedures, to runway design specifications and anti-terrorism security protocols. These globally agreed-upon rules are organized into "19 Annexes" that supplement the Chicago Convention.</p>
-                <p>For instance, global rules concerning the provision of aeronautical information, such as NOTAMs (Notice to Air Missions) and AIPs (Aeronautical Information Publications), are heavily detailed in "Annex 15: Aeronautical Information Services." It is thanks to Annex 15 that a NOTAM issued by an air traffic controller in Japan can be instantly read and understood in the exact same format by pilots in the United States or Europe via digital systems. The standardization of information formats is the ultimate defense against human error.</p>
-                
-                <h2>Why Do We Need ICAO Airport Codes? The Difference from IATA Codes</h2>
-                <p>The aviation industry utilizes two distinct types of airport codes, which can often confuse beginners. The 3-letter codes you see when booking flights online or printed on your baggage tags—such as "HND" for Haneda or "JFK" for New York—are "IATA Airport Codes," designated by the International Air Transport Association. These are primarily used for passenger services, ticketing, and commercial purposes.</p>
-                <p>In contrast, "ICAO Airport Codes" consist of 4 letters and are systematically assigned based on geographical regions. For example, Japan's Haneda Airport is "RJTT", Narita is "RJAA", and the US's JFK Airport is "KJFK". When pilots file flight plans, search for NOTAMs, or when air traffic control systems exchange data, the highly systematic and unique ICAO codes are used without exception, rather than the commercial IATA codes. When searching for specific airport hazards on platforms like NOTAM MAP View, utilizing these ICAO codes is essential.</p>
-                
-                <h2>ICAO's Next Vision: Driving Digitalization in Aviation</h2>
-                <p>For decades since its inception, the exchange of aeronautical information relied heavily on paper-based documents and legacy teletype communication networks (such as AFTN). However, modern airspace has become increasingly congested, and older communication standards have reached their absolute limits. In response, ICAO is currently promoting a long-term strategic roadmap known as "ASBU (Aviation System Block Upgrades)," pushing for the complete digitalization and networking of the world's aviation infrastructure.</p>
-                <p>At the heart of this transition is the new data exchange concept known as SWIM (System Wide Information Management). Under SWIM, NOTAMs are evolving from mere strings of text into machine-readable digital data (such as AIXM). ICAO does more than just establish historical rules; it continues to demonstrate global leadership in tackling future industry challenges, including the integration of drones (UAS) into civil airspace, cybersecurity measures, and the reduction of aviation's environmental impact.</p>
+<h2>2. 日本のコード：なぜRJとROがあるのか</h2>
+<p>日本の飛行場コードは、ほとんどがRJで始まりますが、沖縄県と鹿児島県の奄美群島の飛行場はROで始まります。たとえば那覇空港はROAH、石垣空港はROIG、宮古空港はROMYです。これは、かつて日本に東京FIR（RJTG）と那覇FIR（RORG）の2つの飛行情報区があり、沖縄周辺が那覇FIRに属していた歴史の名残です。2006年に両FIRは統合されて福岡FIR（RJJJ）となりましたが、飛行場コードは安定性が重視されるため、ROのまま使われ続けています。地点略号は、管制や通信の宛先など多くのシステムに組み込まれているため、理由なく変更されないのが原則です。</p>
+<div class="table-wrap">
+<table>
+<tr><th>空港</th><th>ICAOコード</th><th>IATAコード</th><th>空港</th><th>ICAOコード</th><th>IATAコード</th></tr>
+<tr><td>新千歳</td><td>RJCC</td><td>CTS</td><td>関西国際</td><td>RJBB</td><td>KIX</td></tr>
+<tr><td>仙台</td><td>RJSS</td><td>SDJ</td><td>大阪国際（伊丹）</td><td>RJOO</td><td>ITM</td></tr>
+<tr><td>成田国際</td><td>RJAA</td><td>NRT</td><td>広島</td><td>RJOA</td><td>HIJ</td></tr>
+<tr><td>東京国際（羽田）</td><td>RJTT</td><td>HND</td><td>福岡</td><td>RJFF</td><td>FUK</td></tr>
+<tr><td>中部国際</td><td>RJGG</td><td>NGO</td><td>鹿児島</td><td>RJFK</td><td>KOJ</td></tr>
+<tr><td>神戸</td><td>RJBE</td><td>UKB</td><td>那覇</td><td>ROAH</td><td>OKA</td></tr>
+</table>
+</div>
+<p>飛行場以外にも地点略号は割り当てられます。代表例がFIRコードで、日本はRJJJ（福岡FIR）です。空港コードとFIRコードは似ていても別物であり、羽田のRJTTで検索しても、FIR宛に出された広域のNOTAMは拾えないことがあります。NOTAMのQ行の先頭には対象を含むFIRが、A項には対象の飛行場またはFIRが入ります。この使い分けは<a href="https://www.majosystem.com/article-notam.html">NOTAMの読み方</a>と<a href="https://www.majosystem.com/article-fir.html">FIRの解説</a>で詳しく扱います。</p>
 
-                <div style="margin-top: 32px; text-align: center;">
-                    <a href="https://www.majosystem.com/?lang=en" class="back-btn">🗺️ Open NOTAM MAP View</a>
-                </div>
+<h2>3. IATAコードとの違い</h2>
+<p>空港コードには2つの体系があります。IATA（国際航空運送協会）の3文字コードは、航空券の予約、時刻表、手荷物タグなど商業目的のコードです。IATA自身の説明でも、3文字コードは商業用、ICAOの4文字コードは運航用で、商業空港以外にも割り当てられる点が違いとして挙げられています。</p>
+<div class="table-wrap">
+<table>
+<tr><th>項目</th><th>ICAOコード</th><th>IATAコード</th></tr>
+<tr><td>文字数</th><td>4文字</td><td>3文字</td></tr>
+<tr><td>管理</th><td>ICAO（Doc 7910）</td><td>IATA</td></tr>
+<tr><td>主な用途</td><td>飛行計画、管制、NOTAM、METAR・TAF、航空図</td><td>予約、航空券、手荷物、時刻表</td></tr>
+<tr><td>体系</td><td>地域・国を示す地理的体系</td><td>都市名・空港名に由来することが多い</td></tr>
+<tr><td>対象</td><td>飛行場、FIR、管制機関など</td><td>空港のほか、都市・鉄道駅なども</td></tr>
+<tr><td>例（羽田）</td><td>RJTT</td><td>HND</td></tr>
+</table>
+</div>
+<p>注意点は、両者の間に単純な変換規則がないことです。HNDからRJTTは導けませんし、OKA（那覇）はROAHです。米国本土のように「K＋IATAコード」が成り立つ地域もありますが、例外も多くあります。また、IATAコードには都市コードという概念があり、たとえば東京全体を表すTYOは特定の空港ではありません。NOTAMや気象情報を調べるときは、必ず4文字のICAOコードで検索してください。</p>
+<p>なお、ICAOが管理するコードは地点略号だけではありません。航空会社の運航者略号（3文字、Doc 8585）や航空機型式略号（Doc 8643）もICAOの文書で定められています。「ICAOコード」と言った場合、文脈によってはこれらを指すこともあるため、空港の話では「4文字の地点略号」と理解するのが正確です。</p>
 
-                <div class="all-columns-box">
-                    <h3>📖 All 13 Aviation &amp; NOTAM Guides</h3>
-                    <ul class="column-grid">
-                        <li><a href="https://www.majosystem.com/article-notam.html?lang=en">📖 [Guide] NOTAM Basics &amp; How to Read</a></li>
-                        <li><a href="https://www.majosystem.com/article-icao.html?lang=en" class="current-article">📖 [Guide] What is an ICAO Code? (Current)</a></li>
-                        <li><a href="https://www.majosystem.com/article-swim.html?lang=en">📖 [Guide] Evolution of Japan Aeronautical Info: AIS Japan to SWIM</a></li>
-                        <li><a href="https://www.majosystem.com/article-fir.html?lang=en">📖 [Guide] What is a FIR? Understanding Flight Information Regions</a></li>
-                        <li><a href="https://www.majosystem.com/article-drone.html?lang=en">📖 [Guide] Drone Law Updates (1000m Yellow Zone) &amp; NOTAM Terminology</a></li>
-                        <li><a href="https://www.majosystem.com/article-military.html?lang=en">📖 [Guide] Civil vs. Military NOTAMs</a></li>
-                        <li><a href="https://www.majosystem.com/article-weather.html?lang=en">📖 [Guide] METAR/TAF vs NOTAMs</a></li>
-                        <li><a href="https://www.majosystem.com/article-faa.html?lang=en">📖 [Guide] FAA vs ICAO NOTAMs</a></li>
-                        <li><a href="https://www.majosystem.com/article-qcode.html?lang=en">📖 [Guide] What is a NOTAM Q-Code? Decoding the 5-Letter Code</a></li>
-                        <li><a href="https://www.majosystem.com/article-tfr.html?lang=en">📖 [Guide] What is a TFR (Temporary Flight Restriction)?</a></li>
-                        <li><a href="https://www.majosystem.com/article-airspace.html?lang=en">📖 [Guide] NOTAM Altitudes (FL, AMSL, AGL) &amp; Airspace Classes A–G</a></li>
-                        <li><a href="https://www.majosystem.com/article-gps-jamming.html?lang=en">📖 [Guide] Reading GNSS/GPS Jamming &amp; Spoofing NOTAMs</a></li>
-                        <li><a href="https://www.majosystem.com/article-snowtam.html?lang=en">📖 [Guide] What is a SNOWTAM? Runway Condition Codes (RWYCC)</a></li>
-                    </ul>
-                </div>
-            </div>
-        </article>
-    </div>
+<h2>4. NOTAM検索での使い方</h2>
+<p>NOTAM MAP Viewの検索欄には、ICAOコードを入力します。使い分けの基本は次のとおりです。</p>
+<ol>
+<li>特定の空港の滑走路閉鎖や灯火故障を調べる場合は、飛行場コード（例：RJTT、ROAH）を入力する</li>
+<li>空域制限、訓練、GNSS干渉など広域の情報を調べる場合は、FIRコード（日本ならRJJJ）を入力する</li>
+<li>海外の空港を調べる場合は、その国のICAOコード（例：KJFK、EGLL、RKSI）を入力する。IATAコードでは検索できない</li>
+<li>結果が多い場合は、キーワードフィルターと日付フィルターで絞り込む</li>
+</ol>
+<div class="cta-box">
+<div style="font-weight: bold; color: #fff;">ICAOコードでNOTAMを検索する</div>
+<p style="font-size: 13px; margin: 8px 0;">RJTT（東京国際空港／羽田）のNOTAMを開きます。検索欄のコードを書き換えると、他の空港やFIRも調べられます。</p>
+<a href="https://www.majosystem.com/?icao=RJTT" class="cta-btn">RJTTの地図を開く</a>
+</div>
 
-    <div class="footer">
-        <div class="footer-links">
-            <a href="https://www.majosystem.com/" id="footer-home">🗺️ NOTAM MAP View (トップ)</a>
-            <a href="https://www.majosystem.com/about.html" id="footer-about">ℹ️ About &amp; Guide (概要・使い方)</a>
-            <a href="https://www.majosystem.com/privacy.html" id="footer-privacy">🛡️ Privacy Policy (プライバシーポリシー)</a>
-            <a href="https://www.majosystem.com/contact.html" id="footer-contact">✉️ Contact Us (お問い合わせ)</a>
-        </div>
-        <div>&copy; 2026 NOTAM MAP View. All rights reserved.</div>
-    </div>
+<h2>5. コードの調べ方</h2>
+<p>知らない空港のICAOコードを調べる方法はいくつかあります。確実な順に紹介します。</p>
+<ul>
+<li><strong>AIP（航空路誌）</strong>：各国のAIPのAD 2部に、飛行場ごとにICAOコードと詳細が掲載されています。日本では国土交通省航空局のSWIMでAIPを閲覧できます</li>
+<li><strong>航空図</strong>：エンルートチャートや飛行場図には、飛行場名とともにICAOコードが記載されています</li>
+<li><strong>METAR・TAF</strong>：気象通報の冒頭にある4文字が、その飛行場のICAOコードです。たとえば「METAR RJTT ...」は羽田の実況です</li>
+<li><strong>NOTAMのA項</strong>：その空港宛のNOTAMのA項には飛行場コードが入ります</li>
+<li><strong>ICAO Doc 7910</strong>：公式の一覧ですが、有料出版物です。ICAOのウェブサイトでは、地点略号の制度概要と入手方法が案内されています</li>
+</ul>
+<p>検索エンジンや非公式のコード一覧は便利ですが、誤記や古い情報が混ざることがあります。運航に関わる確認では、AIPなどの公式情報で裏付けを取ることをおすすめします。特に、似たコードの取り違え（RJTTとRJAA、ROAHとRJFFなど）は、まったく別の空港の情報を読むことにつながります。</p>
 
-    <!-- 🌟 共通ナビゲーション＆全コラム一覧モーダル -->
-    <div id="menu-modal" class="overlay">
-        <div class="modal-content">
-            <div class="modal-header" id="menu-header-title">共通ナビゲーション / 全13コラム一覧</div>
-            <div class="modal-body">
-                <a href="https://www.majosystem.com/" class="nav-link" id="menu-home">🗺️ NOTAM MAP View トップページ (Map Home)</a>
-                <a href="https://www.majosystem.com/about.html" class="nav-link" id="menu-about">ℹ️ About &amp; Guide (概要・使い方)</a>
-                <a href="https://www.majosystem.com/privacy.html" class="nav-link" id="menu-privacy">🛡️ Privacy Policy (プライバシーポリシー)</a>
-                <a href="https://www.majosystem.com/contact.html" class="nav-link" id="menu-contact">✉️ Contact Us (お問い合わせ)</a>
-                <hr style="border: 0; border-top: 1px solid #444; margin: 4px 0; width: 100%;">
-                <a href="https://www.majosystem.com/article-notam.html" class="nav-link" id="menu-notam">📖 【コラム】初心者向け NOTAMの基礎知識と読み方</a>
-                <a href="https://www.majosystem.com/article-icao.html" class="nav-link" id="menu-icao">📖 【コラム】ICAOコードとは？空港を識別する4文字の秘密</a>
-                <a href="https://www.majosystem.com/article-swim.html" class="nav-link" id="menu-swim">📖 【コラム】AIS JapanからSWIMへ！日本の航空情報システムの進化</a>
-                <a href="https://www.majosystem.com/article-fir.html" class="nav-link" id="menu-fir">📖 【コラム】FIR（飛行情報区）とは？空の境界線と広域NOTAMの読み解き方</a>
-                <a href="https://www.majosystem.com/article-drone.html" class="nav-link" id="menu-drone">📖 【コラム】ドローンの法律改正（イエローゾーン1000m）とNOTAM表記</a>
-                <a href="https://www.majosystem.com/article-military.html" class="nav-link" id="menu-military">📖 【コラム】民間と軍事で違う？特殊なNOTAMと空域制限</a>
-                <a href="https://www.majosystem.com/article-weather.html" class="nav-link" id="menu-weather">📖 【コラム】METAR・TAF（気象）とNOTAMの違いと組み合わせ方</a>
-                <a href="https://www.majosystem.com/article-faa.html" class="nav-link" id="menu-faa">📖 【コラム】海外のNOTAMはどう違う？FAAフォーマットの落とし穴</a>
-                <a href="https://www.majosystem.com/article-qcode.html" class="nav-link" id="menu-qcode">📖 【コラム】Qコード（Q-Code）とは？NOTAMの5文字の暗号を解読する方法</a>
-                <a href="https://www.majosystem.com/article-tfr.html" class="nav-link" id="menu-tfr">📖 【コラム】TFR（一時飛行制限空域）とは？VIP移動やイベント時の空域規制</a>
-                <a href="https://www.majosystem.com/article-airspace.html" class="nav-link" id="menu-airspace">📖 【コラム】NOTAMの高度表記（FL・AMSL・AGL）と空域クラス（Class A〜G）</a>
-                <a href="https://www.majosystem.com/article-gps-jamming.html" class="nav-link" id="menu-gps-jamming">📖 【コラム】GNSS・GPS妨害（ジャミング・スプーフィング）NOTAMの読み方</a>
-                <a href="https://www.majosystem.com/article-snowtam.html" class="nav-link" id="menu-snowtam">📖 【コラム】SNOWTAM（スノーナム）とは？冬季の滑走路状態（RWYCC・GRF）</a>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="modal-btn" id="menu-close-btn" onclick="closeMenuModal()">閉じる</button>
-            </div>
-        </div>
-    </div>
+<h2>6. よくある質問</h2>
+<h3>Q. ICAOコードは誰が決めるのですか？</h3>
+<p>各国が自国の地点について略号を定め、ICAOがDoc 7910に掲載して世界へ周知します。略号の安定性が重要とされ、変更は慎重に行われます。日本でROが残っているのはその例です。</p>
+<h3>Q. なぜ4文字なのですか？3文字では足りないのですか？</h3>
+<p>3文字では組合せが約1万7千通りしかなく、世界の飛行場と施設を地理的体系を持たせて識別するには不足します。4文字にすることで、地域と国をコード自体に埋め込みながら、十分な数を確保しています。</p>
+<h3>Q. RJJJは福岡空港のコードですか？</h3>
+<p>いいえ。RJJJは福岡FIR（飛行情報区）のコードです。福岡空港はRJFFです。FIR名は担当機関の所在地に由来するため、「福岡」という名前でも空港そのものではありません。</p>
+<h3>Q. IATAコードしか分からない空港のNOTAMを調べたい場合は？</h3>
+<p>まずICAOコードを調べてから検索してください。AIP、航空図、METARのいずれかで確認できます。米国本土など一部地域では「K＋IATAコード」が成り立ちますが、一般則にはなりません。</p>
+<h3>Q. 小さな飛行場やヘリポートにもICAOコードはありますか？</h3>
+<p>運航上必要な地点には割り当てられますが、すべての小規模施設に付いているわけではありません。コードがない地点の情報は、所属するFIR宛のNOTAMや、近隣飛行場の情報として通知されることがあります。</p>
+<h3>Q. コードの第3・第4文字に意味はありますか？</h3>
+<p>国によっては地域区分などの慣行がありますが、世界共通の規則ではありません。日本でも、RJTTのTTやRJAAのAAから空港名を機械的に導くことはできません。個別の識別子として扱ってください。</p>
 
-    <script>
-        function openMenuModal() { document.getElementById('menu-modal').style.display = 'flex'; }
-        function closeMenuModal() { document.getElementById('menu-modal').style.display = 'none'; }
+<h2>出典・参考情報</h2>
+<ul>
+<li><a href="http://www.icao.int/operational-safety/Designators-and-indicators" target="_blank" rel="noopener">ICAO：Designators and Indicators</a>（Doc 7910地点略号、Doc 8585運航者略号、Doc 8643航空機型式略号の概要）</li>
+<li><a href="https://www.icao.int/publications/doc-series/convention-international-civil-aviation-doc-7300" target="_blank" rel="noopener">ICAO：Convention on International Civil Aviation - Doc 7300</a>（シカゴ条約とICAO設立の経緯）</li>
+<li><a href="https://www.iata.org/en/iata-repository/pressroom/fact-sheets/fact-sheet-iata-location-codes/" target="_blank" rel="noopener">IATA：Location Codes</a>（3文字コードの割当規則とICAO 4文字コードとの違い）</li>
+<li><a href="https://www.mlit.go.jp/koku/content/001762020.pdf" target="_blank" rel="noopener">国土交通省航空局：指定空港一覧（3レター・4レター）</a>（日本の主要空港のIATA／ICAOコード）</li>
+<li><a href="https://ds.data.jma.go.jp/suishin/jyouhou/pdf/208.pdf" target="_blank" rel="noopener">気象庁：配信資料に関する技術情報第208号</a>（東京FIR・那覇FIRから福岡FIRへの統合）</li>
+</ul>
 
-        function applyNavLanguage(isJa) {
-            document.getElementById('header-brand-link').href = isJa ? 'https://www.majosystem.com/' : 'https://www.majosystem.com/?lang=en';
-            document.getElementById('top-nav-home').innerText = isJa ? '🗺️ マップ (Home)' : '🗺️ Map Home';
-            document.getElementById('top-nav-home').href = isJa ? 'https://www.majosystem.com/' : 'https://www.majosystem.com/?lang=en';
-            document.getElementById('top-nav-about').innerText = isJa ? 'ℹ️ 概要・使い方' : 'ℹ️ About & Guide';
-            document.getElementById('top-nav-about').href = isJa ? 'https://www.majosystem.com/about.html' : 'https://www.majosystem.com/about.html?lang=en';
-            document.getElementById('top-nav-columns').innerText = isJa ? '📖 全13コラム一覧 ▾' : '📖 All 13 Guides ▾';
-            document.getElementById('top-nav-privacy').innerText = isJa ? '🛡️ プライバシーポリシー' : '🛡️ Privacy Policy';
-            document.getElementById('top-nav-privacy').href = isJa ? 'https://www.majosystem.com/privacy.html' : 'https://www.majosystem.com/privacy.html?lang=en';
-            document.getElementById('top-nav-contact').innerText = isJa ? '✉️ お問い合わせ' : '✉️ Contact';
-            document.getElementById('top-nav-contact').href = isJa ? 'https://www.majosystem.com/contact.html' : 'https://www.majosystem.com/contact.html?lang=en';
-            document.getElementById('menu-btn-el').innerText = isJa ? 'Menu / コラム' : 'Menu / Guides';
 
-            document.getElementById('footer-home').innerText = isJa ? '🗺️ NOTAM MAP View (トップ)' : '🗺️ NOTAM MAP View (Map Home)';
-            document.getElementById('footer-home').href = isJa ? 'https://www.majosystem.com/' : 'https://www.majosystem.com/?lang=en';
-            document.getElementById('footer-about').innerText = isJa ? 'ℹ️ About & Guide (概要・使い方)' : 'ℹ️ About & Guide';
-            document.getElementById('footer-about').href = isJa ? 'https://www.majosystem.com/about.html' : 'https://www.majosystem.com/about.html?lang=en';
-            document.getElementById('footer-privacy').innerText = isJa ? '🛡️ Privacy Policy (プライバシーポリシー)' : '🛡️ Privacy Policy';
-            document.getElementById('footer-privacy').href = isJa ? 'https://www.majosystem.com/privacy.html' : 'https://www.majosystem.com/privacy.html?lang=en';
-            document.getElementById('footer-contact').innerText = isJa ? '✉️ Contact Us (お問い合わせ)' : '✉️ Contact Us';
-            document.getElementById('footer-contact').href = isJa ? 'https://www.majosystem.com/contact.html' : 'https://www.majosystem.com/contact.html?lang=en';
+<div class="related-box">
+<h2>関連記事</h2>
+<ul class="column-grid">
+<li><a href="https://www.majosystem.com/article-notam.html">📖 NOTAMとは？意味・読み方とQ行〜G項の解読方法</a></li>
+<li><a href="https://www.majosystem.com/article-fir.html">📖 FIR（飛行情報区）とは？福岡FIR（RJJJ）と広域NOTAMの読み方</a></li>
+<li><a href="https://www.majosystem.com/article-qcode.html">📖 Qコード（Q-Code）とは？NOTAMの5文字の暗号を解読する方法</a></li>
+<li><a href="https://www.majosystem.com/article-faa.html">📖 海外のNOTAMはどう違う？FAAフォーマットの落とし穴</a></li>
+</ul>
+</div>
+</article>
+</div>
 
-            document.getElementById('menu-header-title').innerText = isJa ? '共通ナビゲーション / 全13コラム一覧' : 'Navigation & All 13 Aviation Guides';
-            document.getElementById('menu-close-btn').innerText = isJa ? '閉じる' : 'Close';
-            document.getElementById('menu-home').innerHTML = isJa ? '🗺️ NOTAM MAP View トップページ (Map Home)' : '🗺️ NOTAM MAP View Map Home';
-            document.getElementById('menu-home').href = isJa ? 'https://www.majosystem.com/' : 'https://www.majosystem.com/?lang=en';
-            document.getElementById('menu-about').innerHTML = isJa ? 'ℹ️ About &amp; Guide (概要・使い方)' : 'ℹ️ About &amp; Guide';
-            document.getElementById('menu-about').href = isJa ? 'https://www.majosystem.com/about.html' : 'https://www.majosystem.com/about.html?lang=en';
-            document.getElementById('menu-privacy').innerHTML = isJa ? '🛡️ Privacy Policy (プライバシーポリシー)' : '🛡️ Privacy Policy';
-            document.getElementById('menu-privacy').href = isJa ? 'https://www.majosystem.com/privacy.html' : 'https://www.majosystem.com/privacy.html?lang=en';
-            document.getElementById('menu-contact').innerHTML = isJa ? '✉️ Contact Us (お問い合わせ)' : '✉️ Contact Us';
-            document.getElementById('menu-contact').href = isJa ? 'https://www.majosystem.com/contact.html' : 'https://www.majosystem.com/contact.html?lang=en';
-
-            const suffix = isJa ? '' : '?lang=en';
-            document.getElementById('menu-notam').innerHTML = isJa ? '📖 【コラム】初心者向け NOTAMの基礎知識と読み方' : '📖 [Guide] NOTAM Basics &amp; How to Read';
-            document.getElementById('menu-notam').href = 'https://www.majosystem.com/article-notam.html' + suffix;
-            document.getElementById('menu-icao').innerHTML = isJa ? '📖 【コラム】ICAOコードとは？空港を識別する4文字の秘密' : '📖 [Guide] What is an ICAO Code?';
-            document.getElementById('menu-icao').href = 'https://www.majosystem.com/article-icao.html' + suffix;
-            document.getElementById('menu-swim').innerHTML = isJa ? '📖 【コラム】AIS JapanからSWIMへ！日本の航空情報システムの進化' : '📖 [Guide] Evolution of Japan Aeronautical Info: AIS Japan to SWIM';
-            document.getElementById('menu-swim').href = 'https://www.majosystem.com/article-swim.html' + suffix;
-            document.getElementById('menu-fir').innerHTML = isJa ? '📖 【コラム】FIR（飛行情報区）とは？空の境界線と広域NOTAMの読み解き方' : '📖 [Guide] What is a FIR? Understanding Flight Information Regions';
-            document.getElementById('menu-fir').href = 'https://www.majosystem.com/article-fir.html' + suffix;
-            document.getElementById('menu-drone').innerHTML = isJa ? '📖 【コラム】ドローンの法律改正（イエローゾーン1000m）とNOTAM表記' : '📖 [Guide] Drone Law Updates (1000m Yellow Zone) &amp; NOTAM Terminology';
-            document.getElementById('menu-drone').href = 'https://www.majosystem.com/article-drone.html' + suffix;
-            document.getElementById('menu-military').innerHTML = isJa ? '📖 【コラム】民間と軍事で違う？特殊なNOTAMと空域制限' : '📖 [Guide] Civil vs. Military NOTAMs';
-            document.getElementById('menu-military').href = 'https://www.majosystem.com/article-military.html' + suffix;
-            document.getElementById('menu-weather').innerHTML = isJa ? '📖 【コラム】METAR・TAF（気象）とNOTAMの違いと組み合わせ方' : '📖 [Guide] METAR/TAF vs NOTAMs';
-            document.getElementById('menu-weather').href = 'https://www.majosystem.com/article-weather.html' + suffix;
-            document.getElementById('menu-faa').innerHTML = isJa ? '📖 【コラム】海外のNOTAMはどう違う？FAAフォーマットの落とし穴' : '📖 [Guide] FAA vs ICAO NOTAMs';
-            document.getElementById('menu-faa').href = 'https://www.majosystem.com/article-faa.html' + suffix;
-            document.getElementById('menu-qcode').innerHTML = isJa ? '📖 【コラム】Qコード（Q-Code）とは？NOTAMの5文字の暗号を解読する方法' : '📖 [Guide] What is a NOTAM Q-Code? Decoding the 5-Letter Code';
-            document.getElementById('menu-qcode').href = 'https://www.majosystem.com/article-qcode.html' + suffix;
-            document.getElementById('menu-tfr').innerHTML = isJa ? '📖 【コラム】TFR（一時飛行制限空域）とは？VIP移動やイベント時の空域規制' : '📖 [Guide] What is a TFR (Temporary Flight Restriction)?';
-            document.getElementById('menu-tfr').href = 'https://www.majosystem.com/article-tfr.html' + suffix;
-            document.getElementById('menu-airspace').innerHTML = isJa ? '📖 【コラム】NOTAMの高度表記（FL・AMSL・AGL）と空域クラス（Class A〜G）' : '📖 [Guide] NOTAM Altitudes (FL, AMSL, AGL) &amp; Airspace Classes A–G';
-            document.getElementById('menu-airspace').href = 'https://www.majosystem.com/article-airspace.html' + suffix;
-            document.getElementById('menu-gps-jamming').innerHTML = isJa ? '📖 【コラム】GNSS・GPS妨害（ジャミング・スプーフィング）NOTAMの読み方' : '📖 [Guide] Reading GNSS/GPS Jamming &amp; Spoofing NOTAMs';
-            document.getElementById('menu-gps-jamming').href = 'https://www.majosystem.com/article-gps-jamming.html' + suffix;
-            document.getElementById('menu-snowtam').innerHTML = isJa ? '📖 【コラム】SNOWTAM（スノーナム）とは？冬季の滑走路状態（RWYCC・GRF）' : '📖 [Guide] What is a SNOWTAM? Runway Condition Codes (RWYCC)';
-            document.getElementById('menu-snowtam').href = 'https://www.majosystem.com/article-snowtam.html' + suffix;
-        }
-
-        function switchLang(lang) {
-            const isJa = (lang === 'ja');
-            if (isJa) {
-                document.getElementById('content-ja').style.display = 'block';
-                document.getElementById('content-en').style.display = 'none';
-                document.getElementById('btn-ja').classList.add('active');
-                document.getElementById('btn-en').classList.remove('active');
-                document.title = "ICAO（国際民間航空機関）とは？ | NOTAM MAP View";
-                document.documentElement.lang = "ja";
-            } else {
-                document.getElementById('content-ja').style.display = 'none';
-                document.getElementById('content-en').style.display = 'block';
-                document.getElementById('btn-en').classList.add('active');
-                document.getElementById('btn-ja').classList.remove('active');
-                document.title = "What is ICAO? | NOTAM MAP View";
-                document.documentElement.lang = "en";
-            }
-            applyNavLanguage(isJa);
-        }
-
-        window.onload = function() {
-            const params = new URLSearchParams(window.location.search);
-            const langParam = (params.get('lang') || '').toLowerCase();
-            if (langParam === 'en') {
-                switchLang('en');
-            } else if (langParam === 'ja') {
-                switchLang('ja');
-            } else {
-                const userLang = (navigator.language || navigator.userLanguage || '').toLowerCase();
-                switchLang(userLang.startsWith('ja') ? 'ja' : 'en');
-            }
-        };
-    </script>
+<footer>
+<div class="footer-links">
+<a href="https://www.majosystem.com/">🗺️ NOTAM MAP View（トップ）</a>
+<a href="https://www.majosystem.com/about.html">ℹ️ 概要・使い方</a>
+<a href="https://www.majosystem.com/privacy.html">🛡️ プライバシーポリシー</a>
+<a href="https://www.majosystem.com/contact.html">✉️ お問い合わせ</a>
+</div>
+<div>&copy; 2026 NOTAM MAP View. All rights reserved.</div>
+</footer>
 </body>
 </html>

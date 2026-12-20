@@ -1,327 +1,227 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ドローン操縦者とNOTAMの重要な関係 | NOTAM MAP View</title>
-    <link rel="canonical" href="https://www.majosystem.com/article-drone.html" />
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9711360644462159" crossorigin="anonymous"></script>
-    <link rel="icon" href="/icon.png" type="image/png" sizes="any">
-    <link rel="apple-touch-icon" href="/icon.png">
-    <meta name="description" content="ドローン（UAS）操縦者が知っておくべき航空法上のNOTAM確認義務と、低空域の安全運航・NOTAM MAP Viewでの視覚的な空域確認方法を詳しく解説します。">
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": "ドローン操縦者必見！無人航空機（UAS）の安全運航とNOTAMの不可避な関係",
-      "author": { "@type": "Organization", "name": "NOTAM MAP View" },
-      "publisher": { "@type": "Organization", "name": "majo system", "url": "https://www.majosystem.com/" },
-      "mainEntityOfPage": "https://www.majosystem.com/article-drone.html"
-    }
-    </script>
-    <style>
-        :root { --bg-color: #121212; --surface-color: #1e1e1e; --surface-variant: #2a2a2a; --primary-color: #d0bcff; --primary-dark: #381e72; --text-main: #ffffff; --text-sub: #dddddd; --orange-accent: #ff9800; }
-        body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: var(--bg-color); color: var(--text-main); line-height: 1.8; }
-
-        /* 🌟 共通ヘッダー＆ナビゲーション */
-        .header { background-color: var(--surface-color); padding: 10px 16px; border-bottom: 1px solid #333; display: flex; justify-content: space-between; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 1000; }
-        .brand-link { display: flex; align-items: center; gap: 10px; color: var(--primary-color); text-decoration: none; font-weight: bold; font-size: 16px; flex-shrink: 0; }
-        .brand-link img { width: 28px; height: 28px; border-radius: 6px; }
-        .top-common-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-        .top-common-nav a, .top-common-nav button { background: none; border: none; color: #aaaaaa; text-decoration: none; font-size: 12px; font-weight: bold; padding: 6px 10px; border-radius: 6px; cursor: pointer; font-family: inherit; transition: color 0.2s, background-color 0.2s; white-space: nowrap; }
-        .top-common-nav a:hover, .top-common-nav button:hover { color: var(--primary-color); background-color: var(--surface-variant); }
-        .menu-btn { background-color: var(--surface-variant); color: var(--text-main); border: 1px solid #444; padding: 6px 12px; border-radius: 16px; font-size: 13px; font-weight: bold; cursor: pointer; flex-shrink: 0; }
-        .menu-btn:hover { background-color: #333; border-color: var(--primary-color); color: var(--primary-color); }
-        @media (max-width: 820px) { .top-common-nav { display: none; } }
-
-        .container { max-width: 820px; margin: 0 auto; padding: 28px 20px 60px; }
-        .article-card { background-color: var(--surface-color); border: 1px solid #333; border-radius: 12px; padding: 28px; }
-        h1, .article-main-title { color: var(--primary-color); font-size: 24px; font-weight: bold; border-bottom: 2px solid #333; padding-bottom: 12px; margin-top: 0; margin-bottom: 28px; line-height: 1.4; }
-        h2:not(.article-main-title) { color: var(--orange-accent); font-size: 19px; margin-top: 36px; margin-bottom: 16px; border-left: 4px solid var(--orange-accent); padding-left: 12px; }
-        p { color: var(--text-sub); font-size: 16px; margin-bottom: 20px; letter-spacing: 0.03em; }
-        a { color: var(--orange-accent); text-decoration: none; }
-        a:hover { text-decoration: underline; }
-        .back-btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 24px; background-color: var(--primary-color); border: none; border-radius: 24px; text-decoration: none; color: var(--primary-dark); font-weight: bold; transition: opacity 0.2s; }
-        .back-btn:hover { opacity: 0.9; text-decoration: none; }
-        ul, ol { color: var(--text-sub); font-size: 16px; margin-bottom: 24px; line-height: 1.8; }
-        li { margin-bottom: 10px; }
-        .lang-switch { text-align: right; margin-bottom: 16px; }
-        .lang-switch button { background: var(--surface-color); color: var(--text-main); border: 1px solid #555; padding: 6px 12px; border-radius: 4px; cursor: pointer; margin-left: 8px; font-size: 13px; transition: all 0.2s; }
-        .lang-switch button:hover, .lang-switch button.active { background: var(--primary-color); color: #000; border-color: var(--primary-color); font-weight: bold; }
-
-        /* 🌟 記事下部の全コラム一覧・共通フッター */
-        .all-columns-box { margin-top: 40px; padding-top: 24px; border-top: 1px solid #333; }
-        .all-columns-box h3 { color: var(--primary-color); font-size: 16px; margin-top: 0; margin-bottom: 12px; }
-        .column-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr; gap: 8px; }
-        .column-grid a { display: block; padding: 10px 14px; background-color: #161616; border: 1px solid #333; border-radius: 8px; color: var(--orange-accent); text-decoration: none; font-size: 13px; font-weight: bold; transition: background-color 0.2s, border-color 0.2s; }
-        .column-grid a:hover { background-color: var(--surface-variant); border-color: var(--primary-color); text-decoration: none; }
-        .column-grid a.current-article { border-color: var(--primary-color); color: var(--primary-color); background-color: #231d33; }
-
-        .footer { text-align: center; padding: 24px 20px; color: #888; font-size: 13px; border-top: 1px solid #333; background-color: var(--surface-color); }
-        .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-bottom: 12px; }
-        .footer-links a { color: var(--text-sub); text-decoration: none; font-weight: bold; }
-        .footer-links a:hover { color: var(--primary-color); }
-
-        /* 🌟 全コラム一覧モーダル */
-        .overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.8); display: none; justify-content: center; align-items: center; z-index: 4000; }
-        .modal-content { background-color: var(--surface-variant); width: 88%; max-width: 560px; max-height: 82vh; border-radius: 16px; display: flex; flex-direction: column; box-shadow: 0 10px 25px rgba(0,0,0,0.8); overflow: hidden; }
-        .modal-header { padding: 18px 20px 12px; font-size: 18px; font-weight: bold; color: var(--primary-color); border-bottom: 1px solid #444; }
-        .modal-body { padding: 16px 20px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 10px; }
-        .nav-link { display: flex; align-items: center; padding: 12px 14px; background-color: var(--surface-color); color: var(--text-main); text-decoration: none; border-radius: 8px; border: 1px solid #444; font-size: 14px; font-weight: bold; }
-        .nav-link:hover { background-color: #333; border-color: var(--primary-color); color: var(--primary-color); text-decoration: none; }
-        .modal-footer { padding: 10px 20px 16px; display: flex; justify-content: flex-end; }
-        .modal-btn { background: none; border: none; color: var(--primary-color); font-size: 15px; font-weight: bold; cursor: pointer; padding: 8px 16px; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ドローンとNOTAM：日本の飛行ルール（100g・登録・許可）と空域確認の手順｜NOTAM MAP View</title>
+<meta name="description" content="日本のドローン規制（航空法の100g基準、機体登録とリモートID、空港周辺・150m以上・人口集中地区の許可、イエローゾーン約1,000m）と、DIPS2.0およびNOTAMによる飛行前空域確認の手順を解説します。">
+<link rel="canonical" href="https://www.majosystem.com/article-drone.html">
+<link rel="alternate" hreflang="ja" href="https://www.majosystem.com/article-drone.html">
+<link rel="alternate" hreflang="en" href="https://www.majosystem.com/en/article-drone.html">
+<link rel="alternate" hreflang="x-default" href="https://www.majosystem.com/article-drone.html">
+<link rel="icon" href="/icon.png" type="image/png" sizes="any">
+<link rel="apple-touch-icon" href="/icon.png">
+<meta property="og:title" content="ドローンとNOTAM：日本の飛行ルール（100g・機体登録・飛行許可）と空域確認の手順">
+<meta property="og:description" content="航空法の100g基準・機体登録・飛行許可、イエローゾーン、DIPS2.0とNOTAMでの空域確認手順を解説します。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.majosystem.com/article-drone.html">
+<meta property="og:image" content="https://www.majosystem.com/icon.png">
+<meta property="og:locale" content="ja_JP">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9711360644462159" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "ドローンとNOTAM：日本の飛行ルール（100g・機体登録・飛行許可）と空域確認の手順",
+ "description": "日本のドローン規制（航空法の100g基準、機体登録とリモートID、空港周辺・150m以上・人口集中地区の許可、イエローゾーン約1,000m）と、DIPS2.0およびNOTAMによる飛行前空域確認の手順を解説します。",
+ "author": {
+  "@type": "Person",
+  "name": "Majo"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "majosystem",
+  "url": "https://www.majosystem.com/"
+ },
+ "datePublished": "2026-12-10",
+ "dateModified": "2026-12-20",
+ "image": "https://www.majosystem.com/icon.png",
+ "inLanguage": "ja",
+ "mainEntityOfPage": "https://www.majosystem.com/article-drone.html"
+}
+</script>
+<style>
+:root { --bg-color: #121212; --surface-color: #1e1e1e; --surface-variant: #2a2a2a; --primary-color: #d0bcff; --primary-dark: #381e72; --text-main: #ffffff; --text-sub: #cccccc; --orange-accent: #ff9800;}
+body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--bg-color); color: var(--text-main); line-height: 1.8;}
+header { background-color: var(--surface-color); padding: 10px 16px; border-bottom: 1px solid #333; display: flex; justify-content: space-between; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 1000;}
+.brand-link { display: flex; align-items: center; gap: 8px; color: var(--primary-color); text-decoration: none; font-weight: bold; font-size: 16px; flex-shrink: 0;}
+.brand-link img { width: 28px; height: 28px; border-radius: 6px;}
+.header-right { display: flex; align-items: center; gap: 8px;}
+.top-common-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap;}
+.top-common-nav a { color: #aaaaaa; text-decoration: none; font-size: 12px; font-weight: bold; padding: 6px 10px; border-radius: 6px; white-space: nowrap;}
+.top-common-nav a:hover { color: var(--primary-color); background-color: var(--surface-variant);}
+.lang-link { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 12px; border: 1px solid #444; border-radius: 16px; background-color: var(--surface-variant); color: var(--text-main); font-size: 13px; font-weight: bold; text-decoration: none; white-space: nowrap; flex-shrink: 0;}
+.lang-link:hover { border-color: var(--primary-color); color: var(--primary-color);}
+@media (max-width: 820px) {.top-common-nav { display: none;}}
+.container { max-width: 820px; margin: 28px auto; padding: 0 20px 60px;}
+.article-card { background-color: var(--surface-color); border: 1px solid #333; border-radius: 12px; padding: 28px;}
+@media (max-width: 560px) {.article-card { padding: 20px 16px;}}
+h1 { color: var(--primary-color); font-size: 24px; margin-top: 0; border-bottom: 2px solid #333; padding-bottom: 12px;}
+h2 { color: #ffffff; font-size: 18px; margin-top: 32px; border-left: 4px solid var(--orange-accent); padding-left: 10px;}
+h3 { color: var(--primary-color); font-size: 15px; margin-top: 22px;}
+p { color: var(--text-sub); margin-bottom: 16px;}
+ul, ol { color: var(--text-sub); padding-left: 22px; margin-bottom: 18px;}
+li { margin-bottom: 8px;}
+a { color: var(--primary-color);}
+.article-meta { color: #999; font-size: 13px; margin-bottom: 20px;}
+.table-wrap { overflow-x: auto; margin: 16px 0 20px;}
+table { border-collapse: collapse; width: 100%; font-size: 14px;}
+th, td { border: 1px solid #444; padding: 8px 10px; text-align: left; vertical-align: top;}
+th { background-color: var(--surface-variant); color: var(--primary-color); white-space: nowrap;}
+td { color: var(--text-sub);}
+.code-box { background-color: #161616; border: 1px solid #444; border-radius: 8px; padding: 14px; font-family: monospace; font-size: 13px; color: #ff9800; margin: 16px 0; overflow-x: auto; white-space: pre-wrap; word-break: break-all;}
+.note-box { background-color: #231d33; border: 1px solid var(--primary-color); border-radius: 8px; padding: 14px 16px; margin: 16px 0; font-size: 14px; color: var(--text-sub);}
+.cta-box { background-color: var(--surface-variant); border: 1px solid var(--primary-color); border-radius: 10px; padding: 20px; margin-top: 32px; text-align: center;}
+.cta-btn { display: inline-block; background-color: var(--primary-color); color: var(--primary-dark); padding: 12px 24px; border-radius: 24px; text-decoration: none; font-weight: bold; margin-top: 10px;}
+.related-box { margin-top: 36px; padding-top: 24px; border-top: 1px solid #333;}
+.related-box h2 { border-left: none; padding-left: 0; margin-top: 0; font-size: 16px; color: var(--primary-color);}
+.column-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr; gap: 8px;}
+.column-grid a { display: block; padding: 10px 14px; background-color: #161616; border: 1px solid #333; border-radius: 8px; color: var(--orange-accent); text-decoration: none; font-size: 13px; font-weight: bold;}
+.column-grid a:hover { background-color: var(--surface-variant); border-color: var(--primary-color);}
+footer { background-color: var(--surface-color); border-top: 1px solid #333; padding: 24px 20px; text-align: center; font-size: 13px; color: #888;}
+.footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-bottom: 12px;}
+.footer-links a { color: var(--text-sub); text-decoration: none; font-weight: bold;}
+.footer-links a:hover { color: var(--primary-color);}
+</style>
 </head>
 <body>
-    <div class="header">
-        <a href="https://www.majosystem.com/" class="brand-link" id="header-brand-link">
-            <img src="/icon.png" alt="NOTAM MAP View">
-            <span>NOTAM MAP View</span>
-        </a>
-        <nav class="top-common-nav" aria-label="Global Navigation">
-            <a href="https://www.majosystem.com/" id="top-nav-home">🗺️ マップ (Home)</a>
-            <a href="https://www.majosystem.com/about.html" id="top-nav-about">ℹ️ 概要・使い方</a>
-            <button type="button" onclick="openMenuModal()" id="top-nav-columns">📖 全13コラム一覧 ▾</button>
-            <a href="https://www.majosystem.com/privacy.html" id="top-nav-privacy">🛡️ プライバシーポリシー</a>
-            <a href="https://www.majosystem.com/contact.html" id="top-nav-contact">✉️ お問い合わせ</a>
-        </nav>
-        <button type="button" class="menu-btn" onclick="openMenuModal()" id="menu-btn-el">Menu / コラム</button>
-    </div>
+<header>
+<a href="https://www.majosystem.com/" class="brand-link">
+<img src="/icon.png" alt="NOTAM MAP View">
+<span>NOTAM MAP View</span>
+</a>
+<div class="header-right">
+<nav class="top-common-nav" aria-label="メインナビゲーション">
+<a href="https://www.majosystem.com/">🗺️ マップ</a>
+<a href="https://www.majosystem.com/about.html">ℹ️ 概要・使い方</a>
+<a href="https://www.majosystem.com/privacy.html">🛡️ プライバシーポリシー</a>
+<a href="https://www.majosystem.com/contact.html">✉️ お問い合わせ</a>
+</nav>
+<a class="lang-link" href="https://www.majosystem.com/en/article-drone.html" hreflang="en" lang="en">English</a>
+</div>
+</header>
 
-    <div class="container">
-        <div class="lang-switch">
-            <button id="btn-ja" onclick="switchLang('ja')">日本語</button>
-            <button id="btn-en" onclick="switchLang('en')">English</button>
-        </div>
+<div class="container">
+<article class="article-card">
+<h1>ドローンとNOTAM：日本の飛行ルール（100g・機体登録・飛行許可）と空域確認の手順</h1>
+<p class="article-meta">著者：Majo ／ 公開日：2026年12月10日 ／ 更新日：2026年12月20日</p>
 
-        <article class="article-card">
-            <div id="content-ja">
-                <h1 class="article-main-title">ドローン操縦者必見！無人航空機（UAS）の安全運航とNOTAMの不可避な関係</h1>
-                
-                <h2>低空域の急速な過密化：ドローンと有人機が同じ空を共有する現実</h2>
-                <p>近年、カメラ撮影、インフラ点検、農業散布、物流配送など、さまざまな分野においてドローン（無人航空機：UAS / Unmanned Aircraft Systems）の活用が爆発的に拡大しています。「高度150メートル未満の空域であれば比較的安全に飛ばせる」という認識が一般に広がりつつありますが、実はこの低空域こそが、非常に多くの危機やトラフィックが交錯する極めてデリケートな空間です。一般的に、民間ジェット旅客機は数千メートル以上の高空を飛行しますが、ヘリコプター、ドクターヘリ、警察・消防の防災航空機、報道ヘリ、そして自衛隊の低空戦術訓練機などは、まさに私たちがドローンを飛ばすのと同じ低空域（数百メートル以下）を日常的に飛行しています。</p>
-                <p>もし、ドローンの操縦者が事前の情報収集を怠り、緊急出動するドクターヘリや消防ヘリの飛行経路上で無人機を飛行させてしまった場合、パイロットの視界を遮ったり、最悪の場合はエンジンに吸い込まれたりして人命に関わる大惨事を引き起こす危険性があります。ドローンの普及に伴い、単に「機体を上手に操作できる技術」だけでなく、「空全体の安全構造を理解し、他の航空機との競合を防ぐ能力」がすべての操縦者に求められる時代になりました。</p>
-                
-                <h2>法律上の義務：なぜドローン運航者もNOTAMを確認しなければならないのか</h2>
-                <p>多くの国や地域の航空法において、無人航空機の操縦者に対しても、飛行前における最新の航空情報の確認が法的義務として課されています。ここで言う航空情報の中核をなすのが、まさに「NOTAM（Notice to Air Missions）」です。地上で行われるクレーン建設工事、花火大会、パラグライダーやスカイダイビングのイベント、あるいは臨時の軍事訓練や災害時の臨時航空制限など、地表近くの空域に一時的な危険や制限をもたらす情報はすべてNOTAMとして発出されます。</p>
-                <p>「自分のドローンは小型だから関係ない」「日中に数百メートル先で見える範囲（目視内）で飛ばすから大丈夫」という思い込みは極めて危険です。法律や安全ガイドラインにおいて、無人機であっても有人機の安全運航を妨げる権利は一切認められていません。万が一、NOTAMの確認を怠ったことが原因で航空機の運航に支障をきたした場合、操縦者は重大な法的責任（業務妨害や航空法違反など）を問われるだけでなく、社会的信用の失墜や免許・許可の取り消しといった厳しいペナルティを受けることになります。安全な運航の第一歩は、確実な事前ブリーフィングから始まります。</p>
-                
-                <h2>ドローン運用特有の課題：数海里・数百フィートのギャップをどう埋めるか</h2>
-                <p>しかし、ドローンの操縦者が従来のパイロット向けに作られた生データのNOTAMを読み解くには、実務上大きなハードルが存在しました。伝統的なNOTAMは、国際的な航空業界を前提に記述されているため、緯度経度の表現が「3530N13945E（北緯35度30分、東経139度45分）」のような度分形式であり、影響半径も「半径5海里（約9キロメートル）」といった広範囲で指定されることが少なくありません。数キロメートル先のエリアを撮影したいドローン操縦者にとって、数海里単位の広大な円形エリアを示すテキストだけでは、「具体的にどの範囲が自分の飛行ルートに干渉するのか」を正確に判断することが困難でした。</p>
-                <p>また、高度の表現も「FL050（飛行高度5,000フィート）」のように、ドローンの一般的な飛行高度（地上数十メートル〜150メートル）とはスケールが異なる単位で表記されていることが多く、初心者にとっては翻訳作業だけでも一苦労です。この「テキスト情報と現場のリアルな空間認識とのギャップ」を埋めない限り、ドローンの安全運航を徹底することは不可能でした。</p>
-                
-                <h2>「NOTAM MAP View」が提供する、ドローン運航者のための視覚的安全性</h2>
-                <p>こうしたドローン操縦者が直面する深刻な情報格差と視覚化の課題を解決するのが、当サイト「NOTAM MAP View」です。当システムは、複雑で難解なNOTAMのテキストデータを自動解析し、影響範囲のポリゴンや円をデジタルマップ上に鮮明かつ直感的に描画します。ドローン操縦者は、自分の飛行予定地周辺にどのような制限や危険情報が存在しているかを、スマホやタブレットの地図上で一目で把握することができます。</p>
-                <p>視覚的なマップであれば、自分のフライトエリア（例えば特定の農地や建設現場）と、NOTAMで指定された訓練空域や障害物エリアがどのように位置関係にあるのかが瞬時にわかります。ドローンの未来は、単なる趣味の道具から、インフラ点検や物流を担う高度な産業インフラへと進化しています。プロフェッショナルであれホビリストであれ、すべてのドローン操縦者が「NOTAM MAP View」のような先進的なデジタルツールを活用し、空の安全性と社会的な信頼性を高めていくことが強く求められています。</p>
+<p>ドローン（無人航空機）を日本で飛ばす場合、守るべきルールは一つではありません。航空法による機体登録と飛行許可・承認、小型無人機等飛行禁止法による重要施設周辺の飛行禁止、そして飛行当日の空域状況を知らせるNOTAMの確認が、それぞれ別の層として重なっています。どれか一つを満たしても、他が免除されるわけではありません。</p>
+<p>この記事では、日本のドローン規制の骨格（100g基準、機体登録とリモートID、許可が必要な空域、イエローゾーン約1,000m）を整理し、DIPS2.0とNOTAMを使った飛行前の空域確認手順を解説します。制度は改正が続いているため、実際に飛行する際は国土交通省の公式ページで最新情報を確認してください。</p>
 
-                <div style="margin-top: 32px; text-align: center;">
-                    <a href="https://www.majosystem.com/" class="back-btn">🗺️ NOTAM MAP View で空域を確認する</a>
-                </div>
+<h2>1. 航空法の「無人航空機」と100g基準</h2>
+<p>航空法上、構造上人が乗ることができず、遠隔操作または自動操縦で飛行できる機器のうち、重量（機体本体とバッテリーの合計）が100g以上のものが「無人航空機」として規制対象になります。マルチコプター（いわゆるドローン）だけでなく、ラジコン機や農薬散布用ヘリコプターも含まれます。100g未満のものは「模型航空機」に分類され、無人航空機としての登録義務などは適用されません。</p>
+<p>ただし「100g未満なら自由に飛ばせる」わけではありません。空港等周辺や一定高度以上の飛行では模型航空機でも許可等が必要になる場合があり、後述する小型無人機等飛行禁止法は重さにかかわらず適用されます。また、屋内として整理された空間での飛行には航空法の無人航空機ルールは適用されませんが、屋外に出た瞬間に対象となります。重量の判定は機体本体＋バッテリーであり、外付けリモートID機器の重量は含めません。</p>
 
-                <div class="all-columns-box">
-                    <h3>📖 航空情報・NOTAM解説コラム一覧（全13記事）</h3>
-                    <ul class="column-grid">
-                        <li><a href="https://www.majosystem.com/article-notam.html">📖 【コラム】初心者向け NOTAMの基礎知識と読み方</a></li>
-                        <li><a href="https://www.majosystem.com/article-icao.html">📖 【コラム】ICAOコードとは？空港を識別する4文字の秘密</a></li>
-                        <li><a href="https://www.majosystem.com/article-swim.html">📖 【コラム】AIS JapanからSWIMへ！日本の航空情報システムの進化</a></li>
-                        <li><a href="https://www.majosystem.com/article-fir.html">📖 【コラム】FIR（飛行情報区）とは？空の境界線と広域NOTAMの読み解き方</a></li>
-                        <li><a href="https://www.majosystem.com/article-drone.html" class="current-article">📖 【コラム】ドローンの法律改正（イエローゾーン1000m）とNOTAM表記（閲覧中）</a></li>
-                        <li><a href="https://www.majosystem.com/article-military.html">📖 【コラム】民間と軍事で違う？特殊なNOTAMと空域制限</a></li>
-                        <li><a href="https://www.majosystem.com/article-weather.html">📖 【コラム】METAR・TAF（気象）とNOTAMの違いと組み合わせ方</a></li>
-                        <li><a href="https://www.majosystem.com/article-faa.html">📖 【コラム】海外のNOTAMはどう違う？FAAフォーマットの落とし穴</a></li>
-                        <li><a href="https://www.majosystem.com/article-qcode.html">📖 【コラム】Qコード（Q-Code）とは？NOTAMの5文字の暗号を解読する方法</a></li>
-                        <li><a href="https://www.majosystem.com/article-tfr.html">📖 【コラム】TFR（一時飛行制限空域）とは？VIP移動やイベント時の空域規制</a></li>
-                        <li><a href="https://www.majosystem.com/article-airspace.html">📖 【コラム】NOTAMの高度表記（FL・AMSL・AGL）と空域クラス（Class A〜G）</a></li>
-                        <li><a href="https://www.majosystem.com/article-gps-jamming.html">📖 【コラム】GNSS・GPS妨害（ジャミング・スプーフィング）NOTAMの読み方</a></li>
-                        <li><a href="https://www.majosystem.com/article-snowtam.html">📖 【コラム】SNOWTAM（スノーナム）とは？冬季の滑走路状態（RWYCC・GRF）</a></li>
-                    </ul>
-                </div>
-            </div>
+<h2>2. 機体登録とリモートID</h2>
+<p>100g以上の無人航空機は、登録を受けたものでなければ原則として飛行できません（2022年6月20日から義務化）。登録はドローン情報基盤システム（DIPS2.0）等で申請し、発行された登録記号を機体に表示したうえで、リモートID（機体の識別情報を電波で発信する機能）を搭載します。リモートIDの搭載が免除される場合もありますが、原則は搭載が必要です。登録には有効期間があり、更新手続きも必要です。レンタル機体であっても、飛行させる前に登録済みかどうかを確認する責任は運航者側にあります。</p>
+<p>機体登録は「その機体が誰のものか」を国に届け出る制度であり、飛行の許可とは別物です。登録が済んでいても、次に述べる特定飛行に該当すれば、別途、飛行許可・承認が必要です。</p>
 
-            <div id="content-en" style="display: none;">
-                <h2 class="article-main-title">A Must-Read for Drone Pilots: The Inevitable Connection Between UAS and NOTAMs</h2>
-                
-                <h2>Rapidly Crowded Low-Altitude Airspace: The Reality of Sharing the Sky</h2>
-                <p>In recent years, the utilization of drones (Unmanned Aircraft Systems - UAS) has expanded explosively across diverse applications, including aerial photography, infrastructure inspection, agricultural spraying, and logistics delivery. While the general perception that "flying relatively safely below 150 meters (400 feet) is fine" has spread widely, this very low-altitude airspace is actually an extremely delicate zone where numerous hazards and diverse traffic intersect. Commercial passenger jets cruise at high altitudes of thousands of meters, but helicopters, emergency medevac helicopters, police and fire aviation units, news reporting choppers, and military low-level tactical training aircraft routinely operate within the exact same low-altitude airspace (hundreds of meters or lower) where we fly our drones.</p>
-                <p>If a drone operator neglects pre-flight information gathering and operates an unmanned aircraft along the flight path of an emergency medevac or firefighting helicopter, it can obstruct the pilot's vision or, in the worst-case scenario, result in a catastrophic engine ingestion accident. With the proliferation of drones, every operator is now expected to possess not only skillful control techniques but also a solid understanding of overall airspace safety structures to prevent conflicts with other aircraft.</p>
-                
-                <h2>Legal Obligations: Why Drone Operators Must Check NOTAMs</h2>
-                <p>Under the aviation laws and regulations of most jurisdictions, unmanned aircraft operators are strictly bound by a legal obligation to check the latest aeronautical information prior to flight. The core component of this aeronautical information is precisely the "NOTAM (Notice to Air Missions)." Information that introduces temporary hazards or restrictions into low-altitude airspace—such as crane construction work, fireworks displays, paragliding or skydiving events, temporary military exercises, or emergency flight restrictions during natural disasters—is systematically issued as a NOTAM.</p>
-                <p>The assumption that "my drone is small so it doesn't matter" or "I'm flying during daylight within visual line of sight so I'll be fine" is exceptionally dangerous. Under safety guidelines and laws, unmanned aircraft hold zero right-of-way over the safe operations of manned aircraft. Should an operator neglect to review NOTAMs and inadvertently disrupt aircraft operations, they face severe legal liabilities (such as obstruction of business or violations of aviation law), alongside severe social penalties including the revocation of licenses and operating permits. The foundation of safe flight begins with a thorough pre-flight briefing.</p>
-                
-                <h2>Unique Challenges for Drone Operators: Bridging Nautical Miles and Feet</h2>
-                <p>However, significant practical hurdles have historically existed for drone operators attempting to decipher raw NOTAM data originally designed for traditional manned aviation pilots. Because traditional NOTAMs are rooted in international aviation standards, latitude and longitude coordinates are expressed in degrees and minutes (e.g., 3530N13945E), and influence radii are frequently specified across broad areas like "5 nautical miles (approx. 9 kilometers)." For a drone operator looking to shoot footage in a specific field a few kilometers away, text descriptions denoting massive nautical-mile-wide circles make it difficult to determine whether the hazard actually interferes with their specific flight path.</p>
-                <p>Furthermore, altitude expressions like "FL050 (Flight Level 5000)" operate on a completely different scale compared to typical drone operating altitudes (tens to 150 meters above ground level), requiring cumbersome conversion work for beginners. Unless this gap between raw text data and realistic spatial awareness on-site could be bridged, ensuring comprehensive drone safety was impossible.</p>
-                
-                <h2>Visual Safety for Drone Operators Powered by "NOTAM MAP View"</h2>
-                <p>Our platform, "NOTAM MAP View," was specifically developed to resolve these severe information gaps and visualization challenges faced by drone operators. The system automatically parses complex and cryptic NOTAM text data, rendering exact hazard zones as clear, intuitive polygons or circles directly on a digital map. Drone operators can instantly identify what restrictions or hazard warnings exist around their intended flight site using a smartphone or tablet.</p>
-                <p>With a visual map interface, operators can immediately discern the precise spatial relationship between their specific flight area (such as a target agricultural plot or construction site) and the training zones or obstacle areas designated by active NOTAMs. Drones are rapidly evolving from casual hobby tools into sophisticated industrial infrastructure supporting inspection and logistics. Whether professional or hobbyist, all drone operators are strongly encouraged to leverage advanced digital tools like "NOTAM MAP View" to enhance airspace safety and build public trust.</p>
+<h2>3. 飛行許可・承認が必要な「特定飛行」</h2>
+<p>航空法では、飛行禁止空域での飛行と、定められた飛行の方法によらない飛行を「特定飛行」とし、国土交通大臣の許可・承認を必要としています。代表的なものは次のとおりです。</p>
+<div class="table-wrap">
+<table>
+<tr><th>区分</th><th>内容</th><th>手続き</th></tr>
+<tr><td>空港等の周辺</td><td>進入表面・転移表面・水平表面等の上空など、空港周辺の空域</td><td>許可（空港設置管理者・管制機関との調整が必要）</td></tr>
+<tr><td>高度150m以上</td><td>地表・水面から150m以上の高さの空域（物件から30m以内の例外あり）</td><td>許可</td></tr>
+<tr><td>人口集中地区（DID）の上空</td><td>国勢調査に基づく人口集中地区の上空</td><td>許可</td></tr>
+<tr><td>緊急用務空域</td><td>捜索・救助など緊急用務を行う航空機のために指定される空域</td><td>許可</td></tr>
+<tr><td>夜間飛行・目視外飛行</td><td>日出前・日没後の飛行、直接目視できない飛行</td><td>承認</td></tr>
+<tr><td>人・物件から30m未満</td><td>第三者や物件との距離を30m確保できない飛行</td><td>承認</td></tr>
+<tr><td>催し場所上空・危険物輸送・物件投下</td><td>イベント会場上空、危険物の輸送、物の投下</td><td>承認</td></tr>
+</table>
+</div>
+<p>申請は原則としてDIPS2.0で行い、飛行開始予定日の10開庁日前までに申請するよう案内されています。書類の補正に時間がかかる場合があるため、実務上は数週間の余裕を持つのが安全です。また、特定飛行についてはDIPSの飛行計画通報機能による飛行計画の通報が義務付けられており（特定飛行以外は推奨）、他の航空機運航者との情報共有に使われます。</p>
+<p>加えて、場所を問わず守るべき基本ルールがあります。飲酒時の飛行禁止、飛行前点検、航空機等と衝突しそうな場合の降下等の措置、昼間・目視内・第三者等から30m以上の距離といった飛行方法の原則です。これらに反する飛行は、許可・承認の対象になると同時に、罰則の対象にもなり得ます。</p>
 
-                <div style="margin-top: 32px; text-align: center;">
-                    <a href="https://www.majosystem.com/?lang=en" class="back-btn">🗺️ Open NOTAM MAP View</a>
-                </div>
+<h2>4. 小型無人機等飛行禁止法とイエローゾーン約1,000m</h2>
+<p>航空法とは別に、「重要施設の周辺地域の上空における小型無人機等の飛行の禁止に関する法律」（小型無人機等飛行禁止法）があります。国会議事堂や官邸などの国の重要施設、外国公館、防衛関係施設（自衛隊施設・在日米軍施設）、指定された空港、原子力事業所などが対象施設です。対象施設の敷地・区域の上空はレッドゾーン、その周囲おおむね1,000mの上空はイエローゾーンとして、小型無人機等の飛行が原則禁止されます。</p>
+<p>この「おおむね1,000m」は、2026年7月14日の改正法施行により、従来のおおむね300mから拡大されたものです。対象空港は新千歳、成田、東京国際（羽田）、中部、大阪国際（伊丹）、関西、福岡、那覇の8空港です。例外として飛行できる場合でも、施設管理者の同意や都道府県公安委員会等への事前通報（原則48時間前まで）が必要になります。重要なのは、この法律が100g未満の機体にも重さ・大きさにかかわらず適用される点です。航空法の許可・承認やDIPS2.0の手続きとは別系統であり、両方を満たす必要があります。</p>
+<div class="note-box">
+<strong>注意：</strong>イエローゾーンは地図上の円として単純に判断できません。対象施設の敷地形状に沿って指定されるため、飛行予定地が範囲に重なるかどうかは、DIPS2.0の地図表示や警察庁・国土交通省の案内で確認してください。2026年7月の拡大以降、従来は範囲外だった場所が新たに含まれる場合があります。
+</div>
 
-                <div class="all-columns-box">
-                    <h3>📖 All 13 Aviation &amp; NOTAM Guides</h3>
-                    <ul class="column-grid">
-                        <li><a href="https://www.majosystem.com/article-notam.html?lang=en">📖 [Guide] NOTAM Basics &amp; How to Read</a></li>
-                        <li><a href="https://www.majosystem.com/article-icao.html?lang=en">📖 [Guide] What is an ICAO Code?</a></li>
-                        <li><a href="https://www.majosystem.com/article-swim.html?lang=en">📖 [Guide] Evolution of Japan Aeronautical Info: AIS Japan to SWIM</a></li>
-                        <li><a href="https://www.majosystem.com/article-fir.html?lang=en">📖 [Guide] What is a FIR? Understanding Flight Information Regions</a></li>
-                        <li><a href="https://www.majosystem.com/article-drone.html?lang=en" class="current-article">📖 [Guide] Drone Law Updates (1000m Yellow Zone) &amp; NOTAM Terminology (Current)</a></li>
-                        <li><a href="https://www.majosystem.com/article-military.html?lang=en">📖 [Guide] Civil vs. Military NOTAMs</a></li>
-                        <li><a href="https://www.majosystem.com/article-weather.html?lang=en">📖 [Guide] METAR/TAF vs NOTAMs</a></li>
-                        <li><a href="https://www.majosystem.com/article-faa.html?lang=en">📖 [Guide] FAA vs ICAO NOTAMs</a></li>
-                        <li><a href="https://www.majosystem.com/article-qcode.html?lang=en">📖 [Guide] What is a NOTAM Q-Code? Decoding the 5-Letter Code</a></li>
-                        <li><a href="https://www.majosystem.com/article-tfr.html?lang=en">📖 [Guide] What is a TFR (Temporary Flight Restriction)?</a></li>
-                        <li><a href="https://www.majosystem.com/article-airspace.html?lang=en">📖 [Guide] NOTAM Altitudes (FL, AMSL, AGL) &amp; Airspace Classes A–G</a></li>
-                        <li><a href="https://www.majosystem.com/article-gps-jamming.html?lang=en">📖 [Guide] Reading GNSS/GPS Jamming &amp; Spoofing NOTAMs</a></li>
-                        <li><a href="https://www.majosystem.com/article-snowtam.html?lang=en">📖 [Guide] What is a SNOWTAM? Runway Condition Codes (RWYCC)</a></li>
-                    </ul>
-                </div>
-            </div>
-        </article>
-    </div>
+<h2>5. NOTAMで確認すべきこと：UAS関連の表記</h2>
+<p>許可や登録が済んでいても、飛行当日の空域が平常どおりとは限りません。花火大会、パラグライダーやスカイダイビングのイベント、クレーン等の障害物、軍事演習、災害時の緊急用務空域など、一時的な制限や危険はNOTAMで知らされます。逆に、無人航空機の飛行そのものがNOTAMで公告される場合もあります。</p>
+<p>Qコードでは、無人航空機の活動は「WU」（Unmanned aircraft）が対象となり、「QWULW」は「無人航空機の飛行が行われる」と読みます。演習は「WE」、ミサイル・射撃は「WM」、一時制限空域は「RT」、危険区域は「RD」といった表記が使われます。E項には「UAS ACT」「DRONE ACT」「UNMANNED ACFT」などの文言や、中心座標と半径、高度範囲が記載されます。</p>
+<p>以下は、無人機活動を公告するNOTAMの形式を示す<strong>記載例</strong>です。実在するNOTAMではありません。</p>
+<div class="code-box">A2345/26 NOTAMN
+Q) RJJJ/QWULW/IV/BO/W/000/005/3540N13945E002
+A) RJTT B) 2612200100 C) 2612200400
+E) UAS ACT WI 2NM RADIUS OF 3540N13945E.
+F) SFC G) 500FT AGL</div>
+<div class="table-wrap">
+<table>
+<tr><th>項目</th><th>内容</th><th>解読</th></tr>
+<tr><td>Q行</td><td>RJJJ/QWULW/IV/BO/W/000/005/3540N13945E002</td><td>福岡FIR、無人航空機の飛行実施（QWULW）、IFR/VFR対象、航行警報（W）、地表から500FTまで、中心座標から半径2NM</td></tr>
+<tr><td>A項</td><td>RJTT</td><td>対象は東京国際空港（羽田）周辺として発出</td></tr>
+<tr><td>B項 / C項</td><td>2612200100 / 2612200400</td><td>2026年12月20日01:00〜04:00 UTC（日本時間10:00〜13:00）</td></tr>
+<tr><td>E項</td><td>UAS ACT WI 2NM RADIUS OF...</td><td>指定座標から半径2海里（約3.7km）以内で無人機活動あり</td></tr>
+<tr><td>F項 / G項</td><td>SFC / 500FT AGL</td><td>地表から地上500フィート（約150m）まで</td></tr>
+</table>
+</div>
+<p>ドローン運航者にとっての難所は単位です。NOTAMの座標は度分形式、半径は海里（NM）、高度はフィートやFLで書かれます。1NMは約1.852km、500FTは約152mです。半径2NMは直径約7.4kmの円であり、ドローンの飛行エリアと比べると非常に大きく見えます。テキストだけでは自分の飛行地点との位置関係が掴みにくいため、地図上に描画して確認するのが有効です。</p>
 
-    <div class="footer">
-        <div class="footer-links">
-            <a href="https://www.majosystem.com/" id="footer-home">🗺️ NOTAM MAP View (トップ)</a>
-            <a href="https://www.majosystem.com/about.html" id="footer-about">ℹ️ About &amp; Guide (概要・使い方)</a>
-            <a href="https://www.majosystem.com/privacy.html" id="footer-privacy">🛡️ Privacy Policy (プライバシーポリシー)</a>
-            <a href="https://www.majosystem.com/contact.html" id="footer-contact">✉️ Contact Us (お問い合わせ)</a>
-        </div>
-        <div>&copy; 2026 NOTAM MAP View. All rights reserved.</div>
-    </div>
+<h2>6. 飛行前の空域確認手順</h2>
+<ol>
+<li>機体登録とリモートID、登録記号の表示を確認する（100g以上の場合）</li>
+<li>飛行予定地が、空港等周辺・150m以上・人口集中地区・緊急用務空域に該当しないか、DIPS2.0の地図で確認する。該当する場合は許可・承認を申請する</li>
+<li>小型無人機等飛行禁止法のレッドゾーン／イエローゾーン（おおむね1,000m）に重ならないか確認する。重なる場合は同意・通報の要否を確認する</li>
+<li>NOTAMを確認する。最寄りの空港コード（例：RJTT）やFIRコード（RJJJ）で検索し、キーワード「UAS」「DRONE」で絞り込み、演習・射撃・イベント等の制限も合わせて見る</li>
+<li>特定飛行の場合はDIPS2.0で飛行計画を通報し、当日の天候・風・第三者の状況を確認してから飛行する</li>
+</ol>
+<div class="cta-box">
+<div style="font-weight: bold; color: #fff;">UAS関連NOTAMを地図で確認する</div>
+<p style="font-size: 13px; margin: 8px 0;">RJTT（東京国際空港）のNOTAMを「UAS」キーワードで絞り込んだ状態で開きます。対象空港は地図の検索欄で書き換えられます。</p>
+<a href="https://www.majosystem.com/?icao=RJTT&amp;keyword=UAS&amp;filter=1" class="cta-btn">絞り込み済みの地図を開く</a>
+</div>
+<div class="note-box">
+<strong>このツールの限界について：</strong>NOTAM MAP Viewは公開NOTAMの地図表示ツールであり、飛行可否を判定するものではありません。人口集中地区、空港周辺空域、イエローゾーン等の規制区域はNOTAMとは別に存在し、この地図に表示されないものもあります。飛行可否の判断は、DIPS2.0と国土交通省・警察庁の公式案内に基づいて行ってください。
+</div>
 
-    <!-- 🌟 共通ナビゲーション＆全コラム一覧モーダル -->
-    <div id="menu-modal" class="overlay">
-        <div class="modal-content">
-            <div class="modal-header" id="menu-header-title">共通ナビゲーション / 全13コラム一覧</div>
-            <div class="modal-body">
-                <a href="https://www.majosystem.com/" class="nav-link" id="menu-home">🗺️ NOTAM MAP View トップページ (Map Home)</a>
-                <a href="https://www.majosystem.com/about.html" class="nav-link" id="menu-about">ℹ️ About &amp; Guide (概要・使い方)</a>
-                <a href="https://www.majosystem.com/privacy.html" class="nav-link" id="menu-privacy">🛡️ Privacy Policy (プライバシーポリシー)</a>
-                <a href="https://www.majosystem.com/contact.html" class="nav-link" id="menu-contact">✉️ Contact Us (お問い合わせ)</a>
-                <hr style="border: 0; border-top: 1px solid #444; margin: 4px 0; width: 100%;">
-                <a href="https://www.majosystem.com/article-notam.html" class="nav-link" id="menu-notam">📖 【コラム】初心者向け NOTAMの基礎知識と読み方</a>
-                <a href="https://www.majosystem.com/article-icao.html" class="nav-link" id="menu-icao">📖 【コラム】ICAOコードとは？空港を識別する4文字の秘密</a>
-                <a href="https://www.majosystem.com/article-swim.html" class="nav-link" id="menu-swim">📖 【コラム】AIS JapanからSWIMへ！日本の航空情報システムの進化</a>
-                <a href="https://www.majosystem.com/article-fir.html" class="nav-link" id="menu-fir">📖 【コラム】FIR（飛行情報区）とは？空の境界線と広域NOTAMの読み解き方</a>
-                <a href="https://www.majosystem.com/article-drone.html" class="nav-link" id="menu-drone">📖 【コラム】ドローンの法律改正（イエローゾーン1000m）とNOTAM表記</a>
-                <a href="https://www.majosystem.com/article-military.html" class="nav-link" id="menu-military">📖 【コラム】民間と軍事で違う？特殊なNOTAMと空域制限</a>
-                <a href="https://www.majosystem.com/article-weather.html" class="nav-link" id="menu-weather">📖 【コラム】METAR・TAF（気象）とNOTAMの違いと組み合わせ方</a>
-                <a href="https://www.majosystem.com/article-faa.html" class="nav-link" id="menu-faa">📖 【コラム】海外のNOTAMはどう違う？FAAフォーマットの落とし穴</a>
-                <a href="https://www.majosystem.com/article-qcode.html" class="nav-link" id="menu-qcode">📖 【コラム】Qコード（Q-Code）とは？NOTAMの5文字の暗号を解読する方法</a>
-                <a href="https://www.majosystem.com/article-tfr.html" class="nav-link" id="menu-tfr">📖 【コラム】TFR（一時飛行制限空域）とは？VIP移動やイベント時の空域規制</a>
-                <a href="https://www.majosystem.com/article-airspace.html" class="nav-link" id="menu-airspace">📖 【コラム】NOTAMの高度表記（FL・AMSL・AGL）と空域クラス（Class A〜G）</a>
-                <a href="https://www.majosystem.com/article-gps-jamming.html" class="nav-link" id="menu-gps-jamming">📖 【コラム】GNSS・GPS妨害（ジャミング・スプーフィング）NOTAMの読み方</a>
-                <a href="https://www.majosystem.com/article-snowtam.html" class="nav-link" id="menu-snowtam">📖 【コラム】SNOWTAM（スノーナム）とは？冬季の滑走路状態（RWYCC・GRF）</a>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="modal-btn" id="menu-close-btn" onclick="closeMenuModal()">閉じる</button>
-            </div>
-        </div>
-    </div>
+<h2>7. よくある質問</h2>
+<h3>Q. 100g未満のドローンなら、登録も許可も不要ですか？</h3>
+<p>無人航空機としての登録義務は適用されませんが、空港等周辺や一定高度以上の飛行では許可等が必要な場合があり、小型無人機等飛行禁止法は重さにかかわらず適用されます。「100g未満＝無規制」ではありません。</p>
+<h3>Q. 150m未満ならどこでも飛ばせますか？</h3>
+<p>いいえ。150mは許可が必要になる高度の基準の一つに過ぎません。空港等周辺、人口集中地区の上空、緊急用務空域、イエローゾーンなど、高度が低くても許可・禁止の対象になる空域は多くあります。低空域はヘリコプター等も使う空域です。</p>
+<h3>Q. イエローゾーンは300mではないのですか？</h3>
+<p>2026年7月14日の改正法施行で、対象施設の周囲おおむね300mからおおむね1,000mへ拡大されました。古い解説記事や地図データは300m前提の場合があるため、最新の公式情報で確認してください。</p>
+<h3>Q. DIPS2.0で許可を取れば、NOTAM確認は不要ですか？</h3>
+<p>不要にはなりません。許可・承認は飛行の可否に関する事前手続きであり、当日の一時的な制限や危険情報はNOTAMや緊急用務空域の指定で別途知らされます。飛行直前の確認が必要です。</p>
+<h3>Q. NOTAMに自分の飛行が載っていない場合は問題ありますか？</h3>
+<p>すべてのドローン飛行がNOTAMに掲載されるわけではありません。特定飛行についてはDIPS2.0の飛行計画通報が義務付けられており、情報共有の主経路はこちらです。NOTAM掲載の要否は空域管理側の判断によります。</p>
+<h3>Q. 海外の資格や登録で日本で飛ばせますか？</h3>
+<p>日本の無人航空機操縦士資格・機体認証は日本独自の制度であり、他国の資格では飛行できません。機体登録も日本での手続きが必要です。来日して飛行する場合は、事前に国土交通省の案内を確認してください。</p>
 
-    <script>
-        function openMenuModal() { document.getElementById('menu-modal').style.display = 'flex'; }
-        function closeMenuModal() { document.getElementById('menu-modal').style.display = 'none'; }
+<h2>出典・参考情報</h2>
+<ul>
+<li><a href="https://www.mlit.go.jp/koku/koku_tk10_000003.html" target="_blank" rel="noopener">国土交通省：無人航空機（ドローン・ラジコン機等）の飛行ルール</a>（100g基準、登録、特定飛行、イエローゾーン拡大の案内）</li>
+<li><a href="https://www.mlit.go.jp/koku/koku_fr10_000042.html" target="_blank" rel="noopener">国土交通省：無人航空機の飛行許可・承認手続</a>（空港等周辺・150m以上、対象空港と小型無人機等飛行禁止法）</li>
+<li><a href="https://www.mlit.go.jp/common/001303818.pdf" target="_blank" rel="noopener">国土交通省航空局：無人航空機の安全な飛行のためのガイドライン</a>（基本ルール、DIPS飛行計画通報）</li>
+<li><a href="https://www.ossportal.dips.mlit.go.jp/portal/top?lang=en" target="_blank" rel="noopener">ドローン情報基盤システム2.0（DIPS2.0）ポータル</a>（登録・許可申請・飛行計画通報の入口）</li>
+<li><a href="https://www.faa.gov/air_traffic/publications/atpubs/Notam_html/appendix_b.html" target="_blank" rel="noopener">FAA：International NOTAM (Q) Codes</a>（QWULW等のQコード解読表）</li>
+</ul>
 
-        function applyNavLanguage(isJa) {
-            document.getElementById('header-brand-link').href = isJa ? 'https://www.majosystem.com/' : 'https://www.majosystem.com/?lang=en';
-            document.getElementById('top-nav-home').innerText = isJa ? '🗺️ マップ (Home)' : '🗺️ Map Home';
-            document.getElementById('top-nav-home').href = isJa ? 'https://www.majosystem.com/' : 'https://www.majosystem.com/?lang=en';
-            document.getElementById('top-nav-about').innerText = isJa ? 'ℹ️ 概要・使い方' : 'ℹ️ About & Guide';
-            document.getElementById('top-nav-about').href = isJa ? 'https://www.majosystem.com/about.html' : 'https://www.majosystem.com/about.html?lang=en';
-            document.getElementById('top-nav-columns').innerText = isJa ? '📖 全13コラム一覧 ▾' : '📖 All 13 Guides ▾';
-            document.getElementById('top-nav-privacy').innerText = isJa ? '🛡️ プライバシーポリシー' : '🛡️ Privacy Policy';
-            document.getElementById('top-nav-privacy').href = isJa ? 'https://www.majosystem.com/privacy.html' : 'https://www.majosystem.com/privacy.html?lang=en';
-            document.getElementById('top-nav-contact').innerText = isJa ? '✉️ お問い合わせ' : '✉️ Contact';
-            document.getElementById('top-nav-contact').href = isJa ? 'https://www.majosystem.com/contact.html' : 'https://www.majosystem.com/contact.html?lang=en';
-            document.getElementById('menu-btn-el').innerText = isJa ? 'Menu / コラム' : 'Menu / Guides';
+<div class="related-box">
+<h2>関連記事</h2>
+<ul class="column-grid">
+<li><a href="https://www.majosystem.com/article-notam.html">📖 初心者向け NOTAMの基礎知識と読み方</a></li>
+<li><a href="https://www.majosystem.com/article-tfr.html">📖 TFR（一時飛行制限空域）とは？VIP移動やイベント時の空域規制</a></li>
+<li><a href="https://www.majosystem.com/article-military.html">📖 軍事訓練空域と民間機：制限空域・演習NOTAMの読み方</a></li>
+<li><a href="https://www.majosystem.com/article-gps-jamming.html">📖 GNSS・GPS妨害（ジャミング・スプーフィング）NOTAMの読み方</a></li>
+</ul>
+</div>
+</article>
+</div>
 
-            document.getElementById('footer-home').innerText = isJa ? '🗺️ NOTAM MAP View (トップ)' : '🗺️ NOTAM MAP View (Map Home)';
-            document.getElementById('footer-home').href = isJa ? 'https://www.majosystem.com/' : 'https://www.majosystem.com/?lang=en';
-            document.getElementById('footer-about').innerText = isJa ? 'ℹ️ About & Guide (概要・使い方)' : 'ℹ️ About & Guide';
-            document.getElementById('footer-about').href = isJa ? 'https://www.majosystem.com/about.html' : 'https://www.majosystem.com/about.html?lang=en';
-            document.getElementById('footer-privacy').innerText = isJa ? '🛡️ Privacy Policy (プライバシーポリシー)' : '🛡️ Privacy Policy';
-            document.getElementById('footer-privacy').href = isJa ? 'https://www.majosystem.com/privacy.html' : 'https://www.majosystem.com/privacy.html?lang=en';
-            document.getElementById('footer-contact').innerText = isJa ? '✉️ Contact Us (お問い合わせ)' : '✉️ Contact Us';
-            document.getElementById('footer-contact').href = isJa ? 'https://www.majosystem.com/contact.html' : 'https://www.majosystem.com/contact.html?lang=en';
-
-            document.getElementById('menu-header-title').innerText = isJa ? '共通ナビゲーション / 全13コラム一覧' : 'Navigation & All 13 Aviation Guides';
-            document.getElementById('menu-close-btn').innerText = isJa ? '閉じる' : 'Close';
-            document.getElementById('menu-home').innerHTML = isJa ? '🗺️ NOTAM MAP View トップページ (Map Home)' : '🗺️ NOTAM MAP View Map Home';
-            document.getElementById('menu-home').href = isJa ? 'https://www.majosystem.com/' : 'https://www.majosystem.com/?lang=en';
-            document.getElementById('menu-about').innerHTML = isJa ? 'ℹ️ About &amp; Guide (概要・使い方)' : 'ℹ️ About &amp; Guide';
-            document.getElementById('menu-about').href = isJa ? 'https://www.majosystem.com/about.html' : 'https://www.majosystem.com/about.html?lang=en';
-            document.getElementById('menu-privacy').innerHTML = isJa ? '🛡️ Privacy Policy (プライバシーポリシー)' : '🛡️ Privacy Policy';
-            document.getElementById('menu-privacy').href = isJa ? 'https://www.majosystem.com/privacy.html' : 'https://www.majosystem.com/privacy.html?lang=en';
-            document.getElementById('menu-contact').innerHTML = isJa ? '✉️ Contact Us (お問い合わせ)' : '✉️ Contact Us';
-            document.getElementById('menu-contact').href = isJa ? 'https://www.majosystem.com/contact.html' : 'https://www.majosystem.com/contact.html?lang=en';
-
-            const suffix = isJa ? '' : '?lang=en';
-            document.getElementById('menu-notam').innerHTML = isJa ? '📖 【コラム】初心者向け NOTAMの基礎知識と読み方' : '📖 [Guide] NOTAM Basics &amp; How to Read';
-            document.getElementById('menu-notam').href = 'https://www.majosystem.com/article-notam.html' + suffix;
-            document.getElementById('menu-icao').innerHTML = isJa ? '📖 【コラム】ICAOコードとは？空港を識別する4文字の秘密' : '📖 [Guide] What is an ICAO Code?';
-            document.getElementById('menu-icao').href = 'https://www.majosystem.com/article-icao.html' + suffix;
-            document.getElementById('menu-swim').innerHTML = isJa ? '📖 【コラム】AIS JapanからSWIMへ！日本の航空情報システムの進化' : '📖 [Guide] Evolution of Japan Aeronautical Info: AIS Japan to SWIM';
-            document.getElementById('menu-swim').href = 'https://www.majosystem.com/article-swim.html' + suffix;
-            document.getElementById('menu-fir').innerHTML = isJa ? '📖 【コラム】FIR（飛行情報区）とは？空の境界線と広域NOTAMの読み解き方' : '📖 [Guide] What is a FIR? Understanding Flight Information Regions';
-            document.getElementById('menu-fir').href = 'https://www.majosystem.com/article-fir.html' + suffix;
-            document.getElementById('menu-drone').innerHTML = isJa ? '📖 【コラム】ドローンの法律改正（イエローゾーン1000m）とNOTAM表記' : '📖 [Guide] Drone Law Updates (1000m Yellow Zone) &amp; NOTAM Terminology';
-            document.getElementById('menu-drone').href = 'https://www.majosystem.com/article-drone.html' + suffix;
-            document.getElementById('menu-military').innerHTML = isJa ? '📖 【コラム】民間と軍事で違う？特殊なNOTAMと空域制限' : '📖 [Guide] Civil vs. Military NOTAMs';
-            document.getElementById('menu-military').href = 'https://www.majosystem.com/article-military.html' + suffix;
-            document.getElementById('menu-weather').innerHTML = isJa ? '📖 【コラム】METAR・TAF（気象）とNOTAMの違いと組み合わせ方' : '📖 [Guide] METAR/TAF vs NOTAMs';
-            document.getElementById('menu-weather').href = 'https://www.majosystem.com/article-weather.html' + suffix;
-            document.getElementById('menu-faa').innerHTML = isJa ? '📖 【コラム】海外のNOTAMはどう違う？FAAフォーマットの落とし穴' : '📖 [Guide] FAA vs ICAO NOTAMs';
-            document.getElementById('menu-faa').href = 'https://www.majosystem.com/article-faa.html' + suffix;
-            document.getElementById('menu-qcode').innerHTML = isJa ? '📖 【コラム】Qコード（Q-Code）とは？NOTAMの5文字の暗号を解読する方法' : '📖 [Guide] What is a NOTAM Q-Code? Decoding the 5-Letter Code';
-            document.getElementById('menu-qcode').href = 'https://www.majosystem.com/article-qcode.html' + suffix;
-            document.getElementById('menu-tfr').innerHTML = isJa ? '📖 【コラム】TFR（一時飛行制限空域）とは？VIP移動やイベント時の空域規制' : '📖 [Guide] What is a TFR (Temporary Flight Restriction)?';
-            document.getElementById('menu-tfr').href = 'https://www.majosystem.com/article-tfr.html' + suffix;
-            document.getElementById('menu-airspace').innerHTML = isJa ? '📖 【コラム】NOTAMの高度表記（FL・AMSL・AGL）と空域クラス（Class A〜G）' : '📖 [Guide] NOTAM Altitudes (FL, AMSL, AGL) &amp; Airspace Classes A–G';
-            document.getElementById('menu-airspace').href = 'https://www.majosystem.com/article-airspace.html' + suffix;
-            document.getElementById('menu-gps-jamming').innerHTML = isJa ? '📖 【コラム】GNSS・GPS妨害（ジャミング・スプーフィング）NOTAMの読み方' : '📖 [Guide] Reading GNSS/GPS Jamming &amp; Spoofing NOTAMs';
-            document.getElementById('menu-gps-jamming').href = 'https://www.majosystem.com/article-gps-jamming.html' + suffix;
-            document.getElementById('menu-snowtam').innerHTML = isJa ? '📖 【コラム】SNOWTAM（スノーナム）とは？冬季の滑走路状態（RWYCC・GRF）' : '📖 [Guide] What is a SNOWTAM? Runway Condition Codes (RWYCC)';
-            document.getElementById('menu-snowtam').href = 'https://www.majosystem.com/article-snowtam.html' + suffix;
-        }
-
-        function switchLang(lang) {
-            const isJa = (lang === 'ja');
-            if (isJa) {
-                document.getElementById('content-ja').style.display = 'block';
-                document.getElementById('content-en').style.display = 'none';
-                document.getElementById('btn-ja').classList.add('active');
-                document.getElementById('btn-en').classList.remove('active');
-                document.title = "ドローン操縦者とNOTAMの重要な関係 | NOTAM MAP View";
-                document.documentElement.lang = "ja";
-            } else {
-                document.getElementById('content-ja').style.display = 'none';
-                document.getElementById('content-en').style.display = 'block';
-                document.getElementById('btn-en').classList.add('active');
-                document.getElementById('btn-ja').classList.remove('active');
-                document.title = "Drone Pilots and NOTAMs | NOTAM MAP View";
-                document.documentElement.lang = "en";
-            }
-            applyNavLanguage(isJa);
-        }
-
-        window.onload = function() {
-            const params = new URLSearchParams(window.location.search);
-            const langParam = (params.get('lang') || '').toLowerCase();
-            if (langParam === 'en') {
-                switchLang('en');
-            } else if (langParam === 'ja') {
-                switchLang('ja');
-            } else {
-                const userLang = (navigator.language || navigator.userLanguage || '').toLowerCase();
-                switchLang(userLang.startsWith('ja') ? 'ja' : 'en');
-            }
-        };
-    </script>
+<footer>
+<div class="footer-links">
+<a href="https://www.majosystem.com/">🗺️ NOTAM MAP View（トップ）</a>
+<a href="https://www.majosystem.com/about.html">ℹ️ 概要・使い方</a>
+<a href="https://www.majosystem.com/privacy.html">🛡️ プライバシーポリシー</a>
+<a href="https://www.majosystem.com/contact.html">✉️ お問い合わせ</a>
+</div>
+<div>&copy; 2026 NOTAM MAP View. All rights reserved.</div>
+</footer>
 </body>
 </html>

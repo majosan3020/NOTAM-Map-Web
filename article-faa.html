@@ -1,327 +1,220 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FAA・EASA・JCABの違い | NOTAM MAP View</title>
-    <link rel="canonical" href="https://www.majosystem.com/article-faa.html" />
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9711360644462159" crossorigin="anonymous"></script>
-    <link rel="icon" href="/icon.png" type="image/png" sizes="any">
-    <link rel="apple-touch-icon" href="/icon.png">
-    <meta name="description" content="アメリカFAA、欧州EASA、日本のJCAB（航空局）それぞれの役割とAIPローカルルール、FAA特有のFDC NOTAMやTFRの仕組みを分かりやすく解説します。">
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": "FAA・EASA・JCABの違い：世界の主要航空局と地域固有ルールの仕組み",
-      "author": { "@type": "Organization", "name": "NOTAM MAP View" },
-      "publisher": { "@type": "Organization", "name": "majo system", "url": "https://www.majosystem.com/" },
-      "mainEntityOfPage": "https://www.majosystem.com/article-faa.html"
-    }
-    </script>
-    <style>
-        :root { --bg-color: #121212; --surface-color: #1e1e1e; --surface-variant: #2a2a2a; --primary-color: #d0bcff; --primary-dark: #381e72; --text-main: #ffffff; --text-sub: #dddddd; --orange-accent: #ff9800; }
-        body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: var(--bg-color); color: var(--text-main); line-height: 1.8; }
-
-        /* 🌟 共通ヘッダー＆ナビゲーション */
-        .header { background-color: var(--surface-color); padding: 10px 16px; border-bottom: 1px solid #333; display: flex; justify-content: space-between; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 1000; }
-        .brand-link { display: flex; align-items: center; gap: 10px; color: var(--primary-color); text-decoration: none; font-weight: bold; font-size: 16px; flex-shrink: 0; }
-        .brand-link img { width: 28px; height: 28px; border-radius: 6px; }
-        .top-common-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-        .top-common-nav a, .top-common-nav button { background: none; border: none; color: #aaaaaa; text-decoration: none; font-size: 12px; font-weight: bold; padding: 6px 10px; border-radius: 6px; cursor: pointer; font-family: inherit; transition: color 0.2s, background-color 0.2s; white-space: nowrap; }
-        .top-common-nav a:hover, .top-common-nav button:hover { color: var(--primary-color); background-color: var(--surface-variant); }
-        .menu-btn { background-color: var(--surface-variant); color: var(--text-main); border: 1px solid #444; padding: 6px 12px; border-radius: 16px; font-size: 13px; font-weight: bold; cursor: pointer; flex-shrink: 0; }
-        .menu-btn:hover { background-color: #333; border-color: var(--primary-color); color: var(--primary-color); }
-        @media (max-width: 820px) { .top-common-nav { display: none; } }
-
-        .container { max-width: 820px; margin: 0 auto; padding: 28px 20px 60px; }
-        .article-card { background-color: var(--surface-color); border: 1px solid #333; border-radius: 12px; padding: 28px; }
-        h1, .article-main-title { color: var(--primary-color); font-size: 24px; font-weight: bold; border-bottom: 2px solid #333; padding-bottom: 12px; margin-top: 0; margin-bottom: 28px; line-height: 1.4; }
-        h2:not(.article-main-title) { color: var(--orange-accent); font-size: 19px; margin-top: 36px; margin-bottom: 16px; border-left: 4px solid var(--orange-accent); padding-left: 12px; }
-        p { color: var(--text-sub); font-size: 16px; margin-bottom: 20px; letter-spacing: 0.03em; }
-        a { color: var(--orange-accent); text-decoration: none; }
-        a:hover { text-decoration: underline; }
-        .back-btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 24px; background-color: var(--primary-color); border: none; border-radius: 24px; text-decoration: none; color: var(--primary-dark); font-weight: bold; transition: opacity 0.2s; }
-        .back-btn:hover { opacity: 0.9; text-decoration: none; }
-        ul, ol { color: var(--text-sub); font-size: 16px; margin-bottom: 24px; line-height: 1.8; }
-        li { margin-bottom: 10px; }
-        .lang-switch { text-align: right; margin-bottom: 16px; }
-        .lang-switch button { background: var(--surface-color); color: var(--text-main); border: 1px solid #555; padding: 6px 12px; border-radius: 4px; cursor: pointer; margin-left: 8px; font-size: 13px; transition: all 0.2s; }
-        .lang-switch button:hover, .lang-switch button.active { background: var(--primary-color); color: #000; border-color: var(--primary-color); font-weight: bold; }
-
-        /* 🌟 記事下部の全コラム一覧・共通フッター */
-        .all-columns-box { margin-top: 40px; padding-top: 24px; border-top: 1px solid #333; }
-        .all-columns-box h3 { color: var(--primary-color); font-size: 16px; margin-top: 0; margin-bottom: 12px; }
-        .column-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr; gap: 8px; }
-        .column-grid a { display: block; padding: 10px 14px; background-color: #161616; border: 1px solid #333; border-radius: 8px; color: var(--orange-accent); text-decoration: none; font-size: 13px; font-weight: bold; transition: background-color 0.2s, border-color 0.2s; }
-        .column-grid a:hover { background-color: var(--surface-variant); border-color: var(--primary-color); text-decoration: none; }
-        .column-grid a.current-article { border-color: var(--primary-color); color: var(--primary-color); background-color: #231d33; }
-
-        .footer { text-align: center; padding: 24px 20px; color: #888; font-size: 13px; border-top: 1px solid #333; background-color: var(--surface-color); }
-        .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-bottom: 12px; }
-        .footer-links a { color: var(--text-sub); text-decoration: none; font-weight: bold; }
-        .footer-links a:hover { color: var(--primary-color); }
-
-        /* 🌟 全コラム一覧モーダル */
-        .overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.8); display: none; justify-content: center; align-items: center; z-index: 4000; }
-        .modal-content { background-color: var(--surface-variant); width: 88%; max-width: 560px; max-height: 82vh; border-radius: 16px; display: flex; flex-direction: column; box-shadow: 0 10px 25px rgba(0,0,0,0.8); overflow: hidden; }
-        .modal-header { padding: 18px 20px 12px; font-size: 18px; font-weight: bold; color: var(--primary-color); border-bottom: 1px solid #444; }
-        .modal-body { padding: 16px 20px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 10px; }
-        .nav-link { display: flex; align-items: center; padding: 12px 14px; background-color: var(--surface-color); color: var(--text-main); text-decoration: none; border-radius: 8px; border: 1px solid #444; font-size: 14px; font-weight: bold; }
-        .nav-link:hover { background-color: #333; border-color: var(--primary-color); color: var(--primary-color); text-decoration: none; }
-        .modal-footer { padding: 10px 20px 16px; display: flex; justify-content: flex-end; }
-        .modal-btn { background: none; border: none; color: var(--primary-color); font-size: 15px; font-weight: bold; cursor: pointer; padding: 8px 16px; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAA・EASA・JCABの違いとNOTAMフォーマットの地域差（FDC NOTAMの読み方）｜NOTAM MAP View</title>
+<meta name="description" content="FAA（米国）・EASA（欧州）・JCAB（日本）の役割を比較表で整理し、ICAO形式と米国国内形式・FDC NOTAMの違い、米国NOTAMの公式な探し方を解説します。">
+<link rel="canonical" href="https://www.majosystem.com/article-faa.html">
+<link rel="alternate" hreflang="ja" href="https://www.majosystem.com/article-faa.html">
+<link rel="alternate" hreflang="en" href="https://www.majosystem.com/en/article-faa.html">
+<link rel="alternate" hreflang="x-default" href="https://www.majosystem.com/article-faa.html">
+<link rel="icon" href="/icon.png" type="image/png" sizes="any">
+<link rel="apple-touch-icon" href="/icon.png">
+<meta property="og:title" content="FAA・EASA・JCABの違いとNOTAMフォーマットの地域差（FDC NOTAMの読み方）">
+<meta property="og:description" content="比較表とFDC NOTAMの記載例で、主要航空当局の役割とNOTAMフォーマットの地域差を解説します。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.majosystem.com/article-faa.html">
+<meta property="og:image" content="https://www.majosystem.com/icon.png">
+<meta property="og:locale" content="ja_JP">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9711360644462159" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "FAA・EASA・JCABの違いとNOTAMフォーマットの地域差（FDC NOTAMの読み方）",
+ "description": "FAA（米国）・EASA（欧州）・JCAB（日本）の役割を比較表で整理し、ICAO形式と米国国内形式・FDC NOTAMの違い、米国NOTAMの公式な探し方を解説します。",
+ "author": {
+  "@type": "Person",
+  "name": "Majo"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "majosystem",
+  "url": "https://www.majosystem.com/"
+ },
+ "datePublished": "2026-12-10",
+ "dateModified": "2026-12-20",
+ "image": "https://www.majosystem.com/icon.png",
+ "inLanguage": "ja",
+ "mainEntityOfPage": "https://www.majosystem.com/article-faa.html"
+}
+</script>
+<style>
+:root { --bg-color: #121212; --surface-color: #1e1e1e; --surface-variant: #2a2a2a; --primary-color: #d0bcff; --primary-dark: #381e72; --text-main: #ffffff; --text-sub: #cccccc; --orange-accent: #ff9800;}
+body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--bg-color); color: var(--text-main); line-height: 1.8;}
+header { background-color: var(--surface-color); padding: 10px 16px; border-bottom: 1px solid #333; display: flex; justify-content: space-between; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 1000;}
+.brand-link { display: flex; align-items: center; gap: 8px; color: var(--primary-color); text-decoration: none; font-weight: bold; font-size: 16px; flex-shrink: 0;}
+.brand-link img { width: 28px; height: 28px; border-radius: 6px;}
+.header-right { display: flex; align-items: center; gap: 8px;}
+.top-common-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap;}
+.top-common-nav a { color: #aaaaaa; text-decoration: none; font-size: 12px; font-weight: bold; padding: 6px 10px; border-radius: 6px; white-space: nowrap;}
+.top-common-nav a:hover { color: var(--primary-color); background-color: var(--surface-variant);}
+.lang-link { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 12px; border: 1px solid #444; border-radius: 16px; background-color: var(--surface-variant); color: var(--text-main); font-size: 13px; font-weight: bold; text-decoration: none; white-space: nowrap; flex-shrink: 0;}
+.lang-link:hover { border-color: var(--primary-color); color: var(--primary-color);}
+@media (max-width: 820px) {.top-common-nav { display: none;}}
+.container { max-width: 820px; margin: 28px auto; padding: 0 20px 60px;}
+.article-card { background-color: var(--surface-color); border: 1px solid #333; border-radius: 12px; padding: 28px;}
+@media (max-width: 560px) {.article-card { padding: 20px 16px;}}
+h1 { color: var(--primary-color); font-size: 24px; margin-top: 0; border-bottom: 2px solid #333; padding-bottom: 12px;}
+h2 { color: #ffffff; font-size: 18px; margin-top: 32px; border-left: 4px solid var(--orange-accent); padding-left: 10px;}
+h3 { color: var(--primary-color); font-size: 15px; margin-top: 22px;}
+p { color: var(--text-sub); margin-bottom: 16px;}
+ul, ol { color: var(--text-sub); padding-left: 22px; margin-bottom: 18px;}
+li { margin-bottom: 8px;}
+a { color: var(--primary-color);}
+.article-meta { color: #999; font-size: 13px; margin-bottom: 20px;}
+.table-wrap { overflow-x: auto; margin: 16px 0 20px;}
+table { border-collapse: collapse; width: 100%; font-size: 14px;}
+th, td { border: 1px solid #444; padding: 8px 10px; text-align: left; vertical-align: top;}
+th { background-color: var(--surface-variant); color: var(--primary-color); white-space: nowrap;}
+td { color: var(--text-sub);}
+.code-box { background-color: #161616; border: 1px solid #444; border-radius: 8px; padding: 14px; font-family: monospace; font-size: 13px; color: #ff9800; margin: 16px 0; overflow-x: auto; white-space: pre-wrap; word-break: break-all;}
+.note-box { background-color: #231d33; border: 1px solid var(--primary-color); border-radius: 8px; padding: 14px 16px; margin: 16px 0; font-size: 14px; color: var(--text-sub);}
+.cta-box { background-color: var(--surface-variant); border: 1px solid var(--primary-color); border-radius: 10px; padding: 20px; margin-top: 32px; text-align: center;}
+.cta-btn { display: inline-block; background-color: var(--primary-color); color: var(--primary-dark); padding: 12px 24px; border-radius: 24px; text-decoration: none; font-weight: bold; margin-top: 10px;}
+.related-box { margin-top: 36px; padding-top: 24px; border-top: 1px solid #333;}
+.related-box h2 { border-left: none; padding-left: 0; margin-top: 0; font-size: 16px; color: var(--primary-color);}
+.column-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr; gap: 8px;}
+.column-grid a { display: block; padding: 10px 14px; background-color: #161616; border: 1px solid #333; border-radius: 8px; color: var(--orange-accent); text-decoration: none; font-size: 13px; font-weight: bold;}
+.column-grid a:hover { background-color: var(--surface-variant); border-color: var(--primary-color);}
+footer { background-color: var(--surface-color); border-top: 1px solid #333; padding: 24px 20px; text-align: center; font-size: 13px; color: #888;}
+.footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-bottom: 12px;}
+.footer-links a { color: var(--text-sub); text-decoration: none; font-weight: bold;}
+.footer-links a:hover { color: var(--primary-color);}
+</style>
 </head>
 <body>
-    <div class="header">
-        <a href="https://www.majosystem.com/" class="brand-link" id="header-brand-link">
-            <img src="/icon.png" alt="NOTAM MAP View">
-            <span>NOTAM MAP View</span>
-        </a>
-        <nav class="top-common-nav" aria-label="Global Navigation">
-            <a href="https://www.majosystem.com/" id="top-nav-home">🗺️ マップ (Home)</a>
-            <a href="https://www.majosystem.com/about.html" id="top-nav-about">ℹ️ 概要・使い方</a>
-            <button type="button" onclick="openMenuModal()" id="top-nav-columns">📖 全13コラム一覧 ▾</button>
-            <a href="https://www.majosystem.com/privacy.html" id="top-nav-privacy">🛡️ プライバシーポリシー</a>
-            <a href="https://www.majosystem.com/contact.html" id="top-nav-contact">✉️ お問い合わせ</a>
-        </nav>
-        <button type="button" class="menu-btn" onclick="openMenuModal()" id="menu-btn-el">Menu / コラム</button>
-    </div>
+<header>
+<a href="https://www.majosystem.com/" class="brand-link">
+<img src="/icon.png" alt="NOTAM MAP View">
+<span>NOTAM MAP View</span>
+</a>
+<div class="header-right">
+<nav class="top-common-nav" aria-label="メインナビゲーション">
+<a href="https://www.majosystem.com/">🗺️ マップ</a>
+<a href="https://www.majosystem.com/about.html">ℹ️ 概要・使い方</a>
+<a href="https://www.majosystem.com/privacy.html">🛡️ プライバシーポリシー</a>
+<a href="https://www.majosystem.com/contact.html">✉️ お問い合わせ</a>
+</nav>
+<a class="lang-link" href="https://www.majosystem.com/en/article-faa.html" hreflang="en" lang="en">English</a>
+</div>
+</header>
 
-    <div class="container">
-        <div class="lang-switch">
-            <button id="btn-ja" onclick="switchLang('ja')">日本語</button>
-            <button id="btn-en" onclick="switchLang('en')">English</button>
-        </div>
+<div class="container">
+<article class="article-card">
+<h1>FAA・EASA・JCABの違いとNOTAMフォーマットの地域差（FDC NOTAMの読み方）</h1>
+<p class="article-meta">著者：Majo ／ 公開日：2026年12月10日 ／ 更新日：2026年12月20日</p>
 
-        <article class="article-card">
-            <div id="content-ja">
-                <h1 class="article-main-title">FAA・EASA・JCABの違い：世界の主要航空局と地域固有ルールの仕組み</h1>
-                
-                <h2>ICAOが定める大枠と、各国・地域の航空局による実践的規制</h2>
-                <p>前述の通り、ICAO（国際民間航空機関）は世界中の空域をつなぐためのグローバルな基本標準（SARPs）を策定する最高機関です。しかし、ICAO自体は国家としての主権を持たないため、実際に領空内の法律を執行したり、細やかな安全規制を定めて航空会社やパイロットを監督したりすることはできません。この実務的な役割を担うのが、各国の国内法に基づいて設立された「国家航空局（Civil Aviation Authority：CAA）」です。世界中の空を行き交う国際線パイロットや運航管理者にとって、ICAOの基本ルールだけでなく、渡航先や自国を管轄する主要な航空局の特色やローカルルールの違いを正確に把握することは、円滑かつ適法な運航を行う上で欠かせない知識となります。</p>
-                <p>世界で最も影響力が大きく、実質的な業界のデファクトスタンダードを作り出している代表的な機関が、アメリカ合衆国の「FAA（Federal Aviation Administration：連邦航空局）」です。FAAは、世界最大規模かつ最も複雑な米国の空域管理を行うだけでなく、ボーイング社をはじめとする巨大な航空機製造産業に対する型式証明（Type Certificate）の発給など、世界の航空技術・安全基準のリーダーとしての役割を果たしてきました。これに対し、ヨーロッパ圏では欧州連合（EU）加盟国全体を一括して管轄する「EASA（European Union Aviation Safety Agency：欧州航空安全機関）」が強力な権限を持っています。そして日本においては、国土交通省の一部局である「JCAB（Japan Civil Aviation Bureau：航空局）」が、国内のすべての空港、航空会社、および領空の安全管理・法執行を担っています。</p>
-                
-                <h2>国際基準の標準化と、各国の国内法（AIP）やローカルルールの共存</h2>
-                <p>「世界中の空はすべて同じルールで動いている」と考えられがちですが、実際には各国の航空局が定める国内法や運用手順書である「AIP（Aeronautical Information Publication：航空路誌）」には、地域ごとの固有のルールや差異（Differences from ICAO Standards）が存在します。例えば、アメリカの空域分類システムはICAOの標準分類とは一部異なる独自のアルファベット区分（Class AからClass Gまでですが、運用規定に細かな違いがあります）を採用していますし、無線通信の運用手順や進入方式の細かいディテールにおいても、FAA管轄域とEASA管轄域、あるいはJCAB管轄域の間にはそれぞれ特有のローカルプラクティスが根付いています。</p>
-                <p>この「国際標準への準拠と、地域固有ルールの混在」という構造は、NOTAMのシステムにおいても明確に現れています。NOTAMはICAOの統一フォーマットに基づいて配信されることが基本原則ですが、実際には各国の航空局が運用するシステムや配信プラットフォームの仕様によって、独自の区分や追加情報が付加されることがあります。特に米国のFAAが発出するNOTAM体系は非常に独特であり、国際標準のNOTAMとは異なるカテゴリーが存在するため、運航者にとって特有の注意が必要とされます。</p>
-                
-                <h2>FAA特有の「FDC NOTAM」と、グローバルなNOTAMシステムへの影響</h2>
-                <p>米国のFAA管轄下における最も顕著なローカルルールの例が、「FDC NOTAM（Flight Data Center NOTAM）」の存在です。国際的な通常のNOTAMが空港の滑走路閉鎖や設備の故障といった物理的・局所的な事象を主に扱うのに対し、FDC NOTAMは、アメリカ国内における計器飛行方式（IFR）のチャート（航法図）の臨時変更、空域全体の重大な規制、大統領専用機（エアフォースワン）の移動に伴う一時的な飛行制限（TFR：Temporary Flight Restrictions）、さらには連邦法に関わる極めて重要な法規制の変更などを網羅的に通知するものです。</p>
-                <p>FDC NOTAMは発行から適用までのスピードが求められることが多く、米国本土を飛行するすべてのパイロット（外国籍の航空会社を含む）にとって、通常のNOTAMと並行して必ず確認しなければならない法的な拘束力を持っています。このように、グローバルなICAOの枠組みの中に、FAAやEASA、JCABといった各国の航空局が持つ国内法規や独自の運用システムが重層的に組み合わさっているのが、現代の国際航空インフラの複雑な実態なのです。</p>
-                
-                <h2>「NOTAM MAP View」が架ける、複雑なグローバル航空情報への架け橋</h2>
-                <p>FAA、EASA、JCABといった世界各国の航空局がそれぞれの管轄エリアから発出する膨大かつ多様なNOTAMデータを、パイロットやドローン操縦者が安全運航のために素早く処理し、正確に理解することは決して容易ではありません。異なるフォーマットのニュアンスや、テキストで羅列された複雑な地理的座標を読み解くには、高度な専門知識と多大な時間が必要となります。</p>
-                <p>当サイト「NOTAM MAP View」は、こうした各国の航空局が提供する生データをシームレスに集約・解析し、世界中のユーザーが直感的なデジタルマップ上で一望できるように設計されています。米国本土の複雑なFDC NOTAMやTFRであっても、日本の空域における各種制限であっても、すべて統一された高精度な地図レイヤー上にポリゴンや円として視覚化されます。世界の主要航空局が形作る複雑な空のルールをテクノロジーの力でシンプルにし、すべての航空従事者に最高の安全性と利便性を提供すること。それこそが私たちの使命です。</p>
+<p>世界の航空は、ICAO（国際民間航空機関）が定める国際標準の大枠の上で、各国・地域の当局が国内法に基づいて規制・監督する二層構造で動いています。米国ではFAA（Federal Aviation Administration：連邦航空局）、欧州ではEASA（European Union Aviation Safety Agency：欧州航空安全機関）と各国の航空当局、日本では国土交通省航空局（JCAB）がその役割を担います。この記事では、三者の役割の違いを比較表で整理し、NOTAMフォーマットの地域差、特に米国特有のFDC NOTAMと国内形式の読み方、そして米国NOTAMの探し方を解説します。NOTAMの基本形式については<a href="https://www.majosystem.com/article-notam.html">NOTAMの基礎知識と読み方</a>も併せてご覧ください。</p>
 
-                <div style="margin-top: 32px; text-align: center;">
-                    <a href="https://www.majosystem.com/" class="back-btn">🗺️ NOTAM MAP View で世界の空域を確認する</a>
-                </div>
+<h2>1. ICAOと各国当局の役割分担</h2>
+<p>ICAOは、シカゴ条約に基づいて国際標準・勧告方式（SARPs）を策定する国際機関です。気象（Annex 3）、航空交通業務（Annex 11）、航空情報業務（Annex 15）など19の附属書が、世界共通の土台になっています。ただしICAO自体が各国の領空で法を執行したり、航空会社や操縦者を直接監督したりするわけではありません。標準を実施し、国内法として運用するのは各締約国です。標準と異なる国内規定を置く場合は、その差異（Differences）を通知し、AIP（航空路誌）等で公表する仕組みになっています。</p>
+<p>したがって「世界中どこでも同じルール」という理解は半分だけ正しく、実際には共通の骨格の上に地域ごとの運用が乗っています。空域分類の使い方、無線通信の手順、計器進入方式の細部、そしてNOTAMの配信区分にも地域差があります。国際運航では、ICAO標準を理解した上で、飛行する地域のAIPとNOTAMを確認することが前提になります。</p>
 
-                <div class="all-columns-box">
-                    <h3>📖 航空情報・NOTAM解説コラム一覧（全13記事）</h3>
-                    <ul class="column-grid">
-                        <li><a href="https://www.majosystem.com/article-notam.html">📖 【コラム】初心者向け NOTAMの基礎知識と読み方</a></li>
-                        <li><a href="https://www.majosystem.com/article-icao.html">📖 【コラム】ICAOコードとは？空港を識別する4文字の秘密</a></li>
-                        <li><a href="https://www.majosystem.com/article-swim.html">📖 【コラム】AIS JapanからSWIMへ！日本の航空情報システムの進化</a></li>
-                        <li><a href="https://www.majosystem.com/article-fir.html">📖 【コラム】FIR（飛行情報区）とは？空の境界線と広域NOTAMの読み解き方</a></li>
-                        <li><a href="https://www.majosystem.com/article-drone.html">📖 【コラム】ドローンの法律改正（イエローゾーン1000m）とNOTAM表記</a></li>
-                        <li><a href="https://www.majosystem.com/article-military.html">📖 【コラム】民間と軍事で違う？特殊なNOTAMと空域制限</a></li>
-                        <li><a href="https://www.majosystem.com/article-weather.html">📖 【コラム】METAR・TAF（気象）とNOTAMの違いと組み合わせ方</a></li>
-                        <li><a href="https://www.majosystem.com/article-faa.html" class="current-article">📖 【コラム】海外のNOTAMはどう違う？FAAフォーマットの落とし穴（閲覧中）</a></li>
-                        <li><a href="https://www.majosystem.com/article-qcode.html">📖 【コラム】Qコード（Q-Code）とは？NOTAMの5文字の暗号を解読する方法</a></li>
-                        <li><a href="https://www.majosystem.com/article-tfr.html">📖 【コラム】TFR（一時飛行制限空域）とは？VIP移動やイベント時の空域規制</a></li>
-                        <li><a href="https://www.majosystem.com/article-airspace.html">📖 【コラム】NOTAMの高度表記（FL・AMSL・AGL）と空域クラス（Class A〜G）</a></li>
-                        <li><a href="https://www.majosystem.com/article-gps-jamming.html">📖 【コラム】GNSS・GPS妨害（ジャミング・スプーフィング）NOTAMの読み方</a></li>
-                        <li><a href="https://www.majosystem.com/article-snowtam.html">📖 【コラム】SNOWTAM（スノーナム）とは？冬季の滑走路状態（RWYCC・GRF）</a></li>
-                    </ul>
-                </div>
-            </div>
+<h2>2. FAA・EASA・JCABの役割比較</h2>
+<div class="table-wrap">
+<table>
+<tr><th>項目</th><th>FAA（米国）</th><th>EASA（欧州）</th><th>JCAB（日本）</th></tr>
+<tr><td>位置づけ</td><td>米国運輸省（DOT）の一機関。米国の民間航空全般を規制・監督</td><td>EUの機関。欧州全体の航空安全規制の中心</td><td>国土交通省の内部部局。日本の航空行政を所管</td></tr>
+<tr><td>主な役割</td><td>航空機・操縦者・運航者の証明と監督、空域管理と航空交通管制の運営、空港整備の支援など</td><td>規則案の策定、航空機等の型式証明、組織の承認・監督、各国当局の標準化（監査）など</td><td>航空運送事業の監督、航空従事者の資格証明、耐空証明、空域・飛行方式の設定、航空交通管制業務の実施など</td></tr>
+<tr><td>管制業務との関係</td><td>FAA自身が航空交通管制を運営する</td><td>EASAは管制業務を行わない。管制は各国の航空交通業務提供者が担う</td><td>航空局の交通管制部・航空交通管制部などが管制業務を実施する</td></tr>
+<tr><td>各国当局との関係</td><td>連邦機関として一元的</td><td>EU加盟各国の航空当局が、操縦者免許や個別航空機の証明など多くの実務を担い、EASAが共通規則と標準化を担う</td><td>地方航空局（東京・大阪）や空港事務所などが地方業務を担う</td></tr>
+<tr><td>NOTAMとの関係</td><td>米国NOTAMシステムを運用し、国内形式・FDC・国際形式など複数の区分で配信</td><td>EASA自体はNOTAMを発行しない。NOTAMは各国の航空情報業務機関が発行する</td><td>日本の航空情報（AIP・NOTAM等）は航空局の仕組みで提供され、SWIMへの統合が進められている</td></tr>
+</table>
+</div>
+<p>ここで原稿の誤りを二つ修正しておきます。第一に、EASAは「EU加盟国全体を一括して管轄し、管制まで担う」機関ではありません。EASAの公式説明でも、規則の策定、型式証明、組織の承認・監督が中心であり、操縦者免許の交付や個別航空機の証明といった実務の多くは各国の航空当局が担い、航空交通管制は各国の提供者が行います。第二に、JCABが「国内のすべての空港を管理している」わけでもありません。空港の設置・管理主体は空港ごとに異なり、航空局は制度・監督・管制などを所管します。機関の名前と役割を正確に押さえることは、どの情報源を公式として参照すべきかを判断する基礎になります。</p>
+<p>FAAについても補足します。FAAは規制当局であると同時に、航空交通管制の運営者でもある点が特徴です。ボーイングなど米国メーカーの型式証明を発給する当局であるため、その基準や運用が世界に影響を与えてきましたが、それは「世界の標準をFAAが決めている」という意味ではありません。国際標準はICAOで合意され、各国が実施する、という順序を押さえてください。</p>
 
-            <div id="content-en" style="display: none;">
-                <h2 class="article-main-title">FAA, EASA, and JCAB: Major Global Civil Aviation Authorities and Local Rules</h2>
-                
-                <h2>ICAO Frameworks Versus Practical Regulations by National Aviation Authorities</h2>
-                <p>As established, ICAO (International Civil Aviation Organization) serves as the supreme body formulating foundational global standards (SARPs) to interconnect skies worldwide. However, because ICAO holds no sovereign state power, it cannot directly enforce domestic airspace laws or establish granular safety regulations to oversee airlines and pilots. This practical responsibility falls upon "Civil Aviation Authorities (CAAs)" established under the domestic laws of individual nations. For international flight crews and dispatchers traversing global skies, thoroughly understanding the characteristics and local rule variations of major national aviation authorities—both in destination countries and their home jurisdictions—is indispensable knowledge for conducting smooth, legally compliant operations.</p>
-                <p>The agency wielding the most global influence and effectively setting industry de facto standards is the United States' "FAA (Federal Aviation Administration)." Beyond managing the largest and most complex airspace system in the world, the FAA plays a leading role in global aviation technology and safety benchmarks, including issuing Type Certificates for massive manufacturing giants like Boeing. Meanwhile, in Europe, the "EASA (European Union Aviation Safety Agency)" holds sweeping regulatory authority, collectively governing all EU member states. In Japan, the "JCAB (Japan Civil Aviation Bureau)," operating as an internal bureau of the Ministry of Land, Infrastructure, Transport and Tourism, manages the safety oversight and legal enforcement of all domestic airports, airlines, and sovereign airspace.</p>
-                
-                <h2>The Coexistence of International Standardization and Domestic AIP Rules</h2>
-                <p>While a common assumption is that "the sky operates under identical rules everywhere," domestic aviation laws and operational manuals—known as "AIPs (Aeronautical Information Publications)"—promulgated by individual national authorities contain region-specific rules and "Differences from ICAO Standards." For instance, the US airspace classification system employs unique alphabetic distinctions that diverge slightly from standard ICAO classifications (Classes A through G exist globally, but internal operational regulations differ). Subtle local practices also govern radio communication procedures and instrument approach details across FAA, EASA, and JCAB jurisdictions.</p>
-                <p>This structural duality—comprising global standard compliance mixed with regional local rules—is prominently reflected in NOTAM systems. While NOTAMs fundamentally adhere to uniform ICAO formatting guidelines, specific national aviation authority platforms and system architectures frequently incorporate unique distribution categories and supplementary metadata. Notably, the FAA's NOTAM architecture is highly distinct, featuring unique classifications that differ from standard international formats, demanding specialized vigilance from operators.</p>
-                
-                <h2>FAA-Specific "FDC NOTAMs" and Their Global Operational Impact</h2>
-                <p>A prime example of local rules operating under FAA jurisdiction is the existence of "FDC NOTAMs (Flight Data Center NOTAMs)." Whereas standard international NOTAMs primarily address physical, localized events like runway closures or equipment outages, FDC NOTAMs comprehensively communicate emergency regulatory changes to Instrument Flight Rules (IFR) charts, sweeping airspace restrictions, Temporary Flight Restrictions (TFRs) associated with VIP movements like Air Force One, and critical federal regulatory amendments.</p>
-                <p>FDC NOTAMs frequently demand immediate compliance upon issuance and carry strict legal binding force that all pilots operating within US airspace (including foreign-registered commercial carriers) must review alongside standard NOTAMs. Modern international aviation infrastructure thus consists of a complex, layered synthesis where global ICAO frameworks intersect with the domestic laws and proprietary operational systems of national authorities like the FAA, EASA, and JCAB.</p>
-                
-                <h2>Bridging Complex Global Aviation Data Through "NOTAM MAP View"</h2>
-                <p>Rapidly processing and accurately comprehending the massive, diverse volume of NOTAM data issued across respective jurisdictions by global aviation authorities like the FAA, EASA, and JCAB is no small feat for pilots and drone operators striving to maintain safety. Deciphering varying formatting nuances and complex geographical coordinates expressed purely in text requires advanced professional expertise and substantial time.</p>
-                <p>Our platform, "NOTAM MAP View," is engineered to seamlessly aggregate and parse raw data provided by these international aviation authorities, empowering users worldwide to visualize everything on an intuitive digital map interface. Whether navigating complex US domestic FDC NOTAMs and TFRs or local restrictions across Japanese airspace, all data is uniformly rendered as precise polygons and circles across high-accuracy map layers. Simplifying the complex rules of the skies shaped by the world's leading aviation agencies through the power of technology—and delivering ultimate safety and convenience to all aviation professionals—remains our core mission.</p>
+<h2>3. NOTAMフォーマットの地域差</h2>
+<p>国際的に交換されるNOTAMは、ICAO形式が基本です。Q行（対象・状態・交通・範囲・高度・座標半径）と、A項（対象飛行場・FIR）からG項（上限高度）までの項目で構成されます。日本や欧州のNOTAMは、基本的にこの形式で読むことができます。</p>
+<p>これに対して米国では、国内運航向けの形式が併用されてきました。FAAのAIM（Aeronautical Information Manual）では、NOTAMは大きく、国内NOTAM（NOTAM (D)）、FDC NOTAM、国際NOTAM、軍事NOTAMに分類されます。国内形式では、Q行やA〜G項の代わりに、場所の識別子、キーワード、本文、有効期間が一続きの文章として書かれます。例えば滑走路閉鎖なら、空港識別子と「RWY」などのキーワードに続いて内容と期間が示される形です。ICAO形式に慣れた目には、項目の区切りがない分、読み取りに注意が必要です。</p>
+<div class="table-wrap">
+<table>
+<tr><th>区分</th><th>形式の特徴</th><th>代表的な内容</th><th>探し方の注意</th></tr>
+<tr><td>国際NOTAM（ICAO形式）</td><td>Q行＋A〜G項。Qコードで機械的な絞り込みが可能</td><td>国際運航に影響する飛行場・空域・施設の変更</td><td>FIRコードや飛行場コードで検索。広域の警告はFIR宛に出る</td></tr>
+<tr><td>国内NOTAM (D)</td><td>場所識別子＋キーワード＋本文＋期間の一文形式</td><td>滑走路・誘導路・灯火・航法施設などの状態</td><td>米国の空港識別子は3文字表記も使われる。ICAOコード（K＋3文字）との対応に注意</td></tr>
+<tr><td>FDC NOTAM</td><td>「FDC」＋番号で識別。長文の規制文になることが多い</td><td>計器進入方式の臨時変更、飛行制限（TFR）、空域に関する規制・勧告など</td><td>空港宛でないものも多い。TFRは専用サイトでも確認する</td></tr>
+<tr><td>軍事NOTAM</td><td>軍の飛行場・空域に関する通知</td><td>軍用飛行場や訓練空域の状態</td><td>民間運航に影響する場合は関連情報も併せて確認</td></tr>
+</table>
+</div>
+<h3>FDC NOTAMとは何か</h3>
+<p>FDCはFlight Data Centerの略で、FDC NOTAMは、計器飛行方式のチャートや進入方式の臨時変更、飛行制限、その他運航上重要な規制情報を通知する区分です。要人移動などに伴うTFR（Temporary Flight Restriction：一時飛行制限）もFDC NOTAMとして発出されます。原稿では「連邦法に関わる法規制の変更を網羅する」とされていましたが、正確には、規制そのものを変えるのではなく、既存の規制や手順の臨時変更・制限を運航者に通知するものです。TFRの法的根拠は14 CFR Part 99などの規則にあり、NOTAMはその適用範囲と期間を知らせる役割を担います。</p>
+<p>以下はFDC NOTAMの形式を示す<strong>記載例</strong>です。実在するNOTAMではありません。</p>
+<div class="code-box">!FDC 6/0000 ZLA CA..AIRSPACE LOS ANGELES, CA..TEMPORARY FLIGHT
+RESTRICTIONS WI AN AREA DEFINED AS 10NM RADIUS OF
+340000N1180000W (EXAMPLE). SFC-3000FT MSL. AVOIDANCE ADVISED.
+2612201800-2612202200</div>
+<p>読み解く要点は、冒頭の「!FDC 番号」で区分を識別すること、担当ARTCC（この例ではZLA）の略号、制限区域の定義（中心座標と半径、または座標列）、高度範囲（SFC-3000FT MSLのような表記）、そして末尾の有効期間（UTC）です。ICAO形式のQ行に相当する機械可読な要約がないため、本文を最後まで読む必要があります。特にTFRでは、例外条件（管制の許可、IFR飛行計画、スクオークコード等）が本文に細かく書かれることが多く、見出しだけで判断しないことが重要です。</p>
+<h3>その他の地域差</h3>
+<ul>
+<li><strong>識別子：</strong>米国本土の空港は、国内では3文字識別子、国際的にはKを付けた4文字のICAOコードが使われます。ARTCC（航空路管制センター）はZLA、ZNYなどの3文字で、FIRとしてはKZLA、KZNYと表されます。</li>
+<li><strong>単位：</strong>米国の国内形式では視程にstatute mile、高度計規正にinHgが使われる場面があります。NOTAM本文の高度はフィートMSL表記が中心です。</li>
+<li><strong>空域分類：</strong>米国にはClass Fがなく、A・B・C・D・E・Gの6区分です。日本もFはなく、A・B・C・D・E・Gが使われますが、国内の空域区分（管制区・管制圏・情報圏・特別管制空域）との対応は日本独自です。詳細は<a href="https://www.majosystem.com/article-airspace.html">高度表記と空域クラスの記事</a>で解説しています。</li>
+<li><strong>欧州：</strong>NOTAMは各国の航空情報機関がICAO形式で発行します。EASAの規則は運航・証明などの枠組みであり、個別のNOTAM発行主体ではありません。</li>
+</ul>
 
-                <div style="margin-top: 32px; text-align: center;">
-                    <a href="https://www.majosystem.com/?lang=en" class="back-btn">🗺️ Open NOTAM MAP View</a>
-                </div>
+<h2>4. 米国NOTAMの探し方</h2>
+<p>米国の公式検索は、FAAのNOTAM Searchです。場所、フリーテキスト、地理的半径、飛行経路などで検索でき、国内形式と国際形式の両方を確認できます。TFRについては、FAAのTFR専用サイトで地図表示と詳細を確認できます。手順は次のとおりです。</p>
+<ol>
+<li>目的地・代替空港の識別子（ICAOコードと国内3文字識別子の両方）と、経路上のARTCCを確認する</li>
+<li>FAA NOTAM Searchで空港とARTCCの両方を検索し、国内NOTAM (D)とFDC NOTAMの両方を確認する。空港宛だけでは、空域全体のFDC NOTAMを見落とす場合がある</li>
+<li>TFRが疑われる場合はFAAのTFRサイトでも確認し、制限区域・高度・期間・例外条件を本文で読む</li>
+<li>有効期間がUTCであることを確認し、現地時刻と取り違えない</li>
+<li>出発直前に再検索する。TFRなどは短い予告で発出・変更されることがある</li>
+</ol>
+<p>下のボタンからは、KZLA（ロサンゼルスARTCC／FIR）のNOTAMを地図で開けます。米国西海岸の空域にどのようなNOTAMが出ているか、地図上の広がりと本文を対応させて確認してみてください。</p>
+<div class="cta-box">
+<div style="font-weight: bold; color: #fff;">KZLAのNOTAMを地図で確認する</div>
+<p style="font-size: 13px; margin: 8px 0;">KZLA（ロサンゼルス）のNOTAMを地図表示で開きます。</p>
+<a href="https://www.majosystem.com/?icao=KZLA" class="cta-btn">地図を開く</a>
+</div>
+<div class="note-box">
+<strong>このツールの限界について：</strong>NOTAM MAP Viewは公開されているNOTAM情報を地図表示する学習・状況把握用のツールです。米国の国内形式NOTAMやFDC NOTAMのすべてが同じ形で描画されるわけではありません。運航判断には、FAA NOTAM Searchや各国の航空情報機関の公式ブリーフィングを必ず使用してください。
+</div>
 
-                <div class="all-columns-box">
-                    <h3>📖 All 13 Aviation &amp; NOTAM Guides</h3>
-                    <ul class="column-grid">
-                        <li><a href="https://www.majosystem.com/article-notam.html?lang=en">📖 [Guide] NOTAM Basics &amp; How to Read</a></li>
-                        <li><a href="https://www.majosystem.com/article-icao.html?lang=en">📖 [Guide] What is an ICAO Code?</a></li>
-                        <li><a href="https://www.majosystem.com/article-swim.html?lang=en">📖 [Guide] Evolution of Japan Aeronautical Info: AIS Japan to SWIM</a></li>
-                        <li><a href="https://www.majosystem.com/article-fir.html?lang=en">📖 [Guide] What is a FIR? Understanding Flight Information Regions</a></li>
-                        <li><a href="https://www.majosystem.com/article-drone.html?lang=en">📖 [Guide] Drone Law Updates (1000m Yellow Zone) &amp; NOTAM Terminology</a></li>
-                        <li><a href="https://www.majosystem.com/article-military.html?lang=en">📖 [Guide] Civil vs. Military NOTAMs</a></li>
-                        <li><a href="https://www.majosystem.com/article-weather.html?lang=en">📖 [Guide] METAR/TAF vs NOTAMs</a></li>
-                        <li><a href="https://www.majosystem.com/article-faa.html?lang=en" class="current-article">📖 [Guide] FAA vs ICAO NOTAMs (Current)</a></li>
-                        <li><a href="https://www.majosystem.com/article-qcode.html?lang=en">📖 [Guide] What is a NOTAM Q-Code? Decoding the 5-Letter Code</a></li>
-                        <li><a href="https://www.majosystem.com/article-tfr.html?lang=en">📖 [Guide] What is a TFR (Temporary Flight Restriction)?</a></li>
-                        <li><a href="https://www.majosystem.com/article-airspace.html?lang=en">📖 [Guide] NOTAM Altitudes (FL, AMSL, AGL) &amp; Airspace Classes A–G</a></li>
-                        <li><a href="https://www.majosystem.com/article-gps-jamming.html?lang=en">📖 [Guide] Reading GNSS/GPS Jamming &amp; Spoofing NOTAMs</a></li>
-                        <li><a href="https://www.majosystem.com/article-snowtam.html?lang=en">📖 [Guide] What is a SNOWTAM? Runway Condition Codes (RWYCC)</a></li>
-                    </ul>
-                </div>
-            </div>
-        </article>
-    </div>
+<h2>5. よくある質問</h2>
+<h3>Q. EASAが欧州のNOTAMを発行しているのですか？</h3>
+<p>いいえ。NOTAMは各国の航空情報業務機関が発行します。EASAは規則策定、型式証明、組織の承認・監督、加盟国当局の標準化を担うEUの機関で、航空交通管制も行いません。</p>
+<h3>Q. FDC NOTAMは通常のNOTAMと何が違いますか？</h3>
+<p>計器進入方式の臨時変更や飛行制限（TFR）など、規制・手順に関わる情報を通知する米国の区分です。ICAO形式のQ行がないため、本文を最後まで読んで区域・高度・期間・例外条件を確認する必要があります。</p>
+<h3>Q. 米国では空港コードが3文字なのはなぜですか？</h3>
+<p>国内識別子として3文字が使われ、国際的には先頭にKを付けた4文字がICAOコードになります。検索時は両方の表記を意識してください。ARTCCもZLA（国内）とKZLA（FIR）の二つの表記があります。</p>
+<h3>Q. JCABは日本のすべての空港を管理していますか？</h3>
+<p>いいえ。空港の設置・管理主体は空港ごとに異なります。航空局は航空行政全般、事業者・従事者の監督、空域設定、航空交通管制業務などを所管します。</p>
+<h3>Q. ICAO標準と国内ルールが違う場合、どちらに従いますか？</h3>
+<p>実際に飛行する国の国内法とAIP・NOTAMに従います。ICAO標準との差異は各国が通知・公表する仕組みになっており、運航者は飛行地域の公表情報を確認する責任があります。</p>
+<h3>Q. 米国NOTAMは空港コードで検索すれば十分ですか？</h3>
+<p>十分ではありません。空域全体に関わるFDC NOTAMやTFRは空港宛でない場合があります。ARTCC単位の検索と、TFR専用サイトでの確認を併用してください。</p>
 
-    <div class="footer">
-        <div class="footer-links">
-            <a href="https://www.majosystem.com/" id="footer-home">🗺️ NOTAM MAP View (トップ)</a>
-            <a href="https://www.majosystem.com/about.html" id="footer-about">ℹ️ About &amp; Guide (概要・使い方)</a>
-            <a href="https://www.majosystem.com/privacy.html" id="footer-privacy">🛡️ Privacy Policy (プライバシーポリシー)</a>
-            <a href="https://www.majosystem.com/contact.html" id="footer-contact">✉️ Contact Us (お問い合わせ)</a>
-        </div>
-        <div>&copy; 2026 NOTAM MAP View. All rights reserved.</div>
-    </div>
+<h2>出典・参考情報</h2>
+<ul>
+<li><a href="https://www.faa.gov/jobs/who_we_are/our_business" target="_blank" rel="noopener">FAA：Our Business</a>（FAAの位置づけと業務）</li>
+<li><a href="https://www.faa.gov/air_traffic/publications/atpubs/ntap_jan_31/foreword.html" target="_blank" rel="noopener">FAA：Notices to Airmen Publication (NTAP) Foreword</a>（FDC NOTAMの説明と公式NOTAM Searchへの案内）</li>
+<li><a href="https://www.easa.europa.eu/en/the-agency/the-agency" target="_blank" rel="noopener">EASA：The Agency</a>（EASAの役割：規則策定、証明、監督）</li>
+<li><a href="https://www.mlit.go.jp/about/soshiki_koku.html" target="_blank" rel="noopener">国土交通省：航空局（組織と主な業務）</a>（JCABの所掌業務）</li>
+</ul>
 
-    <!-- 🌟 共通ナビゲーション＆全コラム一覧モーダル -->
-    <div id="menu-modal" class="overlay">
-        <div class="modal-content">
-            <div class="modal-header" id="menu-header-title">共通ナビゲーション / 全13コラム一覧</div>
-            <div class="modal-body">
-                <a href="https://www.majosystem.com/" class="nav-link" id="menu-home">🗺️ NOTAM MAP View トップページ (Map Home)</a>
-                <a href="https://www.majosystem.com/about.html" class="nav-link" id="menu-about">ℹ️ About &amp; Guide (概要・使い方)</a>
-                <a href="https://www.majosystem.com/privacy.html" class="nav-link" id="menu-privacy">🛡️ Privacy Policy (プライバシーポリシー)</a>
-                <a href="https://www.majosystem.com/contact.html" class="nav-link" id="menu-contact">✉️ Contact Us (お問い合わせ)</a>
-                <hr style="border: 0; border-top: 1px solid #444; margin: 4px 0; width: 100%;">
-                <a href="https://www.majosystem.com/article-notam.html" class="nav-link" id="menu-notam">📖 【コラム】初心者向け NOTAMの基礎知識と読み方</a>
-                <a href="https://www.majosystem.com/article-icao.html" class="nav-link" id="menu-icao">📖 【コラム】ICAOコードとは？空港を識別する4文字の秘密</a>
-                <a href="https://www.majosystem.com/article-swim.html" class="nav-link" id="menu-swim">📖 【コラム】AIS JapanからSWIMへ！日本の航空情報システムの進化</a>
-                <a href="https://www.majosystem.com/article-fir.html" class="nav-link" id="menu-fir">📖 【コラム】FIR（飛行情報区）とは？空の境界線と広域NOTAMの読み解き方</a>
-                <a href="https://www.majosystem.com/article-drone.html" class="nav-link" id="menu-drone">📖 【コラム】ドローンの法律改正（イエローゾーン1000m）とNOTAM表記</a>
-                <a href="https://www.majosystem.com/article-military.html" class="nav-link" id="menu-military">📖 【コラム】民間と軍事で違う？特殊なNOTAMと空域制限</a>
-                <a href="https://www.majosystem.com/article-weather.html" class="nav-link" id="menu-weather">📖 【コラム】METAR・TAF（気象）とNOTAMの違いと組み合わせ方</a>
-                <a href="https://www.majosystem.com/article-faa.html" class="nav-link" id="menu-faa">📖 【コラム】海外のNOTAMはどう違う？FAAフォーマットの落とし穴</a>
-                <a href="https://www.majosystem.com/article-qcode.html" class="nav-link" id="menu-qcode">📖 【コラム】Qコード（Q-Code）とは？NOTAMの5文字の暗号を解読する方法</a>
-                <a href="https://www.majosystem.com/article-tfr.html" class="nav-link" id="menu-tfr">📖 【コラム】TFR（一時飛行制限空域）とは？VIP移動やイベント時の空域規制</a>
-                <a href="https://www.majosystem.com/article-airspace.html" class="nav-link" id="menu-airspace">📖 【コラム】NOTAMの高度表記（FL・AMSL・AGL）と空域クラス（Class A〜G）</a>
-                <a href="https://www.majosystem.com/article-gps-jamming.html" class="nav-link" id="menu-gps-jamming">📖 【コラム】GNSS・GPS妨害（ジャミング・スプーフィング）NOTAMの読み方</a>
-                <a href="https://www.majosystem.com/article-snowtam.html" class="nav-link" id="menu-snowtam">📖 【コラム】SNOWTAM（スノーナム）とは？冬季の滑走路状態（RWYCC・GRF）</a>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="modal-btn" id="menu-close-btn" onclick="closeMenuModal()">閉じる</button>
-            </div>
-        </div>
-    </div>
+<div class="related-box">
+<h2>関連記事</h2>
+<ul class="column-grid">
+<li><a href="https://www.majosystem.com/article-notam.html">📖 初心者向け NOTAMの基礎知識と読み方</a></li>
+<li><a href="https://www.majosystem.com/article-tfr.html">📖 TFR（一時飛行制限空域）とは？VIP移動やイベント時の空域規制</a></li>
+<li><a href="https://www.majosystem.com/article-airspace.html">📖 NOTAMの高度表記（FL・AMSL・AGL）と空域クラス（Class A〜G）</a></li>
+<li><a href="https://www.majosystem.com/article-fir.html">📖 FIR（飛行情報区）とは？空の境界線と広域NOTAMの読み解き方</a></li>
+</ul>
+</div>
+</article>
+</div>
 
-    <script>
-        function openMenuModal() { document.getElementById('menu-modal').style.display = 'flex'; }
-        function closeMenuModal() { document.getElementById('menu-modal').style.display = 'none'; }
-
-        function applyNavLanguage(isJa) {
-            document.getElementById('header-brand-link').href = isJa ? 'https://www.majosystem.com/' : 'https://www.majosystem.com/?lang=en';
-            document.getElementById('top-nav-home').innerText = isJa ? '🗺️ マップ (Home)' : '🗺️ Map Home';
-            document.getElementById('top-nav-home').href = isJa ? 'https://www.majosystem.com/' : 'https://www.majosystem.com/?lang=en';
-            document.getElementById('top-nav-about').innerText = isJa ? 'ℹ️ 概要・使い方' : 'ℹ️ About & Guide';
-            document.getElementById('top-nav-about').href = isJa ? 'https://www.majosystem.com/about.html' : 'https://www.majosystem.com/about.html?lang=en';
-            document.getElementById('top-nav-columns').innerText = isJa ? '📖 全13コラム一覧 ▾' : '📖 All 13 Guides ▾';
-            document.getElementById('top-nav-privacy').innerText = isJa ? '🛡️ プライバシーポリシー' : '🛡️ Privacy Policy';
-            document.getElementById('top-nav-privacy').href = isJa ? 'https://www.majosystem.com/privacy.html' : 'https://www.majosystem.com/privacy.html?lang=en';
-            document.getElementById('top-nav-contact').innerText = isJa ? '✉️ お問い合わせ' : '✉️ Contact';
-            document.getElementById('top-nav-contact').href = isJa ? 'https://www.majosystem.com/contact.html' : 'https://www.majosystem.com/contact.html?lang=en';
-            document.getElementById('menu-btn-el').innerText = isJa ? 'Menu / コラム' : 'Menu / Guides';
-
-            document.getElementById('footer-home').innerText = isJa ? '🗺️ NOTAM MAP View (トップ)' : '🗺️ NOTAM MAP View (Map Home)';
-            document.getElementById('footer-home').href = isJa ? 'https://www.majosystem.com/' : 'https://www.majosystem.com/?lang=en';
-            document.getElementById('footer-about').innerText = isJa ? 'ℹ️ About & Guide (概要・使い方)' : 'ℹ️ About & Guide';
-            document.getElementById('footer-about').href = isJa ? 'https://www.majosystem.com/about.html' : 'https://www.majosystem.com/about.html?lang=en';
-            document.getElementById('footer-privacy').innerText = isJa ? '🛡️ Privacy Policy (プライバシーポリシー)' : '🛡️ Privacy Policy';
-            document.getElementById('footer-privacy').href = isJa ? 'https://www.majosystem.com/privacy.html' : 'https://www.majosystem.com/privacy.html?lang=en';
-            document.getElementById('footer-contact').innerText = isJa ? '✉️ Contact Us (お問い合わせ)' : '✉️ Contact Us';
-            document.getElementById('footer-contact').href = isJa ? 'https://www.majosystem.com/contact.html' : 'https://www.majosystem.com/contact.html?lang=en';
-
-            document.getElementById('menu-header-title').innerText = isJa ? '共通ナビゲーション / 全13コラム一覧' : 'Navigation & All 13 Aviation Guides';
-            document.getElementById('menu-close-btn').innerText = isJa ? '閉じる' : 'Close';
-            document.getElementById('menu-home').innerHTML = isJa ? '🗺️ NOTAM MAP View トップページ (Map Home)' : '🗺️ NOTAM MAP View Map Home';
-            document.getElementById('menu-home').href = isJa ? 'https://www.majosystem.com/' : 'https://www.majosystem.com/?lang=en';
-            document.getElementById('menu-about').innerHTML = isJa ? 'ℹ️ About &amp; Guide (概要・使い方)' : 'ℹ️ About &amp; Guide';
-            document.getElementById('menu-about').href = isJa ? 'https://www.majosystem.com/about.html' : 'https://www.majosystem.com/about.html?lang=en';
-            document.getElementById('menu-privacy').innerHTML = isJa ? '🛡️ Privacy Policy (プライバシーポリシー)' : '🛡️ Privacy Policy';
-            document.getElementById('menu-privacy').href = isJa ? 'https://www.majosystem.com/privacy.html' : 'https://www.majosystem.com/privacy.html?lang=en';
-            document.getElementById('menu-contact').innerHTML = isJa ? '✉️ Contact Us (お問い合わせ)' : '✉️ Contact Us';
-            document.getElementById('menu-contact').href = isJa ? 'https://www.majosystem.com/contact.html' : 'https://www.majosystem.com/contact.html?lang=en';
-
-            const suffix = isJa ? '' : '?lang=en';
-            document.getElementById('menu-notam').innerHTML = isJa ? '📖 【コラム】初心者向け NOTAMの基礎知識と読み方' : '📖 [Guide] NOTAM Basics &amp; How to Read';
-            document.getElementById('menu-notam').href = 'https://www.majosystem.com/article-notam.html' + suffix;
-            document.getElementById('menu-icao').innerHTML = isJa ? '📖 【コラム】ICAOコードとは？空港を識別する4文字の秘密' : '📖 [Guide] What is an ICAO Code?';
-            document.getElementById('menu-icao').href = 'https://www.majosystem.com/article-icao.html' + suffix;
-            document.getElementById('menu-swim').innerHTML = isJa ? '📖 【コラム】AIS JapanからSWIMへ！日本の航空情報システムの進化' : '📖 [Guide] Evolution of Japan Aeronautical Info: AIS Japan to SWIM';
-            document.getElementById('menu-swim').href = 'https://www.majosystem.com/article-swim.html' + suffix;
-            document.getElementById('menu-fir').innerHTML = isJa ? '📖 【コラム】FIR（飛行情報区）とは？空の境界線と広域NOTAMの読み解き方' : '📖 [Guide] What is a FIR? Understanding Flight Information Regions';
-            document.getElementById('menu-fir').href = 'https://www.majosystem.com/article-fir.html' + suffix;
-            document.getElementById('menu-drone').innerHTML = isJa ? '📖 【コラム】ドローンの法律改正（イエローゾーン1000m）とNOTAM表記' : '📖 [Guide] Drone Law Updates (1000m Yellow Zone) &amp; NOTAM Terminology';
-            document.getElementById('menu-drone').href = 'https://www.majosystem.com/article-drone.html' + suffix;
-            document.getElementById('menu-military').innerHTML = isJa ? '📖 【コラム】民間と軍事で違う？特殊なNOTAMと空域制限' : '📖 [Guide] Civil vs. Military NOTAMs';
-            document.getElementById('menu-military').href = 'https://www.majosystem.com/article-military.html' + suffix;
-            document.getElementById('menu-weather').innerHTML = isJa ? '📖 【コラム】METAR・TAF（気象）とNOTAMの違いと組み合わせ方' : '📖 [Guide] METAR/TAF vs NOTAMs';
-            document.getElementById('menu-weather').href = 'https://www.majosystem.com/article-weather.html' + suffix;
-            document.getElementById('menu-faa').innerHTML = isJa ? '📖 【コラム】海外のNOTAMはどう違う？FAAフォーマットの落とし穴' : '📖 [Guide] FAA vs ICAO NOTAMs';
-            document.getElementById('menu-faa').href = 'https://www.majosystem.com/article-faa.html' + suffix;
-            document.getElementById('menu-qcode').innerHTML = isJa ? '📖 【コラム】Qコード（Q-Code）とは？NOTAMの5文字の暗号を解読する方法' : '📖 [Guide] What is a NOTAM Q-Code? Decoding the 5-Letter Code';
-            document.getElementById('menu-qcode').href = 'https://www.majosystem.com/article-qcode.html' + suffix;
-            document.getElementById('menu-tfr').innerHTML = isJa ? '📖 【コラム】TFR（一時飛行制限空域）とは？VIP移動やイベント時の空域規制' : '📖 [Guide] What is a TFR (Temporary Flight Restriction)?';
-            document.getElementById('menu-tfr').href = 'https://www.majosystem.com/article-tfr.html' + suffix;
-            document.getElementById('menu-airspace').innerHTML = isJa ? '📖 【コラム】NOTAMの高度表記（FL・AMSL・AGL）と空域クラス（Class A〜G）' : '📖 [Guide] NOTAM Altitudes (FL, AMSL, AGL) &amp; Airspace Classes A–G';
-            document.getElementById('menu-airspace').href = 'https://www.majosystem.com/article-airspace.html' + suffix;
-            document.getElementById('menu-gps-jamming').innerHTML = isJa ? '📖 【コラム】GNSS・GPS妨害（ジャミング・スプーフィング）NOTAMの読み方' : '📖 [Guide] Reading GNSS/GPS Jamming &amp; Spoofing NOTAMs';
-            document.getElementById('menu-gps-jamming').href = 'https://www.majosystem.com/article-gps-jamming.html' + suffix;
-            document.getElementById('menu-snowtam').innerHTML = isJa ? '📖 【コラム】SNOWTAM（スノーナム）とは？冬季の滑走路状態（RWYCC・GRF）' : '📖 [Guide] What is a SNOWTAM? Runway Condition Codes (RWYCC)';
-            document.getElementById('menu-snowtam').href = 'https://www.majosystem.com/article-snowtam.html' + suffix;
-        }
-
-        function switchLang(lang) {
-            const isJa = (lang === 'ja');
-            if (isJa) {
-                document.getElementById('content-ja').style.display = 'block';
-                document.getElementById('content-en').style.display = 'none';
-                document.getElementById('btn-ja').classList.add('active');
-                document.getElementById('btn-en').classList.remove('active');
-                document.title = "FAA・EASA・JCABの違い | NOTAM MAP View";
-                document.documentElement.lang = "ja";
-            } else {
-                document.getElementById('content-ja').style.display = 'none';
-                document.getElementById('content-en').style.display = 'block';
-                document.getElementById('btn-en').classList.add('active');
-                document.getElementById('btn-ja').classList.remove('active');
-                document.title = "FAA, EASA, and JCAB | NOTAM MAP View";
-                document.documentElement.lang = "en";
-            }
-            applyNavLanguage(isJa);
-        }
-
-        window.onload = function() {
-            const params = new URLSearchParams(window.location.search);
-            const langParam = (params.get('lang') || '').toLowerCase();
-            if (langParam === 'en') {
-                switchLang('en');
-            } else if (langParam === 'ja') {
-                switchLang('ja');
-            } else {
-                const userLang = (navigator.language || navigator.userLanguage || '').toLowerCase();
-                switchLang(userLang.startsWith('ja') ? 'ja' : 'en');
-            }
-        };
-    </script>
+<footer>
+<div class="footer-links">
+<a href="https://www.majosystem.com/">🗺️ NOTAM MAP View（トップ）</a>
+<a href="https://www.majosystem.com/about.html">ℹ️ 概要・使い方</a>
+<a href="https://www.majosystem.com/privacy.html">🛡️ プライバシーポリシー</a>
+<a href="https://www.majosystem.com/contact.html">✉️ お問い合わせ</a>
+</div>
+<div>&copy; 2026 NOTAM MAP View. All rights reserved.</div>
+</footer>
 </body>
 </html>

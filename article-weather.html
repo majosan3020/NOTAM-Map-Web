@@ -1,327 +1,230 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>航空気象（METAR/TAF）とNOTAMの違い | NOTAM MAP View</title>
-    <link rel="canonical" href="https://www.majosystem.com/article-weather.html" />
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9711360644462159" crossorigin="anonymous"></script>
-    <link rel="icon" href="/icon.png" type="image/png" sizes="any">
-    <link rel="apple-touch-icon" href="/icon.png">
-    <meta name="description" content="航空気象情報（METAR・TAF）とNOTAMの決定的な違い、低視程（LIFR）やILS運用停止を組み合わせたリスク評価・フライトプランニングでの統合的活用法を解説します。">
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": "航空気象情報（METAR/TAF）とNOTAMの決定的な違いと統合的活用法",
-      "author": { "@type": "Organization", "name": "NOTAM MAP View" },
-      "publisher": { "@type": "Organization", "name": "majo system", "url": "https://www.majosystem.com/" },
-      "mainEntityOfPage": "https://www.majosystem.com/article-weather.html"
-    }
-    </script>
-    <style>
-        :root { --bg-color: #121212; --surface-color: #1e1e1e; --surface-variant: #2a2a2a; --primary-color: #d0bcff; --primary-dark: #381e72; --text-main: #ffffff; --text-sub: #dddddd; --orange-accent: #ff9800; }
-        body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: var(--bg-color); color: var(--text-main); line-height: 1.8; }
-
-        /* 🌟 共通ヘッダー＆ナビゲーション */
-        .header { background-color: var(--surface-color); padding: 10px 16px; border-bottom: 1px solid #333; display: flex; justify-content: space-between; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 1000; }
-        .brand-link { display: flex; align-items: center; gap: 10px; color: var(--primary-color); text-decoration: none; font-weight: bold; font-size: 16px; flex-shrink: 0; }
-        .brand-link img { width: 28px; height: 28px; border-radius: 6px; }
-        .top-common-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-        .top-common-nav a, .top-common-nav button { background: none; border: none; color: #aaaaaa; text-decoration: none; font-size: 12px; font-weight: bold; padding: 6px 10px; border-radius: 6px; cursor: pointer; font-family: inherit; transition: color 0.2s, background-color 0.2s; white-space: nowrap; }
-        .top-common-nav a:hover, .top-common-nav button:hover { color: var(--primary-color); background-color: var(--surface-variant); }
-        .menu-btn { background-color: var(--surface-variant); color: var(--text-main); border: 1px solid #444; padding: 6px 12px; border-radius: 16px; font-size: 13px; font-weight: bold; cursor: pointer; flex-shrink: 0; }
-        .menu-btn:hover { background-color: #333; border-color: var(--primary-color); color: var(--primary-color); }
-        @media (max-width: 820px) { .top-common-nav { display: none; } }
-
-        .container { max-width: 820px; margin: 0 auto; padding: 28px 20px 60px; }
-        .article-card { background-color: var(--surface-color); border: 1px solid #333; border-radius: 12px; padding: 28px; }
-        h1, .article-main-title { color: var(--primary-color); font-size: 24px; font-weight: bold; border-bottom: 2px solid #333; padding-bottom: 12px; margin-top: 0; margin-bottom: 28px; line-height: 1.4; }
-        h2:not(.article-main-title) { color: var(--orange-accent); font-size: 19px; margin-top: 36px; margin-bottom: 16px; border-left: 4px solid var(--orange-accent); padding-left: 12px; }
-        p { color: var(--text-sub); font-size: 16px; margin-bottom: 20px; letter-spacing: 0.03em; }
-        a { color: var(--orange-accent); text-decoration: none; }
-        a:hover { text-decoration: underline; }
-        .back-btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 24px; background-color: var(--primary-color); border: none; border-radius: 24px; text-decoration: none; color: var(--primary-dark); font-weight: bold; transition: opacity 0.2s; }
-        .back-btn:hover { opacity: 0.9; text-decoration: none; }
-        ul, ol { color: var(--text-sub); font-size: 16px; margin-bottom: 24px; line-height: 1.8; }
-        li { margin-bottom: 10px; }
-        .lang-switch { text-align: right; margin-bottom: 16px; }
-        .lang-switch button { background: var(--surface-color); color: var(--text-main); border: 1px solid #555; padding: 6px 12px; border-radius: 4px; cursor: pointer; margin-left: 8px; font-size: 13px; transition: all 0.2s; }
-        .lang-switch button:hover, .lang-switch button.active { background: var(--primary-color); color: #000; border-color: var(--primary-color); font-weight: bold; }
-
-        /* 🌟 記事下部の全コラム一覧・共通フッター */
-        .all-columns-box { margin-top: 40px; padding-top: 24px; border-top: 1px solid #333; }
-        .all-columns-box h3 { color: var(--primary-color); font-size: 16px; margin-top: 0; margin-bottom: 12px; }
-        .column-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr; gap: 8px; }
-        .column-grid a { display: block; padding: 10px 14px; background-color: #161616; border: 1px solid #333; border-radius: 8px; color: var(--orange-accent); text-decoration: none; font-size: 13px; font-weight: bold; transition: background-color 0.2s, border-color 0.2s; }
-        .column-grid a:hover { background-color: var(--surface-variant); border-color: var(--primary-color); text-decoration: none; }
-        .column-grid a.current-article { border-color: var(--primary-color); color: var(--primary-color); background-color: #231d33; }
-
-        .footer { text-align: center; padding: 24px 20px; color: #888; font-size: 13px; border-top: 1px solid #333; background-color: var(--surface-color); }
-        .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-bottom: 12px; }
-        .footer-links a { color: var(--text-sub); text-decoration: none; font-weight: bold; }
-        .footer-links a:hover { color: var(--primary-color); }
-
-        /* 🌟 全コラム一覧モーダル */
-        .overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.8); display: none; justify-content: center; align-items: center; z-index: 4000; }
-        .modal-content { background-color: var(--surface-variant); width: 88%; max-width: 560px; max-height: 82vh; border-radius: 16px; display: flex; flex-direction: column; box-shadow: 0 10px 25px rgba(0,0,0,0.8); overflow: hidden; }
-        .modal-header { padding: 18px 20px 12px; font-size: 18px; font-weight: bold; color: var(--primary-color); border-bottom: 1px solid #444; }
-        .modal-body { padding: 16px 20px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 10px; }
-        .nav-link { display: flex; align-items: center; padding: 12px 14px; background-color: var(--surface-color); color: var(--text-main); text-decoration: none; border-radius: 8px; border: 1px solid #444; font-size: 14px; font-weight: bold; }
-        .nav-link:hover { background-color: #333; border-color: var(--primary-color); color: var(--primary-color); text-decoration: none; }
-        .modal-footer { padding: 10px 20px 16px; display: flex; justify-content: flex-end; }
-        .modal-btn { background: none; border: none; color: var(--primary-color); font-size: 15px; font-weight: bold; cursor: pointer; padding: 8px 16px; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>航空気象（METAR・TAF・SIGMET）とNOTAMの違いと組み合わせ方｜NOTAM MAP View</title>
+<meta name="description" content="METAR・TAF・SIGMETとNOTAMの役割の違いを比較表とMETAR記載例の解読で解説。低視程とILS停止など、運航判断で気象情報とNOTAMを重ねて確認する手順も紹介します。">
+<link rel="canonical" href="https://www.majosystem.com/article-weather.html">
+<link rel="alternate" hreflang="ja" href="https://www.majosystem.com/article-weather.html">
+<link rel="alternate" hreflang="en" href="https://www.majosystem.com/en/article-weather.html">
+<link rel="alternate" hreflang="x-default" href="https://www.majosystem.com/article-weather.html">
+<link rel="icon" href="/icon.png" type="image/png" sizes="any">
+<link rel="apple-touch-icon" href="/icon.png">
+<meta property="og:title" content="航空気象（METAR・TAF・SIGMET）とNOTAMの違いと組み合わせ方">
+<meta property="og:description" content="比較表とMETAR記載例の解読で、気象情報とNOTAMの役割の違いと組み合わせ方を解説します。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.majosystem.com/article-weather.html">
+<meta property="og:image" content="https://www.majosystem.com/icon.png">
+<meta property="og:locale" content="ja_JP">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9711360644462159" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "航空気象（METAR・TAF・SIGMET）とNOTAMの違いと組み合わせ方",
+ "description": "METAR・TAF・SIGMETとNOTAMの役割の違いを比較表とMETAR記載例の解読で解説。低視程とILS停止など、運航判断で気象情報とNOTAMを重ねて確認する手順も紹介します。",
+ "author": {
+  "@type": "Person",
+  "name": "Majo"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "majosystem",
+  "url": "https://www.majosystem.com/"
+ },
+ "datePublished": "2026-12-10",
+ "dateModified": "2026-12-20",
+ "image": "https://www.majosystem.com/icon.png",
+ "inLanguage": "ja",
+ "mainEntityOfPage": "https://www.majosystem.com/article-weather.html"
+}
+</script>
+<style>
+:root { --bg-color: #121212; --surface-color: #1e1e1e; --surface-variant: #2a2a2a; --primary-color: #d0bcff; --primary-dark: #381e72; --text-main: #ffffff; --text-sub: #cccccc; --orange-accent: #ff9800;}
+body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--bg-color); color: var(--text-main); line-height: 1.8;}
+header { background-color: var(--surface-color); padding: 10px 16px; border-bottom: 1px solid #333; display: flex; justify-content: space-between; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 1000;}
+.brand-link { display: flex; align-items: center; gap: 8px; color: var(--primary-color); text-decoration: none; font-weight: bold; font-size: 16px; flex-shrink: 0;}
+.brand-link img { width: 28px; height: 28px; border-radius: 6px;}
+.header-right { display: flex; align-items: center; gap: 8px;}
+.top-common-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap;}
+.top-common-nav a { color: #aaaaaa; text-decoration: none; font-size: 12px; font-weight: bold; padding: 6px 10px; border-radius: 6px; white-space: nowrap;}
+.top-common-nav a:hover { color: var(--primary-color); background-color: var(--surface-variant);}
+.lang-link { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 12px; border: 1px solid #444; border-radius: 16px; background-color: var(--surface-variant); color: var(--text-main); font-size: 13px; font-weight: bold; text-decoration: none; white-space: nowrap; flex-shrink: 0;}
+.lang-link:hover { border-color: var(--primary-color); color: var(--primary-color);}
+@media (max-width: 820px) {.top-common-nav { display: none;}}
+.container { max-width: 820px; margin: 28px auto; padding: 0 20px 60px;}
+.article-card { background-color: var(--surface-color); border: 1px solid #333; border-radius: 12px; padding: 28px;}
+@media (max-width: 560px) {.article-card { padding: 20px 16px;}}
+h1 { color: var(--primary-color); font-size: 24px; margin-top: 0; border-bottom: 2px solid #333; padding-bottom: 12px;}
+h2 { color: #ffffff; font-size: 18px; margin-top: 32px; border-left: 4px solid var(--orange-accent); padding-left: 10px;}
+h3 { color: var(--primary-color); font-size: 15px; margin-top: 22px;}
+p { color: var(--text-sub); margin-bottom: 16px;}
+ul, ol { color: var(--text-sub); padding-left: 22px; margin-bottom: 18px;}
+li { margin-bottom: 8px;}
+a { color: var(--primary-color);}
+.article-meta { color: #999; font-size: 13px; margin-bottom: 20px;}
+.table-wrap { overflow-x: auto; margin: 16px 0 20px;}
+table { border-collapse: collapse; width: 100%; font-size: 14px;}
+th, td { border: 1px solid #444; padding: 8px 10px; text-align: left; vertical-align: top;}
+th { background-color: var(--surface-variant); color: var(--primary-color); white-space: nowrap;}
+td { color: var(--text-sub);}
+.code-box { background-color: #161616; border: 1px solid #444; border-radius: 8px; padding: 14px; font-family: monospace; font-size: 13px; color: #ff9800; margin: 16px 0; overflow-x: auto; white-space: pre-wrap; word-break: break-all;}
+.note-box { background-color: #231d33; border: 1px solid var(--primary-color); border-radius: 8px; padding: 14px 16px; margin: 16px 0; font-size: 14px; color: var(--text-sub);}
+.cta-box { background-color: var(--surface-variant); border: 1px solid var(--primary-color); border-radius: 10px; padding: 20px; margin-top: 32px; text-align: center;}
+.cta-btn { display: inline-block; background-color: var(--primary-color); color: var(--primary-dark); padding: 12px 24px; border-radius: 24px; text-decoration: none; font-weight: bold; margin-top: 10px;}
+.related-box { margin-top: 36px; padding-top: 24px; border-top: 1px solid #333;}
+.related-box h2 { border-left: none; padding-left: 0; margin-top: 0; font-size: 16px; color: var(--primary-color);}
+.column-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr; gap: 8px;}
+.column-grid a { display: block; padding: 10px 14px; background-color: #161616; border: 1px solid #333; border-radius: 8px; color: var(--orange-accent); text-decoration: none; font-size: 13px; font-weight: bold;}
+.column-grid a:hover { background-color: var(--surface-variant); border-color: var(--primary-color);}
+footer { background-color: var(--surface-color); border-top: 1px solid #333; padding: 24px 20px; text-align: center; font-size: 13px; color: #888;}
+.footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-bottom: 12px;}
+.footer-links a { color: var(--text-sub); text-decoration: none; font-weight: bold;}
+.footer-links a:hover { color: var(--primary-color);}
+</style>
 </head>
 <body>
-    <div class="header">
-        <a href="https://www.majosystem.com/" class="brand-link" id="header-brand-link">
-            <img src="/icon.png" alt="NOTAM MAP View">
-            <span>NOTAM MAP View</span>
-        </a>
-        <nav class="top-common-nav" aria-label="Global Navigation">
-            <a href="https://www.majosystem.com/" id="top-nav-home">🗺️ マップ (Home)</a>
-            <a href="https://www.majosystem.com/about.html" id="top-nav-about">ℹ️ 概要・使い方</a>
-            <button type="button" onclick="openMenuModal()" id="top-nav-columns">📖 全13コラム一覧 ▾</button>
-            <a href="https://www.majosystem.com/privacy.html" id="top-nav-privacy">🛡️ プライバシーポリシー</a>
-            <a href="https://www.majosystem.com/contact.html" id="top-nav-contact">✉️ お問い合わせ</a>
-        </nav>
-        <button type="button" class="menu-btn" onclick="openMenuModal()" id="menu-btn-el">Menu / コラム</button>
-    </div>
+<header>
+<a href="https://www.majosystem.com/" class="brand-link">
+<img src="/icon.png" alt="NOTAM MAP View">
+<span>NOTAM MAP View</span>
+</a>
+<div class="header-right">
+<nav class="top-common-nav" aria-label="メインナビゲーション">
+<a href="https://www.majosystem.com/">🗺️ マップ</a>
+<a href="https://www.majosystem.com/about.html">ℹ️ 概要・使い方</a>
+<a href="https://www.majosystem.com/privacy.html">🛡️ プライバシーポリシー</a>
+<a href="https://www.majosystem.com/contact.html">✉️ お問い合わせ</a>
+</nav>
+<a class="lang-link" href="https://www.majosystem.com/en/article-weather.html" hreflang="en" lang="en">English</a>
+</div>
+</header>
 
-    <div class="container">
-        <div class="lang-switch">
-            <button id="btn-ja" onclick="switchLang('ja')">日本語</button>
-            <button id="btn-en" onclick="switchLang('en')">English</button>
-        </div>
+<div class="container">
+<article class="article-card">
+<h1>航空気象（METAR・TAF・SIGMET）とNOTAMの違いと組み合わせ方</h1>
+<p class="article-meta">著者：Majo ／ 公開日：2026年12月10日 ／ 更新日：2026年12月20日</p>
 
-        <article class="article-card">
-            <div id="content-ja">
-                <h1 class="article-main-title">航空気象情報（METAR/TAF）とNOTAMの決定的な違いと統合的活用法</h1>
-                
-                <h2>ダイナミックな自然環境を告げるMETAR・TAFと、静的なインフラ情報を伝えるNOTAM</h2>
-                <p>パイロットが安全なフライトを計画・実行するにあたって、出発前ブリーフィングで必ず確認しなければならない情報の二大柱が存在します。それが「航空気象情報（METAR / TAF）」と「NOTAM（Notice to Air Missions）」です。これらはいずれもフライトの生死を分ける極めて重要なデータですが、その本質や対象とする現象には決定的な違いがあります。初学者がまず理解すべき基本は、METARやTAFが「刻一刻と変化する自然環境のダイナミックな状態」を知らせるものであるのに対し、NOTAMは「空港や航法施設の物理的・人為的なインフラストラクチャーの変化や一時的な制限」を知らせるものであるという点です。</p>
-                <p>METAR（定時航空実況気象報）は、特定の飛行場において観測された現在の風向、風速、視程、雲の高さ、気温、気圧などのリアルタイムデータをコード化したものです。一方、TAF（運航用飛行場予報）は、今後24時間または30時間における同飛行場の気象変化を予測したものです。これらは地球を取り巻く大気の流動という、人間にはコントロールできない自然現象の変動を捉えています。これに対してNOTAMは、「滑走路の舗装工事による一部閉鎖」「夜間照明の故障」「計器着陸システム（ILS）のメンテナンス停止」「周辺空域における花火大会や軍事演習の実施」など、人間の意思や物理的工事によって生じた人工的な変更点を伝達するものです。</p>
-                
-                <h2>安全なフライトの鍵を握る「両情報の相互補完性」</h2>
-                <p>実務の現場において、パイロットはこれら二つの情報を決して別個のものとして捉えていません。真に安全なフライトプランニングは、気象情報とNOTAM情報を有機的に組み合わせ、総合的にリスク評価を行うことで初めて成立します。例えば、ある空港に向けて飛行している際、TAFによって「目的地の天候が急速に悪化し、視程が極端に低下する（LIFR状態）」ことが予測されていたとします。この気象データだけでも十分に警戒が必要ですが、さらに同時刻のNOTAMを確認したところ、「目的地の主要な精密進入装置（ILS）が故障により使用停止中である」という通知が出ていた場合、事態の深刻さは一気に跳ね上がります。</p>
-                <p>視界不良という厳しい自然環境に加え、計器に頼った安全な着陸を導くインフラが利用できないとなれば、その空港への着陸は極めて危険、あるいは不可能になります。この場合、機長は気象悪化のタイミングとNOTAMによる設備停止期間を照らし合わせ、あらかじめ別の代替空港（オルタネート）をルートに組み込むか、出発時間を大幅に遅らせるという重要な決断を下さなければなりません。自然環境の動向を示す気象情報と、物理的インフラの状態を示すNOTAMが揃って初めて、完全なリスク管理が可能になるのです。</p>
-                
-                <h2>暗号のような気象コードとNOTAMの共通点：標準化されたグローバル言語</h2>
-                <p>航空気象のMETAR/TAFも、NOTAMも、世界共通のICAO基準に基づいてコード化されているという共通点を持っています。例えば、METARにおける「BKN020」は高度2,000フィートに雲が広がっている状態（Broken）を指し、「SN」は雪（Snow）を意味します。これらのコードは、世界中のどの国のパイロットが見ても一瞬で同じ意味を理解できるように厳格に標準化されています。</p>
-                <p>言語や文化の壁を越えて、世界中の空で共通のメッセージを正確に伝えるために、航空業界は何十年もかけてこれらのコード体系を洗練させてきました。NOTAMのQコードや略語体系と同様に、航空気象のコードもまた、パイロットが訓練を受けて習得しなければならない必須の教養です。しかし、どれほど気象コードやNOTAMのテキスト読み取りに熟達していても、それらのデータを頭の中で地理空間に落とし込む作業には限界がありました。</p>
-                
-                <h2>「NOTAM MAP View」と気象データの融合がもたらす次世代の運航管理</h2>
-                <p>気象レーダーや予報図がデジタル化され、視覚的に分かりやすくなってきた現代において、NOTAM情報もまたテキストの羅列からデジタルマップ上の視覚的レイヤーへと進化を遂げる必要があります。「NOTAM MAP View」は、複雑なNOTAMデータを緯度経度に基づき正確に地図上に描画することで、パイロットやドローン操縦者が危険空域を直感的に把握できる環境を提供しています。</p>
-                <p>将来的には、このデジタルマップ上で気象情報の変化とNOTAMによる空域制限エリアがリアルタイムに重なり合うことで、運航者はより高度で安全な意思決定を行えるようになるでしょう。自然の脅威を示す気象情報と、人工的な制約を示すNOTAMの双方を深く理解し、先進的なデジタルツールを駆使すること。それこそが、現代の空のプロフェッショナルに求められる最高の安全哲学なのです。</p>
+<p>飛行前のブリーフィングで確認する情報には、大きく分けて二つの柱があります。一つはMETAR・TAF・SIGMETに代表される航空気象情報、もう一つはNOTAM（Notice to Air Missions）です。どちらもコード化された短い電文で配信されるため混同されがちですが、答えてくれる質問がまったく違います。気象情報は「空と飛行場の自然環境は今どうなっていて、これからどうなるか」を伝え、NOTAMは「飛行場・航法施設・空域の状態や利用条件に、恒久的な公表情報からの変更や一時的な制限はないか」を伝えます。この記事では、両者の役割の違い、METAR記載例の解読、SIGMETとAIRMETの位置づけ、そして運航判断で両者を組み合わせる手順を解説します。NOTAMの基本形式に馴染みがない方は、先に<a href="https://www.majosystem.com/article-notam.html">NOTAMの基礎知識と読み方</a>を読むと理解が早くなります。</p>
 
-                <div style="margin-top: 32px; text-align: center;">
-                    <a href="https://www.majosystem.com/" class="back-btn">🗺️ NOTAM MAP View で空港・空域のNOTAMを確認する</a>
-                </div>
+<h2>1. METAR・TAF・NOTAMは「何の」情報か</h2>
+<p>METARは飛行場の定時実況気象通報です。気象庁の説明では、日本では空港ごとに定められた時刻（毎正時または毎30分）に観測した成果を通報するもので、重要な変化があればSPECI（特別観測気象報）も出されます。TAFは運航用飛行場予報で、日本では1日4回発表され、有効期間は発表時刻から30時間です。対象は飛行場周辺の限られた範囲であり、経路全体の天気を保証するものではありません。米国など他国では、空港によってTAFの有効期間が24時間の場合もあります。</p>
+<p>これに対してNOTAMは、気象そのものを報じる仕組みではありません。滑走路・誘導路の閉鎖、灯火やILSなどの施設の使用停止、障害物の設置、訓練・花火・要人移動などに伴う空域制限といった、運航に影響する変更や危険を、AIP（航空路誌）などの恒久情報より速く知らせるためのものです。もちろん、火山灰や滑走路の雪氷状態のように自然現象がきっかけになるNOTAMや、SNOWTAMのような関連通報もあります。つまり「気象＝自然、NOTAM＝人工」という単純な二分法は正確ではなく、違いは対象ではなく<strong>情報の種類</strong>にあります。気象情報は大気の状態とその予想、NOTAMは施設・空域・運航条件の変更通知です。</p>
+<div class="table-wrap">
+<table>
+<tr><th>項目</th><th>METAR / SPECI</th><th>TAF</th><th>NOTAM</th></tr>
+<tr><td>答える質問</td><td>その飛行場の今の天気はどうか</td><td>その飛行場の天気は今後どう変わるか</td><td>施設・空域・手順に変更や制限はないか</td></tr>
+<tr><td>性質</td><td>観測（実況）</td><td>予報</td><td>変更・制限・危険の通知</td></tr>
+<tr><td>対象範囲</td><td>飛行場とその周辺</td><td>飛行場周辺（日本では飛行場標点からおおむね9km）</td><td>飛行場、FIR、経路、特定空域など様々</td></tr>
+<tr><td>更新のきっかけ</td><td>定時観測、重要な変化（SPECI）</td><td>定時発表と修正（AMD）</td><td>変更の発生・終了、期間の更新</td></tr>
+<tr><td>主な内容</td><td>風、視程、天気、雲、気温・露点、QNH</td><td>風、視程、天気、雲とその変化（BECMG・TEMPO等）</td><td>閉鎖、使用停止、制限空域、障害物、手順変更等</td></tr>
+<tr><td>読むときの注意</td><td>観測時刻が古くないか。次のSPECIで変わり得る</td><td>有効期間と変化の時間帯、確率・一時変化の扱い</td><td>有効期間（B項・C項）、時間帯限定（D項）、高度範囲（F項・G項）</td></tr>
+</table>
+</div>
+<p>もう一つの違いは「外れ方」です。TAFは予報である以上、実際のMETARが予報より悪くなることも良くなることもあります。一方、NOTAMに書かれた滑走路閉鎖は、原則としてその期間中は事実として扱うべき制限です。逆に、NOTAMが出ていないことは「何も起きていない」ことの完全な保証にはなりません。情報の伝達には遅れがあり得るため、公式ブリーフィングと管制機関からの最新情報を優先してください。</p>
 
-                <div class="all-columns-box">
-                    <h3>📖 航空情報・NOTAM解説コラム一覧（全13記事）</h3>
-                    <ul class="column-grid">
-                        <li><a href="https://www.majosystem.com/article-notam.html">📖 【コラム】初心者向け NOTAMの基礎知識と読み方</a></li>
-                        <li><a href="https://www.majosystem.com/article-icao.html">📖 【コラム】ICAOコードとは？空港を識別する4文字の秘密</a></li>
-                        <li><a href="https://www.majosystem.com/article-swim.html">📖 【コラム】AIS JapanからSWIMへ！日本の航空情報システムの進化</a></li>
-                        <li><a href="https://www.majosystem.com/article-fir.html">📖 【コラム】FIR（飛行情報区）とは？空の境界線と広域NOTAMの読み解き方</a></li>
-                        <li><a href="https://www.majosystem.com/article-drone.html">📖 【コラム】ドローンの法律改正（イエローゾーン1000m）とNOTAM表記</a></li>
-                        <li><a href="https://www.majosystem.com/article-military.html">📖 【コラム】民間と軍事で違う？特殊なNOTAMと空域制限</a></li>
-                        <li><a href="https://www.majosystem.com/article-weather.html" class="current-article">📖 【コラム】METAR・TAF（気象）とNOTAMの違いと組み合わせ方（閲覧中）</a></li>
-                        <li><a href="https://www.majosystem.com/article-faa.html">📖 【コラム】海外のNOTAMはどう違う？FAAフォーマットの落とし穴</a></li>
-                        <li><a href="https://www.majosystem.com/article-qcode.html">📖 【コラム】Qコード（Q-Code）とは？NOTAMの5文字の暗号を解読する方法</a></li>
-                        <li><a href="https://www.majosystem.com/article-tfr.html">📖 【コラム】TFR（一時飛行制限空域）とは？VIP移動やイベント時の空域規制</a></li>
-                        <li><a href="https://www.majosystem.com/article-airspace.html">📖 【コラム】NOTAMの高度表記（FL・AMSL・AGL）と空域クラス（Class A〜G）</a></li>
-                        <li><a href="https://www.majosystem.com/article-gps-jamming.html">📖 【コラム】GNSS・GPS妨害（ジャミング・スプーフィング）NOTAMの読み方</a></li>
-                        <li><a href="https://www.majosystem.com/article-snowtam.html">📖 【コラム】SNOWTAM（スノーナム）とは？冬季の滑走路状態（RWYCC・GRF）</a></li>
-                    </ul>
-                </div>
-            </div>
+<h2>2. METAR記載例の解読</h2>
+<p>以下は形式説明のための<strong>記載例</strong>です。実在する観測報ではありません。羽田空港のコードRJTTを使っていますが、数値は説明用に作ったものです。</p>
+<div class="code-box">METAR RJTT 201200Z 34012KT 4000 -RA BR BKN008 OVC020 14/13 Q1008</div>
+<div class="table-wrap">
+<table>
+<tr><th>要素</th><th>解読</th><th>読み解きのポイント</th></tr>
+<tr><td>METAR RJTT</td><td>定時実況気象通報、対象はRJTT</td><td>SPECIなら特別観測。AUTOが付けば自動観測</td></tr>
+<tr><td>201200Z</td><td>20日12:00 UTCの観測</td><td>ZはUTC。日本時間は+9時間で21:00。日付は月内の日</td></tr>
+<tr><td>34012KT</td><td>風向340度（真方位）、風速12ノット</td><td>突風はGを付けて34012G25KTのように表す。無風は00000KT、可変はVRB</td></tr>
+<tr><td>4000</td><td>卓越視程4,000m</td><td>9999は10km以上。米国では statute mile 表記（例：3SM）が使われる</td></tr>
+<tr><td>-RA BR</td><td>弱い雨（-RA）と霧（BR）</td><td>+は強い、-は弱い。SNは雪、TSは雷電、FGは霧（視程1,000m未満が目安）</td></tr>
+<tr><td>BKN008 OVC020</td><td>雲量BKN（5〜7/8）の雲底800ft、OVC（8/8）の雲底2,000ft</td><td>数字は100ft単位で、飛行場標高からの高さ。BKN以上がシーリングの目安になる</td></tr>
+<tr><td>14/13</td><td>気温14℃、露点13℃</td><td>差が小さいほど霧・低雲が発生しやすい。氷点下はMを付けてM02など</td></tr>
+<tr><td>Q1008</td><td>QNH 1,008hPa</td><td>高度計規正値。米国ではA2992のようにinHg×100で表す</td></tr>
+</table>
+</div>
+<p>雲量の略語はFEW（1〜2/8）、SCT（3〜4/8）、BKN（5〜7/8）、OVC（8/8）です。原稿にあった「BKN020は2,000フィートの雲」という説明自体は正しいのですが、重要なのは高さの基準が海抜ではなく飛行場からの高さである点と、BKN以上の層が運航上のシーリングとして効いてくる点です。CAVOKは視程・雲・天気の条件が良好であることを一語で示す表記で、条件を満たさなければ使われません。</p>
+<p>TAFでは、同じ要素に加えて変化の表現が入ります。BECMGは「徐々に〜へ変化」、TEMPOは「一時的に〜」、PROBは確率を伴う変化、FMは指定時刻からの急な変化を表します。目的地の到着予定時刻に、どの変化群が重なるかを見ることがTAF読解の中心です。</p>
 
-            <div id="content-en" style="display: none;">
-                <h2 class="article-main-title">Aviation Weather (METAR/TAF) vs. NOTAMs: The Crucial Differences and Integrated Use</h2>
-                
-                <h2>METAR and TAF for Dynamic Natural Environments, NOTAMs for Static Infrastructure</h2>
-                <p>When pilots plan and execute safe flights, two primary pillars of information must be thoroughly reviewed during pre-flight briefings: aviation weather reports (METAR/TAF) and NOTAMs (Notice to Air Missions). While both represent critical data capable of dictating the outcome of a flight, profound differences exist in their nature and scope. The fundamental concept beginners must grasp is that METARs and TAFs report the "dynamic, constantly changing state of the natural environment," whereas NOTAMs convey "artificial or physical infrastructure changes, maintenance actions, or temporary restrictions affecting airports and navigational facilities."</p>
-                <p>METAR (Aviation Routine Weather Report) provides real-time coded data observed at a specific aerodrome, including wind direction and speed, visibility, cloud ceilings, temperature, and barometric pressure. Conversely, TAF (Terminal Aerodrome Forecast) predicts meteorological changes at that same airfield over the subsequent 24 or 30 hours. These reports capture the fluctuations of atmospheric movements—natural phenomena beyond human control. In contrast, NOTAMs communicate man-made modifications resulting from human actions or physical construction, such as partial runway closures due to pavement repairs, unserviceable airfield lighting, maintenance outages of Instrument Landing Systems (ILS), or fireworks displays and military exercises in surrounding airspace.</p>
-                
-                <h2>The "Mutual Complementarity" That Drives Safe Flight Operations</h2>
-                <p>In practical operations, pilots never treat these two categories of information as mutually exclusive. Truly safe flight planning is achieved only by organically combining weather data with NOTAM disclosures to perform comprehensive risk evaluations. For instance, suppose an aircraft is en route to an airport when a TAF predicts that weather conditions at the destination will rapidly deteriorate, leading to critically low visibility (LIFR conditions). While this meteorological data alone demands high caution, reviewing the concurrent NOTAMs reveals an unserviceability notice stating that the destination's primary precision approach system (ILS) is out of service due to maintenance.</p>
-                <p>When severe natural visibility restrictions are compounded by the unavailability of landing infrastructure, landing at that specific airport becomes extraordinarily hazardous—if not impossible. In such scenarios, the pilot-in-command must cross-reference the timing of weather deterioration with the outage windows specified in the NOTAM, making critical decisions such as routing to an alternate airport or significantly delaying departure. Comprehensive risk management is only possible when weather data depicting environmental dynamics is evaluated alongside NOTAMs detailing infrastructure status.</p>
-                
-                <h2>A Shared Language: Standardized Coded Formats in Weather and NOTAMs</h2>
-                <p>Both aviation weather reports (METAR/TAF) and NOTAMs share a common foundation: they are coded based on uniform international ICAO standards. For example, "BKN020" in a METAR indicates a broken cloud layer at 2,000 feet, while "SN" denotes snow. These codes are rigorously standardized so that pilots from any nation worldwide can instantly comprehend their identical meaning.</p>
-                <p>Over decades, the aviation industry has refined these coding systems to ensure universal, unambiguous messaging across language and cultural barriers. Much like NOTAM Q-codes and abbreviations, aviation weather codes represent essential knowledge that every pilot must master during training. However, no matter how proficient an aviator becomes at decoding raw weather strings and NOTAM text, traditional methods of mentally mapping this data into geographical space have inherent limitations.</p>
-                
-                <h2>The Next Generation of Flight Management Powered by "NOTAM MAP View"</h2>
-                <p>In an era where weather radar and prognostic charts have become fully digitalized and visually intuitive, NOTAM information must similarly evolve from text strings into visual layers on digital maps. "NOTAM MAP View" addresses this by accurately plotting complex NOTAM data onto maps based on exact latitude and longitude coordinates, providing pilots and drone operators with an intuitive environment to comprehend hazardous airspaces.</p>
-                <p>In the near future, the real-time overlay of shifting weather conditions and NOTAM-designated airspace restrictions on such digital maps will empower operators to make even more sophisticated and safe decisions. Understanding both environmental threats via weather reports and artificial constraints via NOTAMs, combined with the mastery of advanced digital tools, forms the pinnacle of modern aviation safety philosophy.</p>
+<h2>3. SIGMETとAIRMET：空域の危険な気象</h2>
+<p>METARとTAFが飛行場の情報であるのに対し、SIGMETは飛行情報区（FIR）などの空域を対象に、航空機の安全に影響する危険な気象現象を知らせる情報です。気象庁は福岡FIRを対象に、雷電、台風、強い乱気流、着氷、火山灰の拡散などをSIGMETとして発表しています。現象の範囲、高度、移動、強さの変化などが、座標や地名で示されます。</p>
+<p>AIRMETは、SIGMETほどではないものの低高度飛行に影響する現象（中程度の乱気流・着氷、広範囲のIFR状態、山岳の雲没など）について出される情報です。ただし、AIRMETの運用は国によって異なります。日本ではSIGMETが中心で、米国ではAIRMET（現在はグラフィカルなG-AIRMETへの移行が進んでいます）が日常的に使われます。「AIRMETが世界共通で同じ形で出ている」と思い込むと、地域ごとの情報の拾い方を誤ります。</p>
+<div class="table-wrap">
+<table>
+<tr><th>情報</th><th>対象</th><th>代表的な現象</th><th>NOTAMとの関係</th></tr>
+<tr><td>SIGMET</td><td>FIRなどの空域</td><td>雷電、台風、強い乱気流・着氷、火山灰、砂嵐など</td><td>火山活動などではNOTAMが並行して出る場合がある。気象の詳細はSIGMET、空域制限はNOTAMで確認</td></tr>
+<tr><td>AIRMET</td><td>主に低高度の空域（国により運用が異なる）</td><td>中程度の乱気流・着氷、広範囲の低視程・低シーリング、山岳雲没</td><td>通常はNOTAMとは別系統。小型機・VFR運航で特に重要</td></tr>
+<tr><td>飛行場警報・情報</td><td>飛行場と駐機中の航空機・施設</td><td>強風、雷電、降雪など地上への影響</td><td>施設の被害や閉鎖が生じればNOTAMで通知される</td></tr>
+</table>
+</div>
+<p>ここでも役割分担が重要です。例えば火山噴火では、火山灰の広がりと移動はSIGMETや火山灰情報で追い、飛行禁止・制限空域の設定はNOTAMで確認します。どちらか一方だけを見ると、「灰はあるが制限はどこまでか」「制限はあるが灰はどちらへ動くか」の片方が欠けます。</p>
 
-                <div style="margin-top: 32px; text-align: center;">
-                    <a href="https://www.majosystem.com/?lang=en" class="back-btn">🗺️ Open NOTAM MAP View</a>
-                </div>
+<h2>4. 運航判断での組み合わせ方</h2>
+<p>実務では、気象とNOTAMを別々に眺めるのではなく、同じ時刻・同じ場所で重ねて評価します。典型的な組み合わせの例を挙げます。</p>
+<ul>
+<li><strong>低視程・低シーリング × ILS使用停止：</strong>TAFで到着時刻に視程低下が予想され、同時に主要な精密進入装置の使用停止NOTAMが出ていれば、利用できる進入方式と最低気象条件が変わります。代替空港の設定や出発時刻の変更を検討する材料になります。</li>
+<li><strong>強風・横風 × 滑走路閉鎖：</strong>風向に対して有利な滑走路が工事で閉鎖されていれば、残りの滑走路の横風成分が制限を超える場合があります。METARの風だけでなく、TAFの変化とNOTAMの閉鎖時間帯を重ねて見ます。</li>
+<li><strong>降雪・着氷 × 除雪・滑走路状態：</strong>降雪の予報に加え、滑走路状態や除雪作業に関するNOTAM・SNOWTAMを確認します。天気が回復しても、滑走路の状態が回復するまでには時間差があります。</li>
+<li><strong>雷電・SIGMET × 訓練・制限空域：</strong>悪天を避ける迂回経路が、訓練空域や一時制限空域と重なる場合があります。気象の迂回と空域制限を地図上で同時に確認することが有効です。</li>
+</ul>
+<p>手順としては、次の順序が基本になります。</p>
+<ol>
+<li>出発地・目的地・代替空港のMETARとTAFを確認し、到着・出発予定時刻の気象を把握する</li>
+<li>経路上のSIGMET（必要に応じてAIRMET）で、乱気流・着氷・雷電・火山灰などの空域の危険を確認する</li>
+<li>同じ飛行場・FIRのNOTAMを確認し、滑走路・灯火・航法施設・進入方式・空域制限の変更を洗い出す</li>
+<li>気象の悪化時刻とNOTAMの有効期間・時間帯が重なる箇所を特定し、代替空港・燃料・時刻変更の要否を判断する</li>
+<li>出発直前に最新のMETAR/SPECIとNOTAMを再確認する。どちらも短時間で更新され得る</li>
+</ol>
+<p>下のボタンからは、RJTT（羽田）のNOTAMをキーワード「MET」で絞り込んだ地図を開けます。気象関連の語を含むNOTAMの探し方の例として使えますが、METARそのものが表示されるわけではありません。キーワードを外したり、ILSやRWYなどに変えたりして、施設側の情報を確認してください。</p>
+<div class="cta-box">
+<div style="font-weight: bold; color: #fff;">RJTTのNOTAMを地図で確認する</div>
+<p style="font-size: 13px; margin: 8px 0;">RJTT（羽田）のNOTAMを「MET」キーワードで絞り込んだ状態で開きます。</p>
+<a href="https://www.majosystem.com/?icao=RJTT&amp;keyword=MET&amp;filter=1" class="cta-btn">絞り込み済みの地図を開く</a>
+</div>
+<h2>5. よくある誤解と注意点</h2>
+<div class="note-box">
+<strong>このツールの限界について：</strong>NOTAM MAP Viewは公開されているNOTAM情報を地図表示する学習・状況把握用のツールです。METAR・TAF・SIGMETの表示機能はなく、気象の実況・予報を代替するものではありません。運航判断には、気象庁や各国の航空気象機関、各国の航空情報機関が発行する公式情報を必ず使用してください。
+</div>
+<p>よくある誤解の一つは、「NOTAMを見れば天気も分かる」というものです。NOTAMに気象関連の語が含まれることはありますが、風・視程・雲の実況と予報はMETAR・TAF・SIGMETの担当です。逆に、「TAFが良好だから目的地は問題ない」とも言えません。滑走路閉鎖や進入装置の停止はTAFには現れません。もう一つは時刻の取り違えです。METAR・TAF・NOTAMはいずれもUTCが基本で、日本時間への換算を誤ると、変化群や有効期間の重なりを見誤ります。</p>
 
-                <div class="all-columns-box">
-                    <h3>📖 All 13 Aviation &amp; NOTAM Guides</h3>
-                    <ul class="column-grid">
-                        <li><a href="https://www.majosystem.com/article-notam.html?lang=en">📖 [Guide] NOTAM Basics &amp; How to Read</a></li>
-                        <li><a href="https://www.majosystem.com/article-icao.html?lang=en">📖 [Guide] What is an ICAO Code?</a></li>
-                        <li><a href="https://www.majosystem.com/article-swim.html?lang=en">📖 [Guide] Evolution of Japan Aeronautical Info: AIS Japan to SWIM</a></li>
-                        <li><a href="https://www.majosystem.com/article-fir.html?lang=en">📖 [Guide] What is a FIR? Understanding Flight Information Regions</a></li>
-                        <li><a href="https://www.majosystem.com/article-drone.html?lang=en">📖 [Guide] Drone Law Updates (1000m Yellow Zone) &amp; NOTAM Terminology</a></li>
-                        <li><a href="https://www.majosystem.com/article-military.html?lang=en">📖 [Guide] Civil vs. Military NOTAMs</a></li>
-                        <li><a href="https://www.majosystem.com/article-weather.html?lang=en" class="current-article">📖 [Guide] METAR/TAF vs NOTAMs (Current)</a></li>
-                        <li><a href="https://www.majosystem.com/article-faa.html?lang=en">📖 [Guide] FAA vs ICAO NOTAMs</a></li>
-                        <li><a href="https://www.majosystem.com/article-qcode.html?lang=en">📖 [Guide] What is a NOTAM Q-Code? Decoding the 5-Letter Code</a></li>
-                        <li><a href="https://www.majosystem.com/article-tfr.html?lang=en">📖 [Guide] What is a TFR (Temporary Flight Restriction)?</a></li>
-                        <li><a href="https://www.majosystem.com/article-airspace.html?lang=en">📖 [Guide] NOTAM Altitudes (FL, AMSL, AGL) &amp; Airspace Classes A–G</a></li>
-                        <li><a href="https://www.majosystem.com/article-gps-jamming.html?lang=en">📖 [Guide] Reading GNSS/GPS Jamming &amp; Spoofing NOTAMs</a></li>
-                        <li><a href="https://www.majosystem.com/article-snowtam.html?lang=en">📖 [Guide] What is a SNOWTAM? Runway Condition Codes (RWYCC)</a></li>
-                    </ul>
-                </div>
-            </div>
-        </article>
-    </div>
+<h2>6. よくある質問</h2>
+<h3>Q. METARとTAFはどちらを優先して見ればよいですか？</h3>
+<p>役割が違うため優先順位ではなく使い分けです。今の状態はMETAR（とSPECI）、到着時刻の見通しはTAFで確認します。TAFの予報と実際のMETARが食い違う場合は、実況の推移を重視して判断を更新してください。</p>
+<h3>Q. NOTAMに天気が書かれていることはありますか？</h3>
+<p>火山灰、滑走路の雪氷、強風による施設被害など、気象がきっかけの制限・状態がNOTAMやSNOWTAMで通知されることはあります。ただし風向風速や視程の実況・予報そのものは気象情報で確認するのが原則です。</p>
+<h3>Q. SIGMETとNOTAMの両方が出ている場合、どちらに従えばよいですか？</h3>
+<p>両方です。SIGMETは危険な気象現象の範囲と推移、NOTAMは空域制限や施設状態を示します。制限空域に入らないことと、危険な気象を避けることは別の判断として両立させる必要があります。</p>
+<h3>Q. 日本でもAIRMETは出ていますか？</h3>
+<p>日本では福岡FIRを対象とするSIGMETが空域気象情報の中心です。AIRMETの形や運用は国によって異なり、米国ではG-AIRMETへの移行が進んでいます。飛行する地域の公式情報を確認してください。</p>
+<h3>Q. BKN008の「008」は海抜800フィートですか？</h3>
+<p>いいえ。METARの雲底高度は飛行場標高からの高さで、100フィート単位です。BKN008は飛行場から800フィートの高さに雲量5〜7/8の層があることを示します。</p>
+<h3>Q. キーワード「MET」で絞り込むと何が見つかりますか？</h3>
+<p>本文にMETを含むNOTAMが対象になります。気象観測施設や気象関連の制限に触れるNOTAMを探す入口にはなりますが、METAR電文そのものではありません。ILS、RWY、CLSDなど目的に合わせてキーワードを変えてください。</p>
 
-    <div class="footer">
-        <div class="footer-links">
-            <a href="https://www.majosystem.com/" id="footer-home">🗺️ NOTAM MAP View (トップ)</a>
-            <a href="https://www.majosystem.com/about.html" id="footer-about">ℹ️ About &amp; Guide (概要・使い方)</a>
-            <a href="https://www.majosystem.com/privacy.html" id="footer-privacy">🛡️ Privacy Policy (プライバシーポリシー)</a>
-            <a href="https://www.majosystem.com/contact.html" id="footer-contact">✉️ Contact Us (お問い合わせ)</a>
-        </div>
-        <div>&copy; 2026 NOTAM MAP View. All rights reserved.</div>
-    </div>
+<h2>出典・参考情報</h2>
+<ul>
+<li><a href="https://www.jma.go.jp/jma/kishou/books/jma-guidebook/chapter6.pdf" target="_blank" rel="noopener">気象庁：航空気象業務の概要（気象庁業務案内）</a>（METAR・SPECI・TAF・SIGMETの種類と役割）</li>
+<li><a href="https://www.jma-net.go.jp/chubu-airport/ymyx/product.html" target="_blank" rel="noopener">気象庁 中部航空地方気象台：航空気象情報</a>（METAR・TAFの内容、発表時刻と有効期間）</li>
+<li><a href="https://www.faa.gov/air_traffic/publications/atpubs/aip_html/chap7_section_1.html" target="_blank" rel="noopener">FAA：Aeronautical Information Publication, Chapter 7 Meteorology</a>（米国のMETAR・TAF・SIGMET・AIRMETの概要）</li>
+</ul>
 
-    <!-- 🌟 共通ナビゲーション＆全コラム一覧モーダル -->
-    <div id="menu-modal" class="overlay">
-        <div class="modal-content">
-            <div class="modal-header" id="menu-header-title">共通ナビゲーション / 全13コラム一覧</div>
-            <div class="modal-body">
-                <a href="https://www.majosystem.com/" class="nav-link" id="menu-home">🗺️ NOTAM MAP View トップページ (Map Home)</a>
-                <a href="https://www.majosystem.com/about.html" class="nav-link" id="menu-about">ℹ️ About &amp; Guide (概要・使い方)</a>
-                <a href="https://www.majosystem.com/privacy.html" class="nav-link" id="menu-privacy">🛡️ Privacy Policy (プライバシーポリシー)</a>
-                <a href="https://www.majosystem.com/contact.html" class="nav-link" id="menu-contact">✉️ Contact Us (お問い合わせ)</a>
-                <hr style="border: 0; border-top: 1px solid #444; margin: 4px 0; width: 100%;">
-                <a href="https://www.majosystem.com/article-notam.html" class="nav-link" id="menu-notam">📖 【コラム】初心者向け NOTAMの基礎知識と読み方</a>
-                <a href="https://www.majosystem.com/article-icao.html" class="nav-link" id="menu-icao">📖 【コラム】ICAOコードとは？空港を識別する4文字の秘密</a>
-                <a href="https://www.majosystem.com/article-swim.html" class="nav-link" id="menu-swim">📖 【コラム】AIS JapanからSWIMへ！日本の航空情報システムの進化</a>
-                <a href="https://www.majosystem.com/article-fir.html" class="nav-link" id="menu-fir">📖 【コラム】FIR（飛行情報区）とは？空の境界線と広域NOTAMの読み解き方</a>
-                <a href="https://www.majosystem.com/article-drone.html" class="nav-link" id="menu-drone">📖 【コラム】ドローンの法律改正（イエローゾーン1000m）とNOTAM表記</a>
-                <a href="https://www.majosystem.com/article-military.html" class="nav-link" id="menu-military">📖 【コラム】民間と軍事で違う？特殊なNOTAMと空域制限</a>
-                <a href="https://www.majosystem.com/article-weather.html" class="nav-link" id="menu-weather">📖 【コラム】METAR・TAF（気象）とNOTAMの違いと組み合わせ方</a>
-                <a href="https://www.majosystem.com/article-faa.html" class="nav-link" id="menu-faa">📖 【コラム】海外のNOTAMはどう違う？FAAフォーマットの落とし穴</a>
-                <a href="https://www.majosystem.com/article-qcode.html" class="nav-link" id="menu-qcode">📖 【コラム】Qコード（Q-Code）とは？NOTAMの5文字の暗号を解読する方法</a>
-                <a href="https://www.majosystem.com/article-tfr.html" class="nav-link" id="menu-tfr">📖 【コラム】TFR（一時飛行制限空域）とは？VIP移動やイベント時の空域規制</a>
-                <a href="https://www.majosystem.com/article-airspace.html" class="nav-link" id="menu-airspace">📖 【コラム】NOTAMの高度表記（FL・AMSL・AGL）と空域クラス（Class A〜G）</a>
-                <a href="https://www.majosystem.com/article-gps-jamming.html" class="nav-link" id="menu-gps-jamming">📖 【コラム】GNSS・GPS妨害（ジャミング・スプーフィング）NOTAMの読み方</a>
-                <a href="https://www.majosystem.com/article-snowtam.html" class="nav-link" id="menu-snowtam">📖 【コラム】SNOWTAM（スノーナム）とは？冬季の滑走路状態（RWYCC・GRF）</a>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="modal-btn" id="menu-close-btn" onclick="closeMenuModal()">閉じる</button>
-            </div>
-        </div>
-    </div>
+<div class="related-box">
+<h2>関連記事</h2>
+<ul class="column-grid">
+<li><a href="https://www.majosystem.com/article-notam.html">📖 初心者向け NOTAMの基礎知識と読み方</a></li>
+<li><a href="https://www.majosystem.com/article-snowtam.html">📖 SNOWTAM（スノーナム）とは？冬季の滑走路状態（RWYCC・GRF）</a></li>
+<li><a href="https://www.majosystem.com/article-airspace.html">📖 NOTAMの高度表記（FL・AMSL・AGL）と空域クラス（Class A〜G）</a></li>
+<li><a href="https://www.majosystem.com/article-gps-jamming.html">📖 GNSS・GPS妨害（ジャミング・スプーフィング）NOTAMの読み方</a></li>
+</ul>
+</div>
+</article>
+</div>
 
-    <script>
-        function openMenuModal() { document.getElementById('menu-modal').style.display = 'flex'; }
-        function closeMenuModal() { document.getElementById('menu-modal').style.display = 'none'; }
-
-        function applyNavLanguage(isJa) {
-            document.getElementById('header-brand-link').href = isJa ? 'https://www.majosystem.com/' : 'https://www.majosystem.com/?lang=en';
-            document.getElementById('top-nav-home').innerText = isJa ? '🗺️ マップ (Home)' : '🗺️ Map Home';
-            document.getElementById('top-nav-home').href = isJa ? 'https://www.majosystem.com/' : 'https://www.majosystem.com/?lang=en';
-            document.getElementById('top-nav-about').innerText = isJa ? 'ℹ️ 概要・使い方' : 'ℹ️ About & Guide';
-            document.getElementById('top-nav-about').href = isJa ? 'https://www.majosystem.com/about.html' : 'https://www.majosystem.com/about.html?lang=en';
-            document.getElementById('top-nav-columns').innerText = isJa ? '📖 全13コラム一覧 ▾' : '📖 All 13 Guides ▾';
-            document.getElementById('top-nav-privacy').innerText = isJa ? '🛡️ プライバシーポリシー' : '🛡️ Privacy Policy';
-            document.getElementById('top-nav-privacy').href = isJa ? 'https://www.majosystem.com/privacy.html' : 'https://www.majosystem.com/privacy.html?lang=en';
-            document.getElementById('top-nav-contact').innerText = isJa ? '✉️ お問い合わせ' : '✉️ Contact';
-            document.getElementById('top-nav-contact').href = isJa ? 'https://www.majosystem.com/contact.html' : 'https://www.majosystem.com/contact.html?lang=en';
-            document.getElementById('menu-btn-el').innerText = isJa ? 'Menu / コラム' : 'Menu / Guides';
-
-            document.getElementById('footer-home').innerText = isJa ? '🗺️ NOTAM MAP View (トップ)' : '🗺️ NOTAM MAP View (Map Home)';
-            document.getElementById('footer-home').href = isJa ? 'https://www.majosystem.com/' : 'https://www.majosystem.com/?lang=en';
-            document.getElementById('footer-about').innerText = isJa ? 'ℹ️ About & Guide (概要・使い方)' : 'ℹ️ About & Guide';
-            document.getElementById('footer-about').href = isJa ? 'https://www.majosystem.com/about.html' : 'https://www.majosystem.com/about.html?lang=en';
-            document.getElementById('footer-privacy').innerText = isJa ? '🛡️ Privacy Policy (プライバシーポリシー)' : '🛡️ Privacy Policy';
-            document.getElementById('footer-privacy').href = isJa ? 'https://www.majosystem.com/privacy.html' : 'https://www.majosystem.com/privacy.html?lang=en';
-            document.getElementById('footer-contact').innerText = isJa ? '✉️ Contact Us (お問い合わせ)' : '✉️ Contact Us';
-            document.getElementById('footer-contact').href = isJa ? 'https://www.majosystem.com/contact.html' : 'https://www.majosystem.com/contact.html?lang=en';
-
-            document.getElementById('menu-header-title').innerText = isJa ? '共通ナビゲーション / 全13コラム一覧' : 'Navigation & All 13 Aviation Guides';
-            document.getElementById('menu-close-btn').innerText = isJa ? '閉じる' : 'Close';
-            document.getElementById('menu-home').innerHTML = isJa ? '🗺️ NOTAM MAP View トップページ (Map Home)' : '🗺️ NOTAM MAP View Map Home';
-            document.getElementById('menu-home').href = isJa ? 'https://www.majosystem.com/' : 'https://www.majosystem.com/?lang=en';
-            document.getElementById('menu-about').innerHTML = isJa ? 'ℹ️ About &amp; Guide (概要・使い方)' : 'ℹ️ About &amp; Guide';
-            document.getElementById('menu-about').href = isJa ? 'https://www.majosystem.com/about.html' : 'https://www.majosystem.com/about.html?lang=en';
-            document.getElementById('menu-privacy').innerHTML = isJa ? '🛡️ Privacy Policy (プライバシーポリシー)' : '🛡️ Privacy Policy';
-            document.getElementById('menu-privacy').href = isJa ? 'https://www.majosystem.com/privacy.html' : 'https://www.majosystem.com/privacy.html?lang=en';
-            document.getElementById('menu-contact').innerHTML = isJa ? '✉️ Contact Us (お問い合わせ)' : '✉️ Contact Us';
-            document.getElementById('menu-contact').href = isJa ? 'https://www.majosystem.com/contact.html' : 'https://www.majosystem.com/contact.html?lang=en';
-
-            const suffix = isJa ? '' : '?lang=en';
-            document.getElementById('menu-notam').innerHTML = isJa ? '📖 【コラム】初心者向け NOTAMの基礎知識と読み方' : '📖 [Guide] NOTAM Basics &amp; How to Read';
-            document.getElementById('menu-notam').href = 'https://www.majosystem.com/article-notam.html' + suffix;
-            document.getElementById('menu-icao').innerHTML = isJa ? '📖 【コラム】ICAOコードとは？空港を識別する4文字の秘密' : '📖 [Guide] What is an ICAO Code?';
-            document.getElementById('menu-icao').href = 'https://www.majosystem.com/article-icao.html' + suffix;
-            document.getElementById('menu-swim').innerHTML = isJa ? '📖 【コラム】AIS JapanからSWIMへ！日本の航空情報システムの進化' : '📖 [Guide] Evolution of Japan Aeronautical Info: AIS Japan to SWIM';
-            document.getElementById('menu-swim').href = 'https://www.majosystem.com/article-swim.html' + suffix;
-            document.getElementById('menu-fir').innerHTML = isJa ? '📖 【コラム】FIR（飛行情報区）とは？空の境界線と広域NOTAMの読み解き方' : '📖 [Guide] What is a FIR? Understanding Flight Information Regions';
-            document.getElementById('menu-fir').href = 'https://www.majosystem.com/article-fir.html' + suffix;
-            document.getElementById('menu-drone').innerHTML = isJa ? '📖 【コラム】ドローンの法律改正（イエローゾーン1000m）とNOTAM表記' : '📖 [Guide] Drone Law Updates (1000m Yellow Zone) &amp; NOTAM Terminology';
-            document.getElementById('menu-drone').href = 'https://www.majosystem.com/article-drone.html' + suffix;
-            document.getElementById('menu-military').innerHTML = isJa ? '📖 【コラム】民間と軍事で違う？特殊なNOTAMと空域制限' : '📖 [Guide] Civil vs. Military NOTAMs';
-            document.getElementById('menu-military').href = 'https://www.majosystem.com/article-military.html' + suffix;
-            document.getElementById('menu-weather').innerHTML = isJa ? '📖 【コラム】METAR・TAF（気象）とNOTAMの違いと組み合わせ方' : '📖 [Guide] METAR/TAF vs NOTAMs';
-            document.getElementById('menu-weather').href = 'https://www.majosystem.com/article-weather.html' + suffix;
-            document.getElementById('menu-faa').innerHTML = isJa ? '📖 【コラム】海外のNOTAMはどう違う？FAAフォーマットの落とし穴' : '📖 [Guide] FAA vs ICAO NOTAMs';
-            document.getElementById('menu-faa').href = 'https://www.majosystem.com/article-faa.html' + suffix;
-            document.getElementById('menu-qcode').innerHTML = isJa ? '📖 【コラム】Qコード（Q-Code）とは？NOTAMの5文字の暗号を解読する方法' : '📖 [Guide] What is a NOTAM Q-Code? Decoding the 5-Letter Code';
-            document.getElementById('menu-qcode').href = 'https://www.majosystem.com/article-qcode.html' + suffix;
-            document.getElementById('menu-tfr').innerHTML = isJa ? '📖 【コラム】TFR（一時飛行制限空域）とは？VIP移動やイベント時の空域規制' : '📖 [Guide] What is a TFR (Temporary Flight Restriction)?';
-            document.getElementById('menu-tfr').href = 'https://www.majosystem.com/article-tfr.html' + suffix;
-            document.getElementById('menu-airspace').innerHTML = isJa ? '📖 【コラム】NOTAMの高度表記（FL・AMSL・AGL）と空域クラス（Class A〜G）' : '📖 [Guide] NOTAM Altitudes (FL, AMSL, AGL) &amp; Airspace Classes A–G';
-            document.getElementById('menu-airspace').href = 'https://www.majosystem.com/article-airspace.html' + suffix;
-            document.getElementById('menu-gps-jamming').innerHTML = isJa ? '📖 【コラム】GNSS・GPS妨害（ジャミング・スプーフィング）NOTAMの読み方' : '📖 [Guide] Reading GNSS/GPS Jamming &amp; Spoofing NOTAMs';
-            document.getElementById('menu-gps-jamming').href = 'https://www.majosystem.com/article-gps-jamming.html' + suffix;
-            document.getElementById('menu-snowtam').innerHTML = isJa ? '📖 【コラム】SNOWTAM（スノーナム）とは？冬季の滑走路状態（RWYCC・GRF）' : '📖 [Guide] What is a SNOWTAM? Runway Condition Codes (RWYCC)';
-            document.getElementById('menu-snowtam').href = 'https://www.majosystem.com/article-snowtam.html' + suffix;
-        }
-
-        function switchLang(lang) {
-            const isJa = (lang === 'ja');
-            if (isJa) {
-                document.getElementById('content-ja').style.display = 'block';
-                document.getElementById('content-en').style.display = 'none';
-                document.getElementById('btn-ja').classList.add('active');
-                document.getElementById('btn-en').classList.remove('active');
-                document.title = "航空気象（METAR/TAF）とNOTAMの違い | NOTAM MAP View";
-                document.documentElement.lang = "ja";
-            } else {
-                document.getElementById('content-ja').style.display = 'none';
-                document.getElementById('content-en').style.display = 'block';
-                document.getElementById('btn-en').classList.add('active');
-                document.getElementById('btn-ja').classList.remove('active');
-                document.title = "Aviation Weather vs. NOTAMs | NOTAM MAP View";
-                document.documentElement.lang = "en";
-            }
-            applyNavLanguage(isJa);
-        }
-        
-        window.onload = function() {
-            const params = new URLSearchParams(window.location.search);
-            const langParam = (params.get('lang') || '').toLowerCase();
-            if (langParam === 'en') {
-                switchLang('en');
-            } else if (langParam === 'ja') {
-                switchLang('ja');
-            } else {
-                const userLang = (navigator.language || navigator.userLanguage || '').toLowerCase();
-                switchLang(userLang.startsWith('ja') ? 'ja' : 'en');
-            }
-        };
-    </script>
+<footer>
+<div class="footer-links">
+<a href="https://www.majosystem.com/">🗺️ NOTAM MAP View（トップ）</a>
+<a href="https://www.majosystem.com/about.html">ℹ️ 概要・使い方</a>
+<a href="https://www.majosystem.com/privacy.html">🛡️ プライバシーポリシー</a>
+<a href="https://www.majosystem.com/contact.html">✉️ お問い合わせ</a>
+</div>
+<div>&copy; 2026 NOTAM MAP View. All rights reserved.</div>
+</footer>
 </body>
 </html>

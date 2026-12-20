@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAA vs EASA vs JCAB and Regional NOTAM Formats: Reading FDC NOTAMs｜NOTAM MAP View</title>
+<meta name="description" content="How the FAA, EASA, and JCAB divide responsibilities, with a comparison table. Explains ICAO-format NOTAMs versus the US domestic format and FDC NOTAMs, and how to find US NOTAMs officially.">
+<link rel="canonical" href="https://www.majosystem.com/en/article-faa.html">
+<link rel="alternate" hreflang="ja" href="https://www.majosystem.com/article-faa.html">
+<link rel="alternate" hreflang="en" href="https://www.majosystem.com/en/article-faa.html">
+<link rel="alternate" hreflang="x-default" href="https://www.majosystem.com/article-faa.html">
+<link rel="icon" href="/icon.png" type="image/png" sizes="any">
+<link rel="apple-touch-icon" href="/icon.png">
+<meta property="og:title" content="FAA vs EASA vs JCAB and Regional NOTAM Formats: Reading FDC NOTAMs">
+<meta property="og:description" content="A comparison table and a sample FDC NOTAM explain the major aviation authorities and regional NOTAM format differences.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.majosystem.com/en/article-faa.html">
+<meta property="og:image" content="https://www.majosystem.com/icon.png">
+<meta property="og:locale" content="en_US">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9711360644462159" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "FAA vs EASA vs JCAB and Regional NOTAM Formats: Reading FDC NOTAMs",
+ "description": "How the FAA, EASA, and JCAB divide responsibilities, with a comparison table. Explains ICAO-format NOTAMs versus the US domestic format and FDC NOTAMs, and how to find US NOTAMs officially.",
+ "author": {
+  "@type": "Person",
+  "name": "Majo"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "majosystem",
+  "url": "https://www.majosystem.com/"
+ },
+ "datePublished": "2026-12-10",
+ "dateModified": "2026-12-20",
+ "image": "https://www.majosystem.com/icon.png",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://www.majosystem.com/en/article-faa.html"
+}
+</script>
+<style>
+:root { --bg-color: #121212; --surface-color: #1e1e1e; --surface-variant: #2a2a2a; --primary-color: #d0bcff; --primary-dark: #381e72; --text-main: #ffffff; --text-sub: #cccccc; --orange-accent: #ff9800;}
+body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--bg-color); color: var(--text-main); line-height: 1.8;}
+header { background-color: var(--surface-color); padding: 10px 16px; border-bottom: 1px solid #333; display: flex; justify-content: space-between; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 1000;}
+.brand-link { display: flex; align-items: center; gap: 8px; color: var(--primary-color); text-decoration: none; font-weight: bold; font-size: 16px; flex-shrink: 0;}
+.brand-link img { width: 28px; height: 28px; border-radius: 6px;}
+.header-right { display: flex; align-items: center; gap: 8px;}
+.top-common-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap;}
+.top-common-nav a { color: #aaaaaa; text-decoration: none; font-size: 12px; font-weight: bold; padding: 6px 10px; border-radius: 6px; white-space: nowrap;}
+.top-common-nav a:hover { color: var(--primary-color); background-color: var(--surface-variant);}
+.lang-link { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 12px; border: 1px solid #444; border-radius: 16px; background-color: var(--surface-variant); color: var(--text-main); font-size: 13px; font-weight: bold; text-decoration: none; white-space: nowrap; flex-shrink: 0;}
+.lang-link:hover { border-color: var(--primary-color); color: var(--primary-color);}
+@media (max-width: 820px) {.top-common-nav { display: none;}}
+.container { max-width: 820px; margin: 28px auto; padding: 0 20px 60px;}
+.article-card { background-color: var(--surface-color); border: 1px solid #333; border-radius: 12px; padding: 28px;}
+@media (max-width: 560px) {.article-card { padding: 20px 16px;}}
+h1 { color: var(--primary-color); font-size: 24px; margin-top: 0; border-bottom: 2px solid #333; padding-bottom: 12px;}
+h2 { color: #ffffff; font-size: 18px; margin-top: 32px; border-left: 4px solid var(--orange-accent); padding-left: 10px;}
+h3 { color: var(--primary-color); font-size: 15px; margin-top: 22px;}
+p { color: var(--text-sub); margin-bottom: 16px;}
+ul, ol { color: var(--text-sub); padding-left: 22px; margin-bottom: 18px;}
+li { margin-bottom: 8px;}
+a { color: var(--primary-color);}
+.article-meta { color: #999; font-size: 13px; margin-bottom: 20px;}
+.table-wrap { overflow-x: auto; margin: 16px 0 20px;}
+table { border-collapse: collapse; width: 100%; font-size: 14px;}
+th, td { border: 1px solid #444; padding: 8px 10px; text-align: left; vertical-align: top;}
+th { background-color: var(--surface-variant); color: var(--primary-color); white-space: nowrap;}
+td { color: var(--text-sub);}
+.code-box { background-color: #161616; border: 1px solid #444; border-radius: 8px; padding: 14px; font-family: monospace; font-size: 13px; color: #ff9800; margin: 16px 0; overflow-x: auto; white-space: pre-wrap; word-break: break-all;}
+.note-box { background-color: #231d33; border: 1px solid var(--primary-color); border-radius: 8px; padding: 14px 16px; margin: 16px 0; font-size: 14px; color: var(--text-sub);}
+.cta-box { background-color: var(--surface-variant); border: 1px solid var(--primary-color); border-radius: 10px; padding: 20px; margin-top: 32px; text-align: center;}
+.cta-btn { display: inline-block; background-color: var(--primary-color); color: var(--primary-dark); padding: 12px 24px; border-radius: 24px; text-decoration: none; font-weight: bold; margin-top: 10px;}
+.related-box { margin-top: 36px; padding-top: 24px; border-top: 1px solid #333;}
+.related-box h2 { border-left: none; padding-left: 0; margin-top: 0; font-size: 16px; color: var(--primary-color);}
+.column-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr; gap: 8px;}
+.column-grid a { display: block; padding: 10px 14px; background-color: #161616; border: 1px solid #333; border-radius: 8px; color: var(--orange-accent); text-decoration: none; font-size: 13px; font-weight: bold;}
+.column-grid a:hover { background-color: var(--surface-variant); border-color: var(--primary-color);}
+footer { background-color: var(--surface-color); border-top: 1px solid #333; padding: 24px 20px; text-align: center; font-size: 13px; color: #888;}
+.footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-bottom: 12px;}
+.footer-links a { color: var(--text-sub); text-decoration: none; font-weight: bold;}
+.footer-links a:hover { color: var(--primary-color);}
+</style>
+</head>
+<body>
+<header>
+<a href="https://www.majosystem.com/en/" class="brand-link">
+<img src="/icon.png" alt="NOTAM MAP View">
+<span>NOTAM MAP View</span>
+</a>
+<div class="header-right">
+<nav class="top-common-nav" aria-label="Main navigation">
+<a href="https://www.majosystem.com/en/">🗺️ Map</a>
+<a href="https://www.majosystem.com/en/about.html">ℹ️ About &amp; Guide</a>
+<a href="https://www.majosystem.com/en/privacy.html">🛡️ Privacy Policy</a>
+<a href="https://www.majosystem.com/en/contact.html">✉️ Contact</a>
+</nav>
+<a class="lang-link" href="https://www.majosystem.com/article-faa.html" hreflang="ja" lang="ja">日本語</a>
+</div>
+</header>
+
+<div class="container">
+<article class="article-card">
+<h1>FAA vs EASA vs JCAB and Regional NOTAM Formats: Reading FDC NOTAMs</h1>
+<p class="article-meta">By Majo ／ Published: December 10, 2026 ／ Updated: December 20, 2026</p>
+
+<p>World aviation runs on two layers. ICAO, the International Civil Aviation Organization, sets the global framework of standards, and national or regional authorities regulate and oversee aviation under their own law. In the United States that authority is the FAA, the Federal Aviation Administration. In Europe it is EASA, the European Union Aviation Safety Agency, working alongside the national aviation authorities of the member states. In Japan it is the JCAB, the Civil Aviation Bureau of the Ministry of Land, Infrastructure, Transport and Tourism. This guide compares the three, explains regional differences in NOTAM formats — including the distinctly American FDC NOTAM and domestic format — and shows how to find US NOTAMs through official channels. For the basic NOTAM structure, see <a href="https://www.majosystem.com/en/article-notam.html">NOTAM Basics and How to Read Them</a>.</p>
+
+<h2>1. ICAO Standards and National Implementation</h2>
+<p>ICAO develops Standards and Recommended Practices (SARPs) under the Chicago Convention. Nineteen annexes form the common foundation: Annex 3 for meteorological services, Annex 11 for air traffic services, Annex 15 for aeronautical information services, and so on. ICAO itself, however, does not enforce law in any state's airspace and does not directly supervise airlines or pilots. Contracting states implement the standards through their own legislation and oversight. Where a state maintains a national rule that differs from a standard, it notifies the difference and publishes it, typically through its AIP, the Aeronautical Information Publication.</p>
+<p>The practical consequence is that “the rules are the same everywhere” is only half true. A common skeleton carries regional practice: how airspace classes are applied, details of radiotelephony and instrument approach procedures, and the categories into which NOTAMs are divided. International operations therefore require both layers: understand the ICAO framework, then confirm the AIP and NOTAMs of every region you will fly in. The NOTAM system is a clear example of this duality, because the international ICAO format coexists with national formats that never leave domestic distribution.</p>
+
+<h2>2. Comparing the FAA, EASA, and JCAB</h2>
+<div class="table-wrap">
+<table>
+<tr><th>Aspect</th><th>FAA (United States)</th><th>EASA (Europe)</th><th>JCAB (Japan)</th></tr>
+<tr><td>Status</td><td>An agency of the US Department of Transportation, regulating and overseeing US civil aviation</td><td>An agency of the European Union, at the centre of European aviation safety regulation</td><td>An internal bureau of Japan's Ministry of Land, Infrastructure, Transport and Tourism</td></tr>
+<tr><td>Main tasks</td><td>Certification and oversight of aircraft, pilots, and operators; airspace management and operation of air traffic control; support for airport development</td><td>Drafting rules, type certification of aircraft and products, approval and oversight of organisations, standardisation inspections of national authorities</td><td>Oversight of air carriers, licensing of aviation personnel, airworthiness certification, designation of airspace and flight procedures, provision of air traffic control</td></tr>
+<tr><td>Air traffic control</td><td>The FAA itself operates ATC</td><td>EASA does not provide ATC; national air navigation service providers do</td><td>JCAB's air traffic services organisations provide ATC</td></tr>
+<tr><td>Relation to national or local bodies</td><td>A single federal authority</td><td>National aviation authorities carry out much of the operational work, such as pilot licensing and individual aircraft certification, under common EU rules</td><td>Regional civil aviation bureaus in Tokyo and Osaka and airport offices handle regional work</td></tr>
+<tr><td>Relation to NOTAMs</td><td>Operates the US NOTAM system, distributing domestic, FDC, international, and military categories</td><td>EASA does not issue NOTAMs; national aeronautical information services do</td><td>Japanese aeronautical information, including AIP and NOTAMs, is provided through JCAB systems, with integration into SWIM under way</td></tr>
+</table>
+</div>
+<p>Two common misconceptions are worth correcting. First, EASA does not “govern all EU member states in one block” and does not run air traffic control. By its own description, EASA proposes and formulates rules, certifies aircraft, parts, and equipment, and approves and oversees organisations, while national authorities continue to carry out many operational tasks such as licensing pilots and certifying individual aircraft. ATC is provided by national air navigation service providers, not by EASA. Second, the JCAB does not manage every airport in Japan. Airport ownership and management vary by airport; the bureau is responsible for aviation policy, oversight of operators and personnel, airspace designation, and air traffic services.</p>
+<p>The FAA has a distinctive dual character: it is both the safety regulator and the operator of the air traffic control system. Because it issues type certificates for major US manufacturers, its standards and practices influence aviation worldwide. That influence should not be confused with global rule-making, however. International standards are agreed through ICAO and implemented by states; the FAA is one influential implementer among them, and its domestic peculiarities — including its NOTAM categories — are exactly what visiting operators must learn.</p>
+
+<h2>3. Regional Differences in NOTAM Formats</h2>
+<p>Internationally exchanged NOTAMs follow the ICAO format: a Q-line summarising the subject, condition, traffic, scope, vertical limits, and a centre coordinate with radius, followed by Items A to G, from the affected aerodrome or FIR to the upper limit. Japanese and European NOTAMs can generally be read in this form, and the Q-code allows machine filtering by subject and condition.</p>
+<p>The United States additionally uses a domestic format. The FAA's Aeronautical Information Manual classifies NOTAM information as domestic NOTAMs (NOTAM (D)), Flight Data Center (FDC) NOTAMs, international NOTAMs, and military NOTAMs. In the domestic format there is no Q-line and no Items A to G. Instead, a location identifier and a keyword introduce a single running text that ends with the effective period. A runway closure, for example, appears under the airport identifier with a keyword such as RWY, followed by the condition and the times. For readers trained on the ICAO format, the absence of item boundaries means the whole text must be read carefully; nothing can be skimmed by item letter.</p>
+<div class="table-wrap">
+<table>
+<tr><th>Category</th><th>Format</th><th>Typical content</th><th>Search caution</th></tr>
+<tr><td>International NOTAM (ICAO format)</td><td>Q-line plus Items A–G; Q-codes support filtering</td><td>Changes at aerodromes, in airspace, and to facilities affecting international operations</td><td>Search by FIR as well as aerodrome; wide-area warnings are addressed to the FIR</td></tr>
+<tr><td>Domestic NOTAM (D)</td><td>Location identifier, keyword, running text, effective period</td><td>Runway, taxiway, lighting, and navigation aid status</td><td>US airports also use three-letter domestic identifiers; know the ICAO equivalent (K plus three letters)</td></tr>
+<tr><td>FDC NOTAM</td><td>Identified by “FDC” and a number; often long regulatory text</td><td>Temporary changes to instrument procedures and charts, flight restrictions including TFRs, airspace regulatory notices</td><td>Many are not addressed to a single airport. Check the dedicated TFR site as well</td></tr>
+<tr><td>Military NOTAM</td><td>Notices for military aerodromes and airspace</td><td>Status of military airfields and training areas</td><td>Check related civil information where operations may interact</td></tr>
+</table>
+</div>
+<h3>What an FDC NOTAM Is</h3>
+<p>FDC stands for Flight Data Center. FDC NOTAMs notify temporary changes to instrument flight procedures and aeronautical charts, flight restrictions, and other regulatory information of operational importance. Temporary flight restrictions (TFRs), including those for VIP movements, are issued as FDC NOTAMs. It is sometimes said that FDC NOTAMs “change federal law”; more precisely, they notify operators of temporary changes and restrictions that apply under existing regulations. A TFR, for instance, rests on rules such as 14 CFR Part 99, and the NOTAM defines where, when, and to whom the restriction applies.</p>
+<p>The following is a <strong>sample</strong> showing the FDC format. It is not a real NOTAM.</p>
+<div class="code-box">!FDC 6/0000 ZLA CA..AIRSPACE LOS ANGELES, CA..TEMPORARY FLIGHT
+RESTRICTIONS WI AN AREA DEFINED AS 10NM RADIUS OF
+340000N1180000W (EXAMPLE). SFC-3000FT MSL. AVOIDANCE ADVISED.
+2612201800-2612202200</div>
+<p>Read it in this order: the “!FDC” prefix and number identify the category; the ARTCC abbreviation (ZLA in this sample) shows the responsible centre; the area definition gives a centre coordinate and radius, or a list of boundary points; the altitude block appears in a form such as SFC-3000FT MSL; and the effective period in UTC closes the message. Because there is no machine-readable Q-line summary, the text must be read to the end. TFRs in particular often spell out exceptions and conditions — ATC authorisation, IFR flight plan requirements, discrete transponder codes, radio communication requirements — and judging by the headline alone is a reliable way to get it wrong.</p>
+<h3>Other Regional Differences</h3>
+<ul>
+<li><strong>Identifiers.</strong> Airports in the contiguous United States use three-letter domestic identifiers and four-letter ICAO codes formed by adding K. Air route traffic control centers are ZLA, ZNY, and so on domestically, and KZLA, KZNY as FIR designators.</li>
+<li><strong>Units.</strong> US domestic products use statute miles for visibility and inches of mercury for altimeter settings in some contexts. Altitudes in NOTAM text are generally in feet MSL.</li>
+<li><strong>Airspace classes.</strong> The United States has no Class F; it uses Classes A, B, C, D, E, and G. Japan also has no Class F, but maps its domestic categories — control areas, control zones, information zones, and special control airspace — onto Classes A to E and G in its own way. See our <a href="https://www.majosystem.com/en/article-airspace.html">guide to altitude references and airspace classes</a>.</li>
+<li><strong>Europe.</strong> NOTAMs are issued by each state's aeronautical information service in ICAO format. EASA rules frame operations and certification; EASA is not the issuing authority for individual NOTAMs.</li>
+</ul>
+
+<h2>4. How to Find US NOTAMs</h2>
+<p>The official US search is the FAA's NOTAM Search, which supports searching by location, free text, geographic radius, and flight path, and returns both domestic and international formats. TFRs can also be viewed with graphics and full detail on the FAA's TFR website. A sound procedure is as follows.</p>
+<ol>
+<li>Identify the destination and alternate airports by both ICAO code and domestic three-letter identifier, and note the ARTCCs along the route.</li>
+<li>Search NOTAM Search for both the airports and the ARTCCs, and review domestic NOTAM (D) and FDC NOTAMs. An airport-only search can miss airspace-wide FDC NOTAMs.</li>
+<li>Where a TFR may apply, check the FAA TFR site as well, and read the area, altitudes, times, and exception conditions in the full text.</li>
+<li>Confirm that effective times are in UTC and convert carefully to local time.</li>
+<li>Search again shortly before departure. TFRs and other restrictions can be issued or changed at short notice.</li>
+</ol>
+<p>The button below opens NOTAMs for KZLA, the Los Angeles ARTCC/FIR, on the map. Use it to see how NOTAMs over the US west coast look as areas on a map, and match the shapes against the text of each notice.</p>
+<div class="cta-box">
+<div style="font-weight: bold; color: #fff;">Check KZLA NOTAMs on the map</div>
+<p style="font-size: 13px; margin: 8px 0;">Opens NOTAMs for KZLA (Los Angeles) in the map view.</p>
+<a href="https://www.majosystem.com/en/?icao=KZLA" class="cta-btn">Open the map</a>
+</div>
+<div class="note-box">
+<strong>Limitations of this tool:</strong> NOTAM MAP View displays published NOTAM information on a map for study and situational awareness. Not every US domestic-format or FDC NOTAM is drawn in the same way. For operational decisions, always use FAA NOTAM Search and the official briefing services of the country concerned.
+</div>
+
+
+<h2>5. Reading a US Briefing Without Missing the Regional Traps</h2>
+<p>Operators arriving from ICAO-format regions usually stumble on the same handful of points, and it is worth naming them explicitly. The first is identifier confusion. A search for the four-letter ICAO code may return the international NOTAMs while the domestic NOTAM (D) file sits under the three-letter identifier, and an ARTCC restriction may sit under the three-letter centre designator rather than the four-letter FIR code. Searching both forms, for both the aerodromes and the centres, closes most of that gap. The second trap is the keyword. In the domestic format the keyword after the location identifier — RWY, TWY, NAV, COM, SVC, AIRSPACE, and similar — is the closest equivalent of a Q-code, and scanning keywords is the fastest way to triage a long list. But keywords are coarser than Q-codes, so triage must be followed by reading the full text of anything that could affect the flight.</p>
+<p>The third trap is time. Domestic and FDC NOTAMs state effective periods in UTC, often in a compact year-month-day-hour-minute string, and TFRs may add local-time equivalents in parentheses. Converting once, carefully, and writing the local window next to the UTC window prevents the classic error of arriving an hour inside a restriction that was believed to have ended. The fourth trap is assuming that a restriction addressed to an ARTCC is irrelevant because the destination airport has no NOTAMs. Airspace-wide FDC NOTAMs, security restrictions, and GPS interference testing notices are typically centre-level products. Finally, remember that chart and procedure changes notified by FDC NOTAM may not yet appear in the chart cycle you are carrying. The NOTAM is the amendment; flying the printed procedure without checking for an FDC amendment is precisely the failure mode the system exists to prevent. A short discipline — both identifier forms, keyword triage, full-text reading, explicit time conversion, centre-level search, and a final re-check before departure — covers nearly all of it.</p>
+<h2>6. Frequently Asked Questions</h2>
+<h3>Q. Does EASA issue European NOTAMs?</h3>
+<p>No. NOTAMs are issued by each state's aeronautical information service. EASA drafts rules, performs type certification, approves and oversees organisations, and standardises national authorities; it does not provide air traffic control either.</p>
+<h3>Q. How does an FDC NOTAM differ from an ordinary NOTAM?</h3>
+<p>It is the US category for regulatory and procedural information: temporary changes to instrument procedures and charts, and flight restrictions such as TFRs. With no ICAO Q-line, the full text must be read for the area, altitudes, times, and exceptions.</p>
+<h3>Q. Why do US airport codes have three letters?</h3>
+<p>The three-letter form is the domestic identifier; adding K gives the four-letter ICAO code for airports in the contiguous United States. ARTCCs similarly appear as ZLA domestically and KZLA as an FIR designator. Keep both forms in mind when searching.</p>
+<h3>Q. Does the JCAB manage all airports in Japan?</h3>
+<p>No. Airport ownership and management vary by airport. The JCAB is responsible for aviation policy, oversight of operators and personnel, airspace designation, and air traffic services.</p>
+<h3>Q. If an ICAO standard and a national rule differ, which applies?</h3>
+<p>The national law, AIP, and NOTAMs of the state you are flying in. Differences from ICAO standards are notified and published by each state, and operators are responsible for checking the published information for their area of operation.</p>
+<h3>Q. Is searching by airport code enough for US NOTAMs?</h3>
+<p>No. Airspace-wide FDC NOTAMs and TFRs may not be addressed to a single airport. Search by ARTCC as well, and cross-check the FAA TFR website.</p>
+
+<h2>Sources and Further Reading</h2>
+<ul>
+<li><a href="https://www.faa.gov/jobs/who_we_are/our_business" target="_blank" rel="noopener">FAA: Our Business</a> (the FAA's status and lines of business)</li>
+<li><a href="https://www.faa.gov/air_traffic/publications/atpubs/ntap_jan_31/foreword.html" target="_blank" rel="noopener">FAA: Notices to Airmen Publication (NTAP) Foreword</a> (FDC NOTAMs and the official NOTAM Search)</li>
+<li><a href="https://www.easa.europa.eu/en/the-agency/the-agency" target="_blank" rel="noopener">EASA: The Agency</a> (rule-making, certification, and oversight roles)</li>
+<li><a href="https://www.mlit.go.jp/about/soshiki_koku.html" target="_blank" rel="noopener">MLIT: Civil Aviation Bureau — Organisation and Main Duties</a> (JCAB responsibilities, in Japanese)</li>
+</ul>
+
+<div class="related-box">
+<h2>Related Guides</h2>
+<ul class="column-grid">
+<li><a href="https://www.majosystem.com/en/article-notam.html">📖 [Guide] NOTAM Basics &amp; How to Read Them</a></li>
+<li><a href="https://www.majosystem.com/en/article-tfr.html">📖 [Guide] What Is a TFR (Temporary Flight Restriction)?</a></li>
+<li><a href="https://www.majosystem.com/en/article-airspace.html">📖 [Guide] NOTAM Altitudes (FL, AMSL, AGL) &amp; Airspace Classes A–G</a></li>
+<li><a href="https://www.majosystem.com/en/article-fir.html">📖 [Guide] What Is a FIR? Flight Information Regions Explained</a></li>
+</ul>
+</div>
+</article>
+</div>
+
+<footer>
+<div class="footer-links">
+<a href="https://www.majosystem.com/en/">🗺️ NOTAM MAP View (Map)</a>
+<a href="https://www.majosystem.com/en/about.html">ℹ️ About &amp; Guide</a>
+<a href="https://www.majosystem.com/en/privacy.html">🛡️ Privacy Policy</a>
+<a href="https://www.majosystem.com/en/contact.html">✉️ Contact</a>
+</div>
+<div>&copy; 2026 NOTAM MAP View. All rights reserved.</div>
+</footer>
+</body>
+</html>

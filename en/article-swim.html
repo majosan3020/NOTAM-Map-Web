@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What Is SWIM? From AIS to AIM, Japan's Aeronautical Information Sharing Platform and Digital NOTAM | NOTAM MAP View</title>
+    <meta name="description" content="What SWIM (System-Wide Information Management) is, how ICAO positions it, the AIS-to-AIM transition, Japan's SWIM platform launched in 2025 replacing AIS Japan, and how AIXM-based Digital NOTAM fits in.">
+    <link rel="canonical" href="https://www.majosystem.com/en/article-swim.html">
+    <link rel="alternate" hreflang="ja" href="https://www.majosystem.com/article-swim.html">
+    <link rel="alternate" hreflang="en" href="https://www.majosystem.com/en/article-swim.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.majosystem.com/article-swim.html">
+    <link rel="icon" href="/icon.png" type="image/png" sizes="any">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <meta property="og:title" content="What Is SWIM? From AIS to AIM, Japan's Information Sharing Platform and Digital NOTAM">
+    <meta property="og:description" content="The SWIM concept, the AIS-to-AIM transition, Japan's SWIM platform, and Digital NOTAM explained.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.majosystem.com/en/article-swim.html">
+    <meta property="og:image" content="https://www.majosystem.com/icon.png">
+    <meta property="og:locale" content="en_US">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9711360644462159" crossorigin="anonymous"></script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "What Is SWIM? From AIS to AIM, Japan's Information Sharing Platform and Digital NOTAM",
+    "description": "What SWIM (System-Wide Information Management) is, how ICAO positions it, the AIS-to-AIM transition, Japan's SWIM platform launched in 2025 replacing AIS Japan, and how AIXM-based Digital NOTAM fits in.",
+    "author": {
+        "@type": "Person",
+        "name": "Majo"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "majosystem",
+        "url": "https://www.majosystem.com/"
+    },
+    "datePublished": "2026-12-10",
+    "dateModified": "2026-12-20",
+    "image": "https://www.majosystem.com/icon.png",
+    "inLanguage": "en",
+    "mainEntityOfPage": "https://www.majosystem.com/en/article-swim.html"
+}
+    </script>
+    <style>
+        :root { --bg-color: #121212; --surface-color: #1e1e1e; --surface-variant: #2a2a2a; --primary-color: #d0bcff; --primary-dark: #381e72; --text-main: #ffffff; --text-sub: #cccccc; --orange-accent: #ff9800; }
+        body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--bg-color); color: var(--text-main); line-height: 1.8; }
+        header { background-color: var(--surface-color); padding: 10px 16px; border-bottom: 1px solid #333; display: flex; justify-content: space-between; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 1000; }
+        .brand-link { display: flex; align-items: center; gap: 8px; color: var(--primary-color); text-decoration: none; font-weight: bold; font-size: 16px; flex-shrink: 0; }
+        .brand-link img { width: 28px; height: 28px; border-radius: 6px; }
+        .header-right { display: flex; align-items: center; gap: 8px; }
+        .top-common-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .top-common-nav a { color: #aaaaaa; text-decoration: none; font-size: 12px; font-weight: bold; padding: 6px 10px; border-radius: 6px; white-space: nowrap; }
+        .top-common-nav a:hover { color: var(--primary-color); background-color: var(--surface-variant); }
+        .lang-link { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 12px; border: 1px solid #444; border-radius: 16px; background-color: var(--surface-variant); color: var(--text-main); font-size: 13px; font-weight: bold; text-decoration: none; white-space: nowrap; flex-shrink: 0; }
+        .lang-link:hover { border-color: var(--primary-color); color: var(--primary-color); }
+        @media (max-width: 820px) { .top-common-nav { display: none; } }
+        .container { max-width: 820px; margin: 28px auto; padding: 0 20px 60px; }
+        .article-card { background-color: var(--surface-color); border: 1px solid #333; border-radius: 12px; padding: 28px; }
+        @media (max-width: 560px) { .article-card { padding: 20px 16px; } }
+        h1 { color: var(--primary-color); font-size: 24px; margin-top: 0; border-bottom: 2px solid #333; padding-bottom: 12px; }
+        h2 { color: #ffffff; font-size: 18px; margin-top: 32px; border-left: 4px solid var(--orange-accent); padding-left: 10px; }
+        h3 { color: var(--primary-color); font-size: 15px; margin-top: 22px; }
+        p { color: var(--text-sub); margin-bottom: 16px; }
+        ul, ol { color: var(--text-sub); padding-left: 22px; margin-bottom: 18px; }
+        li { margin-bottom: 8px; }
+        a { color: var(--primary-color); }
+        .article-meta { color: #999; font-size: 13px; margin-bottom: 20px; }
+        .table-wrap { overflow-x: auto; margin: 16px 0 20px; }
+        table { border-collapse: collapse; width: 100%; font-size: 14px; }
+        th, td { border: 1px solid #444; padding: 8px 10px; text-align: left; vertical-align: top; }
+        th { background-color: var(--surface-variant); color: var(--primary-color); white-space: nowrap; }
+        td { color: var(--text-sub); }
+        .code-box { background-color: #161616; border: 1px solid #444; border-radius: 8px; padding: 14px; font-family: monospace; font-size: 13px; color: #ff9800; margin: 16px 0; overflow-x: auto; white-space: pre-wrap; word-break: break-all; }
+        .note-box { background-color: #231d33; border: 1px solid var(--primary-color); border-radius: 8px; padding: 14px 16px; margin: 16px 0; font-size: 14px; color: var(--text-sub); }
+        .cta-box { background-color: var(--surface-variant); border: 1px solid var(--primary-color); border-radius: 10px; padding: 20px; margin-top: 32px; text-align: center; }
+        .cta-btn { display: inline-block; background-color: var(--primary-color); color: var(--primary-dark); padding: 12px 24px; border-radius: 24px; text-decoration: none; font-weight: bold; margin-top: 10px; }
+        .related-box { margin-top: 36px; padding-top: 24px; border-top: 1px solid #333; }
+        .related-box h2 { border-left: none; padding-left: 0; margin-top: 0; font-size: 16px; color: var(--primary-color); }
+        .column-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr; gap: 8px; }
+        .column-grid a { display: block; padding: 10px 14px; background-color: #161616; border: 1px solid #333; border-radius: 8px; color: var(--orange-accent); text-decoration: none; font-size: 13px; font-weight: bold; }
+        .column-grid a:hover { background-color: var(--surface-variant); border-color: var(--primary-color); }
+        footer { background-color: var(--surface-color); border-top: 1px solid #333; padding: 24px 20px; text-align: center; font-size: 13px; color: #888; }
+        .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-bottom: 12px; }
+        .footer-links a { color: var(--text-sub); text-decoration: none; font-weight: bold; }
+        .footer-links a:hover { color: var(--primary-color); }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="https://www.majosystem.com/en/" class="brand-link">
+            <img src="/icon.png" alt="NOTAM MAP View">
+            <span>NOTAM MAP View</span>
+        </a>
+        <div class="header-right">
+            <nav class="top-common-nav" aria-label="Main navigation">
+                <a href="https://www.majosystem.com/en/">🗺️ Map</a>
+                <a href="https://www.majosystem.com/en/about.html">ℹ️ About &amp; Guide</a>
+                <a href="https://www.majosystem.com/en/privacy.html">🛡️ Privacy Policy</a>
+                <a href="https://www.majosystem.com/en/contact.html">✉️ Contact</a>
+            </nav>
+            <a class="lang-link" href="https://www.majosystem.com/article-swim.html" hreflang="ja" lang="ja">日本語</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <article class="article-card">
+            <h1>What Is SWIM? From AIS to AIM, Japan's Information Sharing Platform and Digital NOTAM</h1>
+            <p class="article-meta">By Majo ／ Published: December 10, 2026 ／ Updated: December 20, 2026</p>
+
+            <p>For decades, aeronautical information — NOTAMs, the AIP, weather reports, flight plans — has been exchanged by sending messages from one system to another, addressee by addressee. SWIM (System-Wide Information Management) is the programme to change that: information is published as standardised services that authorised users can discover, subscribe to, and retrieve when they need it. In Japan, the Japan Civil Aviation Bureau (JCAB) began operating its SWIM platform on 10 January 2025, and the long-standing AIS Japan website closed on 10 February 2025, with aeronautical information moving to the SWIM portal.</p>
+            <p>This guide explains what SWIM is, how ICAO positions it, what the transition from AIS to AIM actually means, where Japan's aeronautical information system stands today, and how Digital NOTAM fits into the picture. It also covers what changes for users — and what does not. If the NOTAM format itself is new to you, start with our <a href="https://www.majosystem.com/en/article-notam.html">NOTAM basics guide</a>.</p>
+
+            <h2>1. From AIS to AIM: What Actually Changes</h2>
+            <p>Traditional AIS (Aeronautical Information Services) is built around publishing and distributing documents and messages: the AIP, AIP amendments and supplements, NOTAMs, and Aeronautical Information Circulars. The content was designed for paper. Item E of a NOTAM, for example, is free text full of abbreviations, written for a human reader. For a computer to use it, software first has to parse the text and guess at the meaning.</p>
+            <p>AIM (Aeronautical Information Management) is the data-centric successor: aeronautical information is managed in databases and provided as quality-assured digital data. Japan's Ministry of Land, Infrastructure, Transport and Tourism (MLIT) defines AIM in its glossary as managing and providing digitised, high-quality aeronautical information through databases. Through Annex 15 and the PANS-AIM, ICAO has been asking States to make this AIS-to-AIM transition for years. It is the precondition for SWIM: services can only exchange information reliably if the underlying data is structured and trustworthy.</p>
+            <div class="table-wrap">
+            <table>
+                <tr><th>Aspect</th><th>AIS (legacy)</th><th>AIM (target)</th></tr>
+                <tr><td>Unit of provision</td><td>Documents and messages (AIP, NOTAM)</td><td>Structured data sets and information services</td></tr>
+                <tr><td>Primary consumer</td><td>A human who reads and judges</td><td>Humans and systems alike</td></tr>
+                <tr><td>How updates travel</td><td>Messages sent to each addressee</td><td>Publish/subscribe and API retrieval</td></tr>
+                <tr><td>Quality focus</td><td>Publication procedures</td><td>Accuracy, integrity and traceability of the data itself</td></tr>
+                <tr><td>Form of a NOTAM</td><td>Abbreviated free-text message</td><td>Text NOTAM plus AIXM-based Digital NOTAM</td></tr>
+            </table>
+            </div>
+            <p>The practical consequence is a shift in where the work happens. Under AIS, every consumer — an airline dispatch system, a charting provider, a mapping tool — must interpret the same abbreviated text independently, and each interpretation can differ. Under AIM, the meaning is fixed once, at the source, in a data model, and every consumer works from the same structured facts.</p>
+
+            <h2>2. The SWIM Concept and ICAO's Position</h2>
+            <p>SWIM is not a product, and it is not a single cloud platform. In ICAO's Manual on the System-wide Information Management Concept (Doc 10039), SWIM consists of standards, infrastructure, and governance that enable the management of ATM-related information and its exchange between qualified parties through interoperable services. The governance element matters as much as the technology: SWIM also defines who may provide which information, at what quality, and under what conditions it may be used.</p>
+            <p>The legacy pattern for ground-to-ground exchange is point-to-point: each pair of systems maintains its own connection and its own format conversions. As the number of participants grows, the number of bespoke interfaces grows much faster, and the same information is re-created many times over. Under SWIM, a provider publishes a standardised service once; consumers discover it and subscribe or query as needed. This many-to-many pattern is what allows ANSPs, airlines, airport operators, meteorological agencies and others to work from, in the usual phrase, the same information at the same time.</p>
+            <p>Within ICAO's Global Air Navigation Plan (GANP), SWIM is treated as a foundational enabler for future air traffic management. Advanced concepts such as FF-ICE (Flight and Flow Information for a Collaborative Environment) assume a SWIM interoperability framework underneath them. The ICAO document set has also matured: Doc 10039 sets out the concept, Doc 10203 gives implementation guidance, and the PANS-IM (Doc 10199) provides procedures for information management. SWIM has moved from vision to implementation, at different speeds in different regions.</p>
+            <p>It is worth being precise about what SWIM does not do. It does not replace air traffic control, it does not by itself create new information, and it does not remove the need for operational judgement. It is plumbing — standardised, governed plumbing — for information that aviation already produces.</p>
+
+            <h2>3. The Data Models: AIXM, IWXXM and FIXM</h2>
+            <p>Information exchanged over SWIM is described with standard data models, one family per domain:</p>
+            <div class="table-wrap">
+            <table>
+                <tr><th>Model</th><th>Domain</th><th>Examples</th></tr>
+                <tr><td>AIXM (Aeronautical Information Exchange Model)</td><td>Aeronautical information</td><td>Aerodromes, runways, airspace, navaids, NOTAM events</td></tr>
+                <tr><td>IWXXM (ICAO Meteorological Information Exchange Model)</td><td>Meteorological information</td><td>METAR, TAF, SIGMET and other aviation weather</td></tr>
+                <tr><td>FIXM (Flight Information Exchange Model)</td><td>Flight information</td><td>Flight plans and flight status information</td></tr>
+            </table>
+            </div>
+            <p>These are XML-based models with a crucial property: they can express how a feature changes over time. A runway closure is not a sentence; it is a data object that references a specific runway, carries a validity period, and states the nature of the limitation. A receiving system does not have to infer anything from prose. It can plot the affected geometry on a map, filter by time and location, and test a planned route against the closure automatically.</p>
+            <p>JSON appears in some implementations and APIs, but the international core is the XML model family above. Describing SWIM simply as "JSON APIs for aviation" misses the point: the hard part is not the syntax, it is agreeing on the semantics — what a runway, an airspace, or a NOTAM event is — so that every participant interprets the data identically.</p>
+
+            <h2>4. How Digital NOTAM Fits In</h2>
+            <p>A Digital NOTAM is a NOTAM event published as structured AIXM data: the temporary change that a NOTAM announces, expressed as data linked to the aeronautical feature it affects. SWIM is the exchange framework; Digital NOTAM is one of the information services that travel over it. The two are often mentioned together, but they are not the same thing — SWIM also carries weather, flight and airport information that has nothing to do with NOTAMs.</p>
+            <p>Equally important: Digital NOTAM does not immediately replace the text NOTAM. During the transition, the structured data and the familiar text message are provided in parallel, and text NOTAMs can be generated from the structured event using defined production rules for items Q, A, B, C, D, F and G. Pilots and dispatchers keep a human-readable briefing; systems get machine-readable data describing the same event.</p>
+            <p>Japan's implementation follows this pattern. JCAB has developed Digital NOTAM based on the Digital NOTAM Specification, with SWIM services that distribute NOTAMs as AIXM 5.1.1 XML (publish/subscribe), allow browsing and retrieval of NOTAMs in text or XML form via browser and Web API, and accept NOTAM origination requests through a registration service. Originators enter the event using templates; the aeronautical information centre verifies it before publication.</p>
+            <p>The following is an <strong>illustrative example</strong> of the concept — not the actual AIXM schema — for a runway closure:</p>
+            <div class="code-box">&lt;!-- Illustrative example: Digital NOTAM concept --&gt;
+Event: RunwayClosure
+  Airport: RJTT
+  Runway: 16R/34L
+  ValidFrom: 2026-12-20T00:00Z
+  ValidTo:   2026-12-20T06:00Z
+  Reason: Maintenance
+-&gt; A text NOTAM (items Q, A-G) is generated and distributed in parallel</div>
+            <p>Once the subject, period and content are fields rather than prose, questions like "show me only the NOTAMs affecting my route at my departure time" or "draw this restriction with its exact geometry" stop depending on fragile text parsing. For a mapping tool like this site, machine-readable coordinates and validity periods translate directly into display accuracy.</p>
+
+            <h2>5. Japan Today: Japan SWIM and the End of AIS Japan</h2>
+            <p>Japan's platform, operated by JCAB and presented internationally as Japan SWIM, opened its portal on 10 January 2025. Information services began rolling out from 10 February 2025, and on that same date the AIS Japan website — for years the standard place to read the Japanese AIP and NOTAMs online — was closed, with provision moving to the SWIM portal. If you find older guidance that tells you to "check AIS Japan", the entrance has moved.</p>
+            <p>Services are organised in four categories: aeronautical information (aerodromes, airspace, routes and their changes), flight information (flight plans and operational status), meteorological information, and integrated information services that combine sources. Access is through the browser and, for organisations, through system-to-system interfaces; some services require registration or review before use. A user community, SWIMEE, brings together airlines, airport companies, operators and vendors to feed back on the services.</p>
+            <div class="table-wrap">
+            <table>
+                <tr><th>Date</th><th>Milestone</th></tr>
+                <tr><td>10 January 2025</td><td>SWIM portal begins operation</td></tr>
+                <tr><td>10 February 2025</td><td>Information services start rolling out; AIS Japan website closes and provision moves to the SWIM portal</td></tr>
+                <tr><td>From 2025</td><td>Digital NOTAM and other services expanded progressively; SWIMEE community activities</td></tr>
+            </table>
+            </div>
+            <p>Two cautions for general users. First, SWIM services are aimed primarily at aviation stakeholders; not everything is open to anonymous access, and API use in particular may require an application and review. Second, the arrival of SWIM does not mean text NOTAMs have disappeared. Operational briefing still revolves around NOTAMs; what SWIM changes is how the underlying information is produced, exchanged and consumed by systems. The need for pilots and operators to read and understand NOTAMs remains.</p>
+            <p>Japan is among the early movers in the Asia-Pacific region, where the regional AIM plan envisages administrations exchanging digital aeronautical data sets in a SWIM environment. For users outside Japan, the practical point is simpler: Japanese aeronautical information now has a new front door, and increasingly it is data, not just documents.</p>
+
+            <h2>6. Checking NOTAMs on a Map</h2>
+            <p>The benefit of structured data is easiest to see when you plot NOTAMs geographically. Even with today's text NOTAMs, the same check can be done in a few steps:</p>
+            <ol>
+                <li>Search by airport code, or by FIR code for wide-area information (RJJJ for the Fukuoka FIR covering Japan)</li>
+                <li>Check whether the circles and polygons drawn on the map overlap your planned route or operating area</li>
+                <li>Open the NOTAM details and confirm the validity period (items B and C, plus item D if a daily schedule applies) and the vertical limits (items F and G)</li>
+                <li>Use the keyword filter to narrow the list to your theme — for example UAS, MIL or GNSS</li>
+                <li>For authoritative confirmation, refer to the SWIM portal or the official briefing of the State concerned</li>
+            </ol>
+            <div class="cta-box">
+                <div style="font-weight: bold; color: #fff;">See RJJJ NOTAMs on the Map</div>
+                <p style="font-size: 13px; margin: 8px 0;">Opens the map showing NOTAMs for the Fukuoka FIR (RJJJ).</p>
+                <a href="https://www.majosystem.com/en/?icao=RJJJ" class="cta-btn">Open the Map</a>
+            </div>
+            <div class="note-box">
+                <strong>Limitations of this tool:</strong> NOTAM MAP View is a learning and situational-awareness tool that plots published NOTAM information on a map. It is not a substitute for the SWIM portal or an official briefing, and the areas shown are drawings of the coordinates in the NOTAM text. Always use official aeronautical information from the State concerned for operational decisions.
+            </div>
+
+            <h2>7. Frequently Asked Questions</h2>
+            <h3>Is SWIM "the aviation cloud"?</h3>
+            <p>As a metaphor it is understandable, but it is not accurate. SWIM is not a single cloud or database; it is a framework of standards, infrastructure and governance. Each organisation publishes its own information as services, and consumers subscribe to or retrieve what they need.</p>
+            <h3>Can I still use AIS Japan?</h3>
+            <p>No. The AIS Japan website closed on 10 February 2025, and aeronautical information provision moved to the SWIM portal. Old bookmarks and links in older articles may no longer work.</p>
+            <h3>Will Digital NOTAM abolish the text NOTAM?</h3>
+            <p>Not in the near term. The transition assumes parallel provision of structured data and text NOTAMs, so a human-readable form remains. The balance will shift towards machine-readable data over time, but learning to read NOTAM abbreviations is still worthwhile.</p>
+            <h3>Can anyone use SWIM information freely?</h3>
+            <p>It depends on the service. Some browser services are available after account registration, while API access and other services may require review. Check the conditions on the SWIM portal.</p>
+            <h3>Does SWIM replace AFTN and AMHS overnight?</h3>
+            <p>No. Legacy message exchange coexists during a gradual transition, with SWIM services taking over roles as they mature. There is no single cut-over day.</p>
+            <h3>Does SWIM matter for drone operators?</h3>
+            <p>Its direct users are mainly aviation stakeholders, but machine-readable airspace restrictions and NOTAMs make it easier to feed drone airspace services. For now, drone operations in Japan still centre on DIPS2.0 flight-plan notification and checking NOTAMs.</p>
+
+            <h3>What changes for an ordinary pilot or operator?</h3>
+            <p>In the short term, surprisingly little that is visible: NOTAMs still arrive, briefings still have to be read, and the AIP is still the AIP. The changes accumulate underneath. Briefing tools can filter more reliably by route, time and altitude because the data carries its own geometry and validity. Airport and airspace status can be refreshed as events occur rather than in publication cycles. And when something does change at short notice, every connected system sees the same structured fact at the same moment, instead of each operator re-reading the same abbreviated message and reaching its own interpretation. That consistency — one authoritative version of the truth, shared as data — is the real product SWIM is selling, and it is why the transition is measured in years rather than release dates.</p>
+
+            <h2>Sources and Further Reading</h2>
+            <ul>
+                <li><a href="https://www.mlit.go.jp/report/press/kouku13_hh_000173.html" target="_blank" rel="noopener">MLIT: Launch of the System-Wide Information Management (SWIM) platform</a> — operation from 10 January 2025, closure of AIS Japan and migration to the SWIM portal (in Japanese)</li>
+                <li><a href="https://www.mlit.go.jp/koku/koku_fr15_000037.html" target="_blank" rel="noopener">MLIT: Japan SWIM</a> — service categories, the SWIM portal and the SWIMEE community</li>
+                <li><a href="https://www.icao.int/sites/default/files/APAC/Meetings/2024/2024%20AAITF-19/3-Working%20Papers/WP20-Implementation-Status-of-Digital-NOTAM-Service-in-Japan.pdf" target="_blank" rel="noopener">ICAO AAITF/19 WP/20: Implementation Status of Digital NOTAM Service in Japan</a></li>
+                <li><a href="http://store.icao.int/en/manual-on-the-system-wide-information-management-concept-doc-10039" target="_blank" rel="noopener">ICAO: Manual on the System-wide Information Management Concept (Doc 10039)</a></li>
+                <li><a href="https://www.mlit.go.jp/koku/15_bf_000320.html" target="_blank" rel="noopener">MLIT: Aviation glossary</a> — definitions of AIM, AIS and SWIM (in Japanese)</li>
+            </ul>
+
+            <div class="related-box">
+                <h2>Related Guides</h2>
+                <ul class="column-grid">
+                    <li><a href="https://www.majosystem.com/en/article-notam.html">📖 [Guide] NOTAM Basics &amp; How to Read Them</a></li>
+                    <li><a href="https://www.majosystem.com/en/article-qcode.html">📖 [Guide] NOTAM Q-Codes: Decoding the Five-Letter Code</a></li>
+                    <li><a href="https://www.majosystem.com/en/article-fir.html">📖 [Guide] What Is a FIR? Flight Information Regions Explained</a></li>
+                    <li><a href="https://www.majosystem.com/en/article-gps-jamming.html">📖 [Guide] Reading GNSS/GPS Jamming &amp; Spoofing NOTAMs</a></li>
+                </ul>
+            </div>
+        </article>
+    </div>
+
+    <footer>
+        <div class="footer-links">
+            <a href="https://www.majosystem.com/en/">🗺️ NOTAM MAP View (Map)</a>
+            <a href="https://www.majosystem.com/en/about.html">ℹ️ About &amp; Guide</a>
+            <a href="https://www.majosystem.com/en/privacy.html">🛡️ Privacy Policy</a>
+            <a href="https://www.majosystem.com/en/contact.html">✉️ Contact</a>
+        </div>
+        <div>&copy; 2026 NOTAM MAP View. All rights reserved.</div>
+    </footer>
+</body>
+</html>

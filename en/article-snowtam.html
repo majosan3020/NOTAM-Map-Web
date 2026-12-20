@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Is a SNOWTAM? GRF and Runway Condition Codes (RWYCC 6 to 0) Explained | NOTAM MAP View</title>
+<meta name="description" content="What a SNOWTAM reports, how the ICAO Global Reporting Format assigns RWYCC 6 to 0 to each runway third, how to decode coverage, depth and condition descriptions, and winter map checks.">
+<link rel="canonical" href="https://www.majosystem.com/en/article-snowtam.html">
+<link rel="alternate" hreflang="ja" href="https://www.majosystem.com/article-snowtam.html">
+<link rel="alternate" hreflang="en" href="https://www.majosystem.com/en/article-snowtam.html">
+<link rel="alternate" hreflang="x-default" href="https://www.majosystem.com/article-snowtam.html">
+<link rel="icon" href="/icon.png" type="image/png" sizes="any">
+<link rel="apple-touch-icon" href="/icon.png">
+<meta property="og:title" content="What Is a SNOWTAM? GRF and Runway Condition Codes (RWYCC 6 to 0) Explained">
+<meta property="og:description" content="The GRF RWYCC table, a decoded SNOWTAM example, and winter operational impact.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.majosystem.com/en/article-snowtam.html">
+<meta property="og:image" content="https://www.majosystem.com/icon.png">
+<meta property="og:locale" content="en_US">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9711360644462159" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"What Is a SNOWTAM? GRF and Runway Condition Codes (RWYCC 6 to 0) Explained","description":"The GRF RWYCC table, a decoded SNOWTAM example, and winter operational impact.","author":{"@type":"Person","name":"Majo"},"publisher":{"@type":"Organization","name":"majosystem","url":"https://www.majosystem.com/"},"datePublished":"2026-12-10","dateModified":"2026-12-20","image":"https://www.majosystem.com/icon.png","inLanguage":"en","mainEntityOfPage":"https://www.majosystem.com/en/article-snowtam.html"}
+</script>
+<style>
+:root { --bg-color: #121212; --surface-color: #1e1e1e; --surface-variant: #2a2a2a; --primary-color: #d0bcff; --primary-dark: #381e72; --text-main: #ffffff; --text-sub: #cccccc; --orange-accent: #ff9800;}
+body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--bg-color); color: var(--text-main); line-height: 1.8;}
+header { background-color: var(--surface-color); padding: 10px 16px; border-bottom: 1px solid #333; display: flex; justify-content: space-between; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 1000;}
+.brand-link { display: flex; align-items: center; gap: 8px; color: var(--primary-color); text-decoration: none; font-weight: bold; font-size: 16px; flex-shrink: 0;}
+.brand-link img { width: 28px; height: 28px; border-radius: 6px;}
+.header-right { display: flex; align-items: center; gap: 8px;}
+.top-common-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap;}
+.top-common-nav a { color: #aaaaaa; text-decoration: none; font-size: 12px; font-weight: bold; padding: 6px 10px; border-radius: 6px; white-space: nowrap;}
+.top-common-nav a:hover { color: var(--primary-color); background-color: var(--surface-variant);}
+.lang-link { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 12px; border: 1px solid #444; border-radius: 16px; background-color: var(--surface-variant); color: var(--text-main); font-size: 13px; font-weight: bold; text-decoration: none; white-space: nowrap; flex-shrink: 0;}
+.lang-link:hover { border-color: var(--primary-color); color: var(--primary-color);}
+@media (max-width: 820px) {.top-common-nav { display: none;}}
+.container { max-width: 820px; margin: 28px auto; padding: 0 20px 60px;}
+.article-card { background-color: var(--surface-color); border: 1px solid #333; border-radius: 12px; padding: 28px;}
+@media (max-width: 560px) {.article-card { padding: 20px 16px;}}
+h1 { color: var(--primary-color); font-size: 24px; margin-top: 0; border-bottom: 2px solid #333; padding-bottom: 12px;}
+h2 { color: #ffffff; font-size: 18px; margin-top: 32px; border-left: 4px solid var(--orange-accent); padding-left: 10px;}
+h3 { color: var(--primary-color); font-size: 15px; margin-top: 22px;}
+p { color: var(--text-sub); margin-bottom: 16px;}
+ul, ol { color: var(--text-sub); padding-left: 22px; margin-bottom: 18px;}
+li { margin-bottom: 8px;}
+a { color: var(--primary-color);}
+.article-meta { color: #999; font-size: 13px; margin-bottom: 20px;}
+.table-wrap { overflow-x: auto; margin: 16px 0 20px;}
+table { border-collapse: collapse; width: 100%; font-size: 14px;}
+th, td { border: 1px solid #444; padding: 8px 10px; text-align: left; vertical-align: top;}
+th { background-color: var(--surface-variant); color: var(--primary-color); white-space: nowrap;}
+td { color: var(--text-sub);}
+.code-box { background-color: #161616; border: 1px solid #444; border-radius: 8px; padding: 14px; font-family: monospace; font-size: 13px; color: #ff9800; margin: 16px 0; overflow-x: auto; white-space: pre-wrap; word-break: break-all;}
+.note-box { background-color: #231d33; border: 1px solid var(--primary-color); border-radius: 8px; padding: 14px 16px; margin: 16px 0; font-size: 14px; color: var(--text-sub);}
+.cta-box { background-color: var(--surface-variant); border: 1px solid var(--primary-color); border-radius: 10px; padding: 20px; margin-top: 32px; text-align: center;}
+.cta-btn { display: inline-block; background-color: var(--primary-color); color: var(--primary-dark); padding: 12px 24px; border-radius: 24px; text-decoration: none; font-weight: bold; margin-top: 10px;}
+.related-box { margin-top: 36px; padding-top: 24px; border-top: 1px solid #333;}
+.related-box h2 { border-left: none; padding-left: 0; margin-top: 0; font-size: 16px; color: var(--primary-color);}
+.column-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr; gap: 8px;}
+.column-grid a { display: block; padding: 10px 14px; background-color: #161616; border: 1px solid #333; border-radius: 8px; color: var(--orange-accent); text-decoration: none; font-size: 13px; font-weight: bold;}
+.column-grid a:hover { background-color: var(--surface-variant); border-color: var(--primary-color);}
+footer { background-color: var(--surface-color); border-top: 1px solid #333; padding: 24px 20px; text-align: center; font-size: 13px; color: #888;}
+.footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-bottom: 12px;}
+.footer-links a { color: var(--text-sub); text-decoration: none; font-weight: bold;}
+.footer-links a:hover { color: var(--primary-color);}
+</style>
+</head>
+<body>
+<header><a href="https://www.majosystem.com/en/" class="brand-link"><img src="/icon.png" alt="NOTAM MAP View"><span>NOTAM MAP View</span></a><div class="header-right"><nav class="top-common-nav" aria-label="Main navigation"><a href="https://www.majosystem.com/en/">🗺️ Map</a><a href="https://www.majosystem.com/en/about.html">ℹ️ About &amp; Guide</a><a href="https://www.majosystem.com/en/privacy.html">🛡️ Privacy Policy</a><a href="https://www.majosystem.com/en/contact.html">✉️ Contact</a></nav><a class="lang-link" href="https://www.majosystem.com/article-snowtam.html" hreflang="ja" lang="ja">日本語</a></div></header>
+<div class="container"><article class="article-card">
+<h1>What Is a SNOWTAM? GRF and Runway Condition Codes (RWYCC 6 to 0) Explained</h1>
+<p class="article-meta">By Majo ／ Published: December 10, 2026 ／ Updated: December 20, 2026</p>
+
+<p>A SNOWTAM is a special-series NOTAM in a standard format that reports hazardous conditions on the movement area caused by snow, ice, slush, frost, standing water, or water associated with snow, slush, ice or frost — or reports that those conditions have ceased. At winter airports such as New Chitose (RJCC) in Hokkaido, other snow-belt airports in Japan, and cold-climate airports across northern Europe and North America, it is a core input to takeoff and landing performance calculations. Despite the name, it is not only about snow and not only for winter: frost and standing water are within the current definition, so a SNOWTAM can matter at airports that rarely see snow at all.</p>
+<p>This guide explains what a SNOWTAM is, how the ICAO Global Reporting Format (GRF), applicable since 4 November 2021, structures the report, how to read Runway Condition Codes (RWYCC) from 6 down to 0, how to decode a worked example, and how to check winter airport NOTAMs on a map with NOTAM MAP View. If the basic NOTAM format is new to you, our <a href="https://www.majosystem.com/en/article-notam.html">NOTAM basics guide</a> is a good starting point.</p>
+
+<h2>1. What a SNOWTAM Is</h2>
+<p>The ICAO definition describes a SNOWTAM as a special-series NOTAM given in a standard format, providing a surface condition report notifying the presence or cessation of hazardous conditions due to snow, ice, slush, frost, standing water or associated water on the movement area. The key point is that a SNOWTAM is not a vague caution. It is one transmission channel for the Runway Condition Report (RCR), the structured assessment produced by the aerodrome operator after inspecting the runway. The same RCR also reaches crews through ATIS and by voice from air traffic control, so the coded assessment in the SNOWTAM and the words heard on the ATIS should agree.</p>
+<p>Runway surface conditions change quickly. Snow keeps falling after clearing, temperatures cross zero and turn dry snow into wet, slippery snow, and treatment chemicals wear off. A SNOWTAM therefore has a short life and is replaced when conditions change significantly. Basing a performance calculation on a report from several hours ago is unsafe practice; the discipline is to use the latest report and to note the time of assessment, which is printed in the message itself. Note also that the coded part of the report concerns the runway. Taxiway and apron conditions, snow banks and reduced cleared widths appear, when reported, in the plain-language situational awareness section that follows.</p>
+
+<h2>2. The Global Reporting Format and the RWYCC Scale</h2>
+<p>Before GRF, each state assessed and reported runway conditions in its own way, often centred on measured friction coefficients that did not map reliably onto aircraft performance. ICAO's Global Reporting Format replaced that patchwork with a common language. Originally planned for 5 November 2020, its applicability was postponed, and it has applied since 4 November 2021. Under GRF, trained aerodrome personnel divide the runway into thirds by length, assess the contaminant type, depth and percentage coverage in each third, and assign a Runway Condition Code from 0 to 6 using the Runway Condition Assessment Matrix (RCAM). Operators then use the code with the aircraft manufacturer's performance data to compute takeoff and landing distances.</p>
+<div class="table-wrap"><table>
+<tr><th>RWYCC</th><th>Runway surface description (representative)</th><th>Braking action term</th></tr>
+<tr><td>6</td><td>Dry</td><td>(no braking-action term assigned)</td></tr>
+<tr><td>5</td><td>Frost; wet (visible dampness or water up to and including 3 mm); slush, dry snow or wet snow up to and including 3 mm</td><td>Good</td></tr>
+<tr><td>4</td><td>Compacted snow at an outside air temperature of -15 °C or colder</td><td>Good to medium</td></tr>
+<tr><td>3</td><td>Slippery wet runway; dry or wet snow deeper than 3 mm; compacted snow warmer than -15 °C</td><td>Medium</td></tr>
+<tr><td>2</td><td>Standing water deeper than 3 mm; slush deeper than 3 mm</td><td>Medium to poor</td></tr>
+<tr><td>1</td><td>Ice</td><td>Poor</td></tr>
+<tr><td>0</td><td>Wet ice; water on top of compacted snow; dry or wet snow on top of ice</td><td>Less than poor</td></tr>
+</table></div>
+<p>Three reading rules prevent most misunderstandings. First, higher is better: 6 is dry and 0 is the most hazardous condition on the scale. Second, 3 mm is the hinge. Water, slush and snow at or below 3 mm depth sit at code 5, while deeper layers drop to 3 or 2 depending on type, because deeper contaminant adds drag, spray and hydroplaning risk and degrades braking. Third, compacted snow is judged with temperature: at -15 °C or colder it is code 4, warmer than that it is code 3, reflecting how much more slippery compacted snow becomes as it approaches melting. A frequent error in summaries is to label code 6 as "good". It is not: code 6 means dry and carries no braking-action term at all, while "good" is the term for code 5.</p>
+<p>Codes can also be downgraded. If pilot reports of braking action or observed deceleration and directional control are worse than the matrix suggests, the assigned code is lowered accordingly. Upgrading is restricted, because an optimistic code that the surface does not support is the dangerous direction of error. The system is deliberately biased toward caution.</p>
+<p>The order of the three thirds needs equal care. In a SNOWTAM, the thirds are always reported in the direction of the lower runway designator number. For runway 01L/19R, the report is written from the 01L end, whichever direction you land. Landing on 19R, you will meet the reported thirds in reverse order: the third listed last is the one your wheels touch first. Whether the worst braking awaits at touchdown or late in the rollout changes the operational picture, so reversing the thirds correctly is not a formality.</p>
+
+<h2>3. Decoding a Worked Example</h2>
+<p>The following is an <strong>illustrative example</strong> of the aeroplane performance calculation section of a GRF SNOWTAM. It is not a real SNOWTAM; it was created to explain the format.</p>
+<div class="code-box">SNOWTAM 0123
+RJCC 12300600 01L 5/5/3 100/100/75 NR/NR/06 WET/WET/WET SNOW</div>
+<div class="table-wrap"><table>
+<tr><th>Element</th><th>Example</th><th>Decoded</th></tr>
+<tr><td>Aerodrome</td><td>RJCC</td><td>New Chitose Airport</td></tr>
+<tr><td>Date and time of assessment</td><td>12300600</td><td>Assessed on 30 December at 06:00 UTC (month, day, hour, minute)</td></tr>
+<tr><td>Runway</td><td>01L</td><td>Thirds listed from the lower designator, 01L</td></tr>
+<tr><td>RWYCC</td><td>5/5/3</td><td>Condition code for each third; the third portion has dropped to medium</td></tr>
+<tr><td>Coverage</td><td>100/100/75</td><td>Percentage of each third covered by contaminant</td></tr>
+<tr><td>Depth</td><td>NR/NR/06</td><td>Depth of loose contaminant in millimetres, or NR when not reported; 6 mm of wet snow in the third portion</td></tr>
+<tr><td>Condition description</td><td>WET/WET/WET SNOW</td><td>Surface description for each third</td></tr>
+</table></div>
+<p>The depth element reports loose contaminant such as slush or snow. Where depth is not applicable or not reported — a merely wet surface, or compacted snow — the entry is "NR" for not reported. A line claiming a wet surface with a depth of 2 mm is therefore internally inconsistent with the format, and spotting that kind of inconsistency is a useful check that you are reading the elements in the right order. Coverage tells you how much of each third the contaminant covers; even at partial coverage, the code is the assessment for that third as a whole, so code and coverage must be read together rather than either one alone.</p>
+<p>After the performance section, a SNOWTAM may carry a situational awareness section in plain language: drifting snow, snow banks and their distance from the centreline, taxiway and apron conditions described in braking-action terms, or a reduced cleared runway width. Landing performance comes from the coded section, but safe taxiing after landing depends on the plain-language part, especially where snow banks narrow the usable pavement or taxiways are reported poor.</p>
+
+<h2>4. Operational Impact in Winter</h2>
+<p>As the RWYCC falls, braking distance grows and directional control margins shrink. Operators compute landing distance against the reported condition; if the required distance cannot be achieved, the options are to reduce landing weight, wait for clearing and treatment to improve the code, or divert. Takeoff is affected from both ends: contamination slows acceleration and lengthens the distance needed to stop after a rejected takeoff, so both the go and the stop cases must be re-examined. A code of 0 represents a condition in which braking is minimal and unreliable, and operations should be treated as not acceptable until the surface improves.</p>
+<p>Surface condition and weather move together. Continuing snowfall recontaminates a cleared runway, and temperatures near zero produce wet snow and slush that are more slippery than cold dry snow. The working method is therefore to combine sources: METAR and TAF for snowfall and temperature trend, the latest SNOWTAM and ATIS for the assessed surface, and ordinary NOTAMs for closures and clearing work. Our guide to <a href="https://www.majosystem.com/en/article-weather.html">METAR, TAF and NOTAMs</a> explains how those sources divide the job.</p>
+
+<h2>5. Checking Winter Airport NOTAMs on the Map</h2>
+<p>A SNOWTAM itself is a coded report, not an area drawn on a map. But winter airports simultaneously issue ordinary NOTAMs for runway closures, snow-clearing, taxiway restrictions and reduced declared distances, and those are exactly what a map check is good for. Search by airport ICAO code and narrow with keywords.</p>
+<ol>
+<li>Enter the airport ICAO code, for example RJCC, in the search box; repeat with other codes to compare airports</li>
+<li>Switch the keyword filter on and type "SNOW"; also try "SNOWTAM", "RWY" and "CLSD"</li>
+<li>Check the validity periods and affected runways in closure and clearing NOTAMs</li>
+<li>Confirm the assessment time in the SNOWTAM so you are not judging from a stale report; a newer report replaces the old one</li>
+<li>Use the date filter for your planned date of operation, remembering that NOTAM times are in UTC</li>
+</ol>
+<p>The button below opens the map with RJCC already searched and filtered by the keyword "SNOW". To examine another airport, such as Aomori (RJSA) or Akita (RJSK), change the code in the search box once the map opens.</p>
+<div class="cta-box"><div style="font-weight: bold; color: #fff;">See Winter Airport NOTAMs on the Map</div><p style="font-size: 13px; margin: 8px 0;">Opens RJCC (New Chitose) NOTAMs pre-filtered by the keyword "SNOW".</p><a href="https://www.majosystem.com/en/?icao=RJCC&amp;keyword=SNOW&amp;filter=1" class="cta-btn">Open the Filtered Map</a></div>
+<div class="note-box"><strong>Limits of this tool:</strong> NOTAM MAP View plots published NOTAM information on a map for study and situational awareness. Runway conditions change minute by minute; for performance calculations and operational decisions always use the latest runway condition report from the aerodrome operator, the ATIS, and the official briefing from the relevant aeronautical information service.</div>
+
+<h2>6. Frequently Asked Questions</h2>
+<h3>Is RWYCC 6 "good"?</h3>
+<p>No. Code 6 means dry and has no braking-action term assigned. "Good" is code 5. Keeping the numbers and terms aligned matters when comparing a SNOWTAM with pilot braking-action reports.</p>
+<h3>Are SNOWTAMs only issued in the snow season?</h3>
+<p>No. The current definition includes frost and standing water, so a SNOWTAM can be issued where and when no snow is present. Read it as a runway surface condition report, not literally as a snow report.</p>
+<h3>Does the order of the thirds depend on my landing direction?</h3>
+<p>The report is always written from the lower runway designator. If you land in the opposite direction, read the three thirds in reverse order so that the first value you use corresponds to your touchdown zone.</p>
+<h3>What does "NR" in the depth element mean?</h3>
+<p>Not reported. It is used where loose-contaminant depth is not applicable, such as a wet surface or compacted snow. NR does not mean zero depth, and it does not mean the surface is clean.</p>
+<h3>How does a SNOWTAM differ from runway state in a METAR?</h3>
+<p>With GRF, runway surface condition is aerodrome information disseminated by SNOWTAM and ATIS rather than a meteorological product. Use METAR and TAF for weather, and the SNOWTAM for the assessed runway surface.</p>
+<h3>If the three codes differ, which one drives the performance calculation?</h3>
+<p>That is governed by the operator's procedures and the aircraft performance data. In general the worst third, and the thirds actually used during the landing roll, constrain the calculation, which is why all three values must be read rather than averaged.</p>
+
+<h2>7. Reading the Thirds in Practice</h2>
+<p>Consider a report giving codes 3/5/5 for a runway whose lower designator is 01L. Read in the published order, the first third from the 01L threshold is medium while the remainder is good. An aircraft landing on 01L therefore touches down in the worst portion and then rolls into better braking, so touchdown accuracy and early, firm but controlled braking matter most at the start of the roll. The same report read for a landing on the reciprocal runway, 19R, reverses: the aircraft touches down on a good third, passes through another good third, and only reaches the medium third late in the rollout, where speed should already be low but where a long touchdown could still carry it into the slippery portion faster than planned. The three numbers are identical in both cases; their operational meaning is not. This is why crews brief not just the lowest code but where that code sits relative to the landing direction in use.</p>
+<p>Contaminant type adds a second layer. Two thirds can share the same code for different reasons — for example, compacted snow at a very low temperature and a thin layer of slush can both sit near the good-to-medium boundary — yet they behave differently as temperature rises or as traffic polishes the surface. Wet snow and slush also throw spray, add drag during the takeoff roll, and can refreeze on a cold airframe, while dry snow mainly affects braking and visibility in blowing conditions. Reading the condition description and depth alongside the code, rather than treating the code as the whole story, gives a better sense of how the surface is likely to evolve before your arrival. If the trend is deteriorating, asking for a fresh assessment or planning an alternate is a decision to make early, while options remain open.</p>
+<h2>Sources and Further Reading</h2>
+<ul>
+<li><a href="https://www.icao.int/sites/default/files/APAC/Meetings/2020/2020%20AAITF15/3-Working%20Papers/WP15%20SNOWTAM%20Guidance.pdf" target="_blank" rel="noopener">ICAO: SNOWTAM Guidance (AAITF/15-WP/15)</a> — GRF-driven SNOWTAM format changes and the current definition</li>
+<li><a href="https://www.icao.int/sites/default/files/sp-files/safety/Documents/ICAO_SR_2022.pdf" target="_blank" rel="noopener">ICAO Safety Report 2022</a> — GRF applicability from 4 November 2021 and dissemination of the runway condition report</li>
+<li><a href="https://www.mlit.go.jp/koku/content/001978778.pdf" target="_blank" rel="noopener">Japan Civil Aviation Bureau: Start of SWIM information services</a> — transition from AIS JAPAN to SWIM (in Japanese)</li>
+<li><a href="https://www.faa.gov/air_traffic/publications/atpubs/Notam_html/appendix_b.html" target="_blank" rel="noopener">FAA: International NOTAM (Q) Codes</a> — Q-code decoding tables</li>
+</ul>
+
+<div class="related-box"><h2>Related Guides</h2><ul class="column-grid"><li><a href="https://www.majosystem.com/en/article-notam.html">📖 NOTAM Basics and How to Read Them</a></li><li><a href="https://www.majosystem.com/en/article-weather.html">📖 METAR and TAF vs NOTAMs: How to Combine Them</a></li><li><a href="https://www.majosystem.com/en/article-qcode.html">📖 NOTAM Q-Codes: Decoding the Five-Letter Code</a></li><li><a href="https://www.majosystem.com/en/article-tfr.html">📖 What Is a TFR (Temporary Flight Restriction)?</a></li></ul></div>
+</article></div>
+<footer><div class="footer-links"><a href="https://www.majosystem.com/en/">🗺️ NOTAM MAP View (Map)</a><a href="https://www.majosystem.com/en/about.html">ℹ️ About &amp; Guide</a><a href="https://www.majosystem.com/en/privacy.html">🛡️ Privacy Policy</a><a href="https://www.majosystem.com/en/contact.html">✉️ Contact</a></div><div>&copy; 2026 NOTAM MAP View. All rights reserved.</div></footer>
+</body>
+</html>

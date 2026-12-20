@@ -465,7 +465,7 @@
                         <input type="checkbox" id="filter-toggle" onchange="toggleFilter()">
                     </label>
                     <span class="filter-label">Filter</span>
-                    <input type="text" id="keyword-input" placeholder="キーワード（例: GNSS）" disabled oninput="applyFilters()">
+                    <input type="text" id="keyword-input" placeholder="キーワード（例: GPS）" disabled oninput="applyFilters()">
                     <div class="date-btn-group">
                         <input type="date" id="date-input" onchange="onDateChange()" aria-label="有効日で絞り込み">
                         <button type="button" id="clear-date-btn" onclick="clearDate()" aria-label="日付をクリア">×</button>
@@ -521,7 +521,7 @@
                 <li><strong>ICAOコードを入力して検索する。</strong>羽田空港なら <strong>RJTT</strong>、福岡FIRなら <strong>RJJJ</strong>、ロンドン・ヒースローなら <strong>EGLL</strong> のように4文字のコードを入れます。スペース区切りで複数のコードを同時に検索することもできます。</li>
                 <li><strong>地図とリストで範囲を確認する。</strong>検索結果は右側（スマホでは下部）のリストに並び、座標を含むNOTAMは地図上にオレンジ色で描画されます。地図上の図形をタップすると本文の詳細が開きます。</li>
                 <li><strong>カードを選んで絞り込む。</strong>リストのカードをタップすると、そのNOTAMだけが地図に残ります。複数選択も可能で、「選択解除」で元に戻ります。</li>
-                <li><strong>キーワードや日付でさらに絞る。</strong>Filterスイッチをオンにして「GNSS」「RWY」「CLOSED」などの語を入れると、本文にその語を含むNOTAMだけが表示されます。日付を指定すると、その日に有効なNOTAMだけに絞り込めます。</li>
+                <li><strong>キーワードや日付でさらに絞る。</strong>Filterスイッチをオンにして「GPS」「RWY」「CLOSED」などの語を入れると、本文にその語を含むNOTAMだけが表示されます。日付を指定すると、その日に有効なNOTAMだけに絞り込めます。</li>
             </ol>
             <p>検索したコードは履歴チップとして残るので、よく確認する空港やFIRはワンタップで再検索できます。地図を大きく見たいときは「画面を広く」ボタンでリストを隠せます。</p>
         </section>

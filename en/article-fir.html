@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Is a FIR (Flight Information Region)? Fukuoka FIR and Wide-Area NOTAMs | NOTAM MAP View</title>
+<meta name="description" content="What a flight information region (FIR) is, how it differs from an ACC and from national airspace, the Fukuoka FIR (RJJJ) and neighbouring FIRs around Japan, and how to read wide-area FIR NOTAMs on a map.">
+<link rel="canonical" href="https://www.majosystem.com/en/article-fir.html">
+<link rel="alternate" hreflang="ja" href="https://www.majosystem.com/article-fir.html">
+<link rel="alternate" hreflang="en" href="https://www.majosystem.com/en/article-fir.html">
+<link rel="alternate" hreflang="x-default" href="https://www.majosystem.com/article-fir.html">
+<link rel="icon" href="/icon.png" type="image/png" sizes="any">
+<link rel="apple-touch-icon" href="/icon.png">
+<meta property="og:title" content="What Is a FIR (Flight Information Region)? Fukuoka FIR and Wide-Area NOTAMs">
+<meta property="og:description" content="FIR definition, FIR vs ACC, Fukuoka FIR and its neighbours, and a worked example of reading a wide-area NOTAM.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.majosystem.com/en/article-fir.html">
+<meta property="og:image" content="https://www.majosystem.com/icon.png">
+<meta property="og:locale" content="en_US">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9711360644462159" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "What Is a FIR (Flight Information Region)? Fukuoka FIR and Wide-Area NOTAMs",
+ "description": "What a flight information region (FIR) is, how it differs from an ACC and from national airspace, the Fukuoka FIR (RJJJ) and neighbouring FIRs around Japan, and how to read wide-area FIR NOTAMs on a map.",
+ "author": {
+  "@type": "Person",
+  "name": "Majo"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "majosystem",
+  "url": "https://www.majosystem.com/"
+ },
+ "datePublished": "2026-12-10",
+ "dateModified": "2026-12-20",
+ "image": "https://www.majosystem.com/icon.png",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://www.majosystem.com/en/article-fir.html"
+}
+</script>
+<style>
+:root { --bg-color: #121212; --surface-color: #1e1e1e; --surface-variant: #2a2a2a; --primary-color: #d0bcff; --primary-dark: #381e72; --text-main: #ffffff; --text-sub: #cccccc; --orange-accent: #ff9800;}
+body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--bg-color); color: var(--text-main); line-height: 1.8;}
+header { background-color: var(--surface-color); padding: 10px 16px; border-bottom: 1px solid #333; display: flex; justify-content: space-between; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 1000;}
+.brand-link { display: flex; align-items: center; gap: 8px; color: var(--primary-color); text-decoration: none; font-weight: bold; font-size: 16px; flex-shrink: 0;}
+.brand-link img { width: 28px; height: 28px; border-radius: 6px;}
+.header-right { display: flex; align-items: center; gap: 8px;}
+.top-common-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap;}
+.top-common-nav a { color: #aaaaaa; text-decoration: none; font-size: 12px; font-weight: bold; padding: 6px 10px; border-radius: 6px; white-space: nowrap;}
+.top-common-nav a:hover { color: var(--primary-color); background-color: var(--surface-variant);}
+.lang-link { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 12px; border: 1px solid #444; border-radius: 16px; background-color: var(--surface-variant); color: var(--text-main); font-size: 13px; font-weight: bold; text-decoration: none; white-space: nowrap; flex-shrink: 0;}
+.lang-link:hover { border-color: var(--primary-color); color: var(--primary-color);}
+@media (max-width: 820px) {.top-common-nav { display: none;}}
+.container { max-width: 820px; margin: 28px auto; padding: 0 20px 60px;}
+.article-card { background-color: var(--surface-color); border: 1px solid #333; border-radius: 12px; padding: 28px;}
+@media (max-width: 560px) {.article-card { padding: 20px 16px;}}
+h1 { color: var(--primary-color); font-size: 24px; margin-top: 0; border-bottom: 2px solid #333; padding-bottom: 12px;}
+h2 { color: #ffffff; font-size: 18px; margin-top: 32px; border-left: 4px solid var(--orange-accent); padding-left: 10px;}
+h3 { color: var(--primary-color); font-size: 15px; margin-top: 22px;}
+p { color: var(--text-sub); margin-bottom: 16px;}
+ul, ol { color: var(--text-sub); padding-left: 22px; margin-bottom: 18px;}
+li { margin-bottom: 8px;}
+a { color: var(--primary-color);}
+.article-meta { color: #999; font-size: 13px; margin-bottom: 20px;}
+.table-wrap { overflow-x: auto; margin: 16px 0 20px;}
+table { border-collapse: collapse; width: 100%; font-size: 14px;}
+th, td { border: 1px solid #444; padding: 8px 10px; text-align: left; vertical-align: top;}
+th { background-color: var(--surface-variant); color: var(--primary-color); white-space: nowrap;}
+td { color: var(--text-sub);}
+.code-box { background-color: #161616; border: 1px solid #444; border-radius: 8px; padding: 14px; font-family: monospace; font-size: 13px; color: #ff9800; margin: 16px 0; overflow-x: auto; white-space: pre-wrap; word-break: break-all;}
+.note-box { background-color: #231d33; border: 1px solid var(--primary-color); border-radius: 8px; padding: 14px 16px; margin: 16px 0; font-size: 14px; color: var(--text-sub);}
+.cta-box { background-color: var(--surface-variant); border: 1px solid var(--primary-color); border-radius: 10px; padding: 20px; margin-top: 32px; text-align: center;}
+.cta-btn { display: inline-block; background-color: var(--primary-color); color: var(--primary-dark); padding: 12px 24px; border-radius: 24px; text-decoration: none; font-weight: bold; margin-top: 10px;}
+.related-box { margin-top: 36px; padding-top: 24px; border-top: 1px solid #333;}
+.related-box h2 { border-left: none; padding-left: 0; margin-top: 0; font-size: 16px; color: var(--primary-color);}
+.column-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr; gap: 8px;}
+.column-grid a { display: block; padding: 10px 14px; background-color: #161616; border: 1px solid #333; border-radius: 8px; color: var(--orange-accent); text-decoration: none; font-size: 13px; font-weight: bold;}
+.column-grid a:hover { background-color: var(--surface-variant); border-color: var(--primary-color);}
+footer { background-color: var(--surface-color); border-top: 1px solid #333; padding: 24px 20px; text-align: center; font-size: 13px; color: #888;}
+.footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-bottom: 12px;}
+.footer-links a { color: var(--text-sub); text-decoration: none; font-weight: bold;}
+.footer-links a:hover { color: var(--primary-color);}
+</style>
+</head>
+<body>
+<header>
+<a href="https://www.majosystem.com/en/" class="brand-link">
+<img src="/icon.png" alt="NOTAM MAP View">
+<span>NOTAM MAP View</span>
+</a>
+<div class="header-right">
+<nav class="top-common-nav" aria-label="Main navigation">
+<a href="https://www.majosystem.com/en/">🗺️ Map</a>
+<a href="https://www.majosystem.com/en/about.html">ℹ️ About &amp; Guide</a>
+<a href="https://www.majosystem.com/en/privacy.html">🛡️ Privacy Policy</a>
+<a href="https://www.majosystem.com/en/contact.html">✉️ Contact</a>
+</nav>
+<a class="lang-link" href="https://www.majosystem.com/article-fir.html" hreflang="ja" lang="ja">日本語</a>
+</div>
+</header>
+
+<div class="container">
+<article class="article-card">
+<h1>What Is a FIR (Flight Information Region)? Fukuoka FIR and Wide-Area NOTAMs</h1>
+<p class="article-meta">By Majo ／ Published: December 10, 2026 ／ Updated: December 20, 2026</p>
+
+
+<p>A flight information region, or FIR, is an airspace of defined dimensions within which flight information service and alerting service are provided. That is the definition in ICAO Annex 11, <em>Air Traffic Services</em>, and it carries a large practical consequence: the world's airspace is divided into FIRs, and for each FIR a specific state or agency is responsible for providing flight information and alerting services. For NOTAM users the concept is essential, because wide-area airspace restrictions and warnings are addressed not to individual airports but to the FIR. Search only by airport code and you can miss them entirely.</p>
+<p>Japan is covered by a single FIR, the Fukuoka FIR, code RJJJ. This guide explains what an FIR does, how it relates to an area control centre (ACC), why FIR boundaries do not follow national borders, which FIRs surround Japan, and how to read a wide-area FIR NOTAM. For the code system itself, see our guide to <a href="https://www.majosystem.com/en/article-icao.html">ICAO codes</a>; for the NOTAM format, see <a href="https://www.majosystem.com/en/article-notam.html">how to read a NOTAM</a>.</p>
+
+<h2>1. What an FIR Does: Information and Alerting</h2>
+<p>Two services define an FIR. The first is flight information service (FIS): information useful for the safe and efficient conduct of flights, such as weather, the state of navigation aids and aerodromes, and collision hazards. The second is alerting service: notifying search and rescue organisations when an aircraft is in difficulty and assisting them as required. These services are provided by a flight information centre (FIC), unless responsibility is assigned to an air traffic control unit with adequate facilities — a common arrangement.</p>
+<p>It is important not to equate an FIR with controlled airspace. Air traffic control service, which separates aircraft, is provided in control areas and control zones, a different set of airspace designations. An FIR is a region of responsibility for information and alerting; inside it there may be both controlled and uncontrolled airspace. A typical pattern, seen in Japan, is one FIR covering a country and its surrounding ocean, with several control centres dividing the control work inside it.</p>
+<div class="table-wrap">
+<table>
+<tr><th>Unit</th><th>Role</th><th>Example in Japan</th></tr>
+<tr><td>FIR (flight information region)</td><td>Responsibility for flight information and alerting services</td><td>Fukuoka FIR (RJJJ) covers all of Japan and surrounding ocean</td></tr>
+<tr><td>ACC (area control centre)</td><td>Air traffic control service within a control area</td><td>Tokyo, Kobe and Fukuoka area control centres divide the work by area and altitude band</td></tr>
+<tr><td>Terminal / approach control</td><td>Arriving and departing traffic around major airports</td><td>Terminal airspace around the major Japanese airports</td></tr>
+<tr><td>Aerodrome control (tower)</td><td>Runway and ground movement control</td><td>Control tower at each controlled aerodrome</td></tr>
+</table>
+</div>
+<p>Some states also designate an upper information region (UIR) above a certain level, with a corresponding upper area control centre. Japan does not split its FIR vertically in that way: the Fukuoka FIR extends from the surface upward, while the division between its ACCs is a matter of control sectors. The key distinction to keep is that "which FIR am I in?" answers who is responsible for information and alerting, while "which ACC am I talking to?" answers who is providing control. The two need not coincide, and one FIR is often served by several ACCs.</p>
+
+<h2>2. Why FIR Boundaries Do Not Follow Borders</h2>
+<p>FIR boundaries frequently diverge from national borders, for a simple reason: the oceans. Airspace over the high seas belongs to no state, but aircraft flying there still need flight information and alerting services. Under ICAO regional air navigation plans, coastal states accept responsibility for oceanic FIRs, so that — with limited exceptions — every part of the sky falls within some FIR. The Fukuoka FIR accordingly extends far beyond Japan's territorial airspace, over parts of the Pacific Ocean, the East China Sea and the Philippine Sea, covering an area many times the country's land area.</p>
+<p>Responsibility can also be delegated in other ways: an FIR may include airspace over another state's territory by agreement, and boundaries may cut across land areas where that makes operational sense. None of this transfers sovereignty. An FIR is a division of air traffic services responsibility, not of territory, which is why FIRs are named after the city hosting the responsible centre — Fukuoka, Incheon, Taipei — rather than after a country.</p>
+<p>Japan illustrates how these arrangements evolve. There were once two Japanese FIRs, Tokyo FIR (RJTG) and Naha FIR (RORG), the latter covering the Okinawa area. In February 2006 they were merged into the single Fukuoka FIR (RJJJ), named for the city where the Air Traffic Management Center (ATMC) is located. The RO prefix still used by Okinawan aerodromes such as Naha (ROAH) is a survival from the Naha FIR era. Control arrangements inside the FIR have continued to change: today the Tokyo, Kobe and Fukuoka area control centres divide the Fukuoka FIR between them, broadly by region and altitude band, including oceanic sectors. One FIR, several ACCs — exactly the pattern described above.</p>
+
+<h2>3. FIRs Around Japan</h2>
+<p>An international flight to or from Japan passes through several FIRs. The principal ones in the region are:</p>
+<div class="table-wrap">
+<table>
+<tr><th>FIR code</th><th>FIR</th><th>Responsible state / area</th><th>Position relative to Japan</th></tr>
+<tr><td>RJJJ</td><td>Fukuoka</td><td>Japan</td><td>All of Japan and surrounding ocean</td></tr>
+<tr><td>RKRR</td><td>Incheon</td><td>Republic of Korea</td><td>Adjacent to the west</td></tr>
+<tr><td>ZKKP</td><td>Pyongyang</td><td>North Korea</td><td>North-west</td></tr>
+<tr><td>ZYSH</td><td>Shenyang</td><td>China</td><td>North-west</td></tr>
+<tr><td>ZSHA</td><td>Shanghai</td><td>China</td><td>West, over the East China Sea</td></tr>
+<tr><td>RCAA</td><td>Taipei</td><td>Taiwan</td><td>South-west, west of the Sakishima Islands</td></tr>
+<tr><td>VHHK</td><td>Hong Kong</td><td>Hong Kong</td><td>Further south-west</td></tr>
+<tr><td>RPHI</td><td>Manila</td><td>Philippines</td><td>South, over the Philippine Sea</td></tr>
+<tr><td>UHHH</td><td>Khabarovsk</td><td>Russia</td><td>North</td></tr>
+<tr><td>UHMM</td><td>Magadan</td><td>Russia</td><td>North-east</td></tr>
+<tr><td>UHPP</td><td>Petropavlovsk-Kamchatsky</td><td>Russia</td><td>North-east</td></tr>
+<tr><td>PAZA</td><td>Anchorage Oceanic</td><td>United States</td><td>Eastern North Pacific</td></tr>
+<tr><td>KZAK</td><td>Oakland Oceanic</td><td>United States</td><td>Eastern Pacific</td></tr>
+</table>
+</div>
+<p>Tokyo to Seoul crosses from the Fukuoka FIR into the Incheon FIR; Tokyo to Taipei crosses into the Taipei FIR; a North America route spends hours in oceanic FIRs such as Anchorage Oceanic or Oakland Oceanic after leaving Fukuoka. Each boundary crossing means a new controlling authority, a new set of applicable NOTAMs, and a new meteorological watch office — SIGMETs, the warnings of significant en-route weather, are also issued per FIR. A proper briefing therefore covers every FIR along the route, not just the departure and destination airports.</p>
+
+<h2>4. Reading a Wide-Area FIR NOTAM</h2>
+<p>A wide-area NOTAM carries the FIR code in item A. The Q-line also begins with the FIR, but it does so on aerodrome NOTAMs too, so item A is the reliable discriminator. The following is an <strong>illustrative example</strong> created to explain the format; it does not describe a real exercise.</p>
+<div class="code-box">A2345/26 NOTAMN
+Q) RJJJ/QWMLW/IV/BO/W/000/200/3400N13500E030
+A) RJJJ B) 2612210000 C) 2612210600
+E) GUN FIRING WI AREA BOUNDED BY
+3415N13445E 3415N13515E 3345N13515E 3345N13445E 3415N13445E.
+ACFT SHALL AVOID THIS AREA.
+F) SFC G) FL200</div>
+<div class="table-wrap">
+<table>
+<tr><th>Item</th><th>Decoded</th></tr>
+<tr><td>Q-line</td><td>Fukuoka FIR (RJJJ); missile, gun or rocket firing will take place (QWMLW); IFR and VFR traffic; navigation warning scope (W); centre and 30 NM radius of influence as a filtering frame</td></tr>
+<tr><td>A)</td><td>RJJJ — addressed to the FIR as a whole, not to a single aerodrome</td></tr>
+<tr><td>B) / C)</td><td>Valid 00:00 to 06:00 UTC on 21 December 2026</td></tr>
+<tr><td>E)</td><td>Gun firing within the bounded coordinates; aircraft are to avoid the area</td></tr>
+<tr><td>F) / G)</td><td>From the surface to flight level 200</td></tr>
+</table>
+</div>
+<p>Three checks decide whether such a NOTAM affects your flight. First, geography: does the polygon in item E, or the circle described by centre and radius, overlap your route? Second, altitude: does the band between items F and G overlap your planned levels? Third, time: do items B and C, narrowed by any schedule in item D, cover your flight? A list of coordinates is hard to judge by eye, which is where plotting the area on a map earns its keep. Remember also that the Q-line centre and radius are an approximate frame for computer filtering. The authoritative boundary is the coordinate list in item E, and the actual polygon is often much smaller than the Q-line circle suggests.</p>
+<p>The same reading method applies to the other classic wide-area subjects: military exercise areas, temporary restricted areas, balloon and rocket activity, volcanic ash, and GNSS interference warnings, which are typically issued for a whole FIR or a large polygon within it. In each case the Q-code tells you the subject and condition at a glance, item A tells you it is an FIR matter, and items B to G give the when, what and how high.</p>
+
+<h2>5. Checking FIR NOTAMs on the Map</h2>
+<ol>
+<li>Identify the FIR codes along your route: RJJJ for a domestic Japanese flight, plus each foreign or oceanic FIR for an international one.</li>
+<li>Search by FIR code and use the date filter to keep only NOTAMs valid on the planned date.</li>
+<li>Add a keyword filter for the subjects you care about, such as EXER, FIRING, GNSS or RESTRICTED.</li>
+<li>Open the NOTAMs whose polygons or circles overlap your route, and check item E, the vertical limits and the times.</li>
+<li>Search separately by aerodrome code for departure, destination and alternates.</li>
+</ol>
+<div class="cta-box">
+<div style="font-weight: bold; color: #fff;">Check Fukuoka FIR NOTAMs on the Map</div>
+<p style="font-size: 13px; margin: 8px 0;">Opens RJJJ (Fukuoka FIR) NOTAMs pre-filtered by the keyword "FIR". Change the keyword to explore other wide-area information.</p>
+<a href="https://www.majosystem.com/en/?icao=RJJJ&amp;keyword=FIR&amp;filter=1" class="cta-btn">Open the Filtered Map</a>
+</div>
+<div class="note-box">
+<strong>Limits of this tool:</strong> NOTAM MAP View plots published NOTAM information on a map for study and situational awareness. It is not an official briefing and does not depict FIR boundaries for operational use. For flight decisions, always use the official NOTAM briefing from the relevant aeronautical information service.
+</div>
+
+<h2>6. Frequently Asked Questions</h2>
+<h3>Is an FIR the same as a country's airspace?</h3>
+<p>No. Territorial airspace is a matter of sovereignty; an FIR is a division of responsibility for flight information and alerting services. FIRs include airspace over the high seas, their boundaries need not follow borders, and accepting FIR responsibility does not transfer sovereignty.</p>
+<h3>How many FIRs does Japan have?</h3>
+<p>One: the Fukuoka FIR (RJJJ). Tokyo FIR and Naha FIR were merged into it in February 2006, so any source describing a current Naha FIR is out of date. The RO prefix on Okinawan airport codes is a leftover from that era.</p>
+<h3>What is the difference between an FIR and an ACC?</h3>
+<p>The FIR is the region within which flight information and alerting services are provided; an ACC is the unit providing air traffic control service in a control area. One FIR may contain several ACCs — in Japan, Tokyo, Kobe and Fukuoka ACCs divide the single Fukuoka FIR between them.</p>
+<h3>Will an airport-code search find FIR NOTAMs?</h3>
+<p>Not reliably. Wide-area restrictions and warnings are addressed to the FIR in item A, so search by FIR code as well. Because an FIR search returns many NOTAMs, use keyword and date filters to keep the list manageable.</p>
+<h3>The Q-line starts with RJJJ. Is it always a wide-area NOTAM?</h3>
+<p>No. The first Q-line field is the FIR containing the subject, and it appears on aerodrome NOTAMs as well. Look at item A: if it contains the FIR code, the NOTAM is addressed to the FIR; if it contains an aerodrome code, it is an aerodrome NOTAM.</p>
+<h3>Which FIRs should I check for an international flight?</h3>
+<p>Every FIR the route crosses, including oceanic FIRs on long overwater sectors, in addition to the aerodrome NOTAMs for departure, destination and alternates. Weather warnings such as SIGMETs are likewise organised by FIR.</p>
+<h3>Why is it called the Fukuoka FIR when it covers all of Japan?</h3>
+<p>FIRs are named after the city hosting the responsible centre. Japan's Air Traffic Management Center is in Fukuoka, hence Fukuoka FIR — even though the region covers the whole country and a large area of surrounding ocean, and Fukuoka Airport itself is a different code, RJFF.</p>
+
+
+<h2>Crossing an FIR Boundary in Practice</h2>
+<p>For a flight crew, an FIR boundary is experienced as a handover. Approaching the boundary, the controlling unit coordinates with the next unit, the aircraft is instructed to contact the next frequency, and responsibility for separation, flight information and alerting passes across. The flight plan filed before departure is distributed to the units along the route, so each FIR knows the flight is coming. None of this requires the crew to think about the FIR as an abstraction — until something goes wrong or information is needed. If an aircraft declares an emergency, the alerting service of the FIR it is in is what sets search and rescue in motion. If the crew needs weather, aerodrome information or a diversion, the flight information service of that FIR is the channel. And the NOTAMs and SIGMETs that describe the airspace ahead are organised by the FIRs still to be crossed, which is why briefing material is grouped that way.</p>
+<p>Oceanic FIRs deserve a special mention because they cover the largest areas with the least infrastructure. Over the North Pacific, a flight from Tokyo to North America leaves the Fukuoka FIR and enters the Anchorage Oceanic or Oakland Oceanic FIR, where radar coverage is absent over much of the area and separation relies on procedural control, position reports and satellite communication and surveillance. The NOTAMs for such FIRs tend to concern airspace reservations, military activity, volcanic ash and navigation warnings over enormous polygons, rather than individual aerodromes — there are few aerodromes to report on. The reading method is unchanged, but the geography check matters more: a polygon hundreds of miles across may or may not intersect a given oceanic track, and the map view is what makes that judgement quick and reliable. Checking each oceanic FIR along the route, rather than assuming empty ocean means empty NOTAM lists, is a mark of a careful briefing.</p>
+
+<h2>Sources and Further Reading</h2>
+<ul>
+<li><a href="https://www.icao.int/aeronautical-geospatial-data-services" target="_blank" rel="noopener">ICAO: Aeronautical Geospatial Data Services</a> — the FIR definition and ICAO's FIR boundary data</li>
+<li><a href="http://www.icao.int/operational-safety/Designators-and-indicators" target="_blank" rel="noopener">ICAO: Designators and Indicators</a> — Doc 7910, including location indicators for FIR centres</li>
+<li><a href="https://ds.data.jma.go.jp/suishin/jyouhou/pdf/208.pdf" target="_blank" rel="noopener">Japan Meteorological Agency: Technical Information No. 208</a> — the February 2006 merger of Tokyo and Naha FIRs into Fukuoka FIR (in Japanese)</li>
+<li><a href="https://www.mlit.go.jp/koku/carats/koku/pdf/koku21/koku21_2.pdf" target="_blank" rel="noopener">Japan Civil Aviation Bureau: CARATS 2040 long-term vision</a> — the Fukuoka FIR and the reorganisation of Japanese control airspace (in Japanese)</li>
+<li><a href="https://www.icao.int/sites/default/files/APAC/Meetings/2023/2023%20MET%20SG%2027/3-Working%20Papers/WP14_AI.5_ICAO_REVIEW-OF-THE-APAC-AIR-NAVIGATION-PLAN.pdf" target="_blank" rel="noopener">ICAO APAC: Review of the Asia/Pacific Air Navigation Plan</a> — FIR list for the region, including Incheon (RKRR), Taipei (RCAA), Shanghai (ZSHA) and Hong Kong (VHHK)</li>
+</ul>
+
+
+<div class="related-box">
+<h2>Related Guides</h2>
+<ul class="column-grid">
+<li><a href="https://www.majosystem.com/en/article-notam.html">📖 What Does NOTAM Mean? How to Read a NOTAM</a></li>
+<li><a href="https://www.majosystem.com/en/article-icao.html">📖 What Is an ICAO Code? The 4-Letter Airport Code Explained</a></li>
+<li><a href="https://www.majosystem.com/en/article-gps-jamming.html">📖 GNSS Jamming Map Guide: How to Read GPS Jamming and Spoofing NOTAMs</a></li>
+<li><a href="https://www.majosystem.com/en/article-airspace.html">📖 NOTAM Altitudes (FL, AMSL, AGL) and Airspace Classes A-G</a></li>
+</ul>
+</div>
+</article>
+</div>
+
+<footer>
+<div class="footer-links">
+<a href="https://www.majosystem.com/en/">🗺️ NOTAM MAP View (Map)</a>
+<a href="https://www.majosystem.com/en/about.html">ℹ️ About &amp; Guide</a>
+<a href="https://www.majosystem.com/en/privacy.html">🛡️ Privacy Policy</a>
+<a href="https://www.majosystem.com/en/contact.html">✉️ Contact</a>
+</div>
+<div>&copy; 2026 NOTAM MAP View. All rights reserved.</div>
+</footer>
+</body>
+</html>
