@@ -3,6 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+    // 言語の自動振り分け: ブラウザ言語が日本語以外なら英語版へ。
+    // 手動で選んだ言語（localStorageのlang_pref）を最優先し、検索エンジンのクローラーは対象外。
+    (function () {
+        try {
+            if (location.pathname !== '/' && location.pathname !== '/index.html') return;
+            var params = new URLSearchParams(location.search);
+            var langParam = (params.get('lang') || '').toLowerCase();
+            if (langParam === 'ja') { localStorage.setItem('lang_pref', 'ja'); return; }
+            if (langParam === 'en') {
+                localStorage.setItem('lang_pref', 'en');
+                params.delete('lang');
+                var q = params.toString();
+                location.replace('/en/' + (q ? '?' + q : '') + location.hash);
+                return;
+            }
+            var pref = localStorage.getItem('lang_pref');
+            if (pref === 'ja') return;
+            if (/bot|crawl|spider|slurp|bingpreview/i.test(navigator.userAgent)) return;
+            var primary = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+            if (pref === 'en' || !/^ja/i.test(primary)) {
+                location.replace('/en/' + location.search + location.hash);
+            }
+        } catch (e) {}
+    })();
+    </script>
+
     <title>NOTAM MAP View｜NOTAMを地図で確認できるICAOコード検索ツール</title>
     <meta name="description" content="ICAOコードを入力すると、空港や空域のNOTAM（航空情報）を地図上にエリア・円・ルートとして描画して確認できる無料ツールです。キーワードや日付での絞り込みにも対応しています。">
 
@@ -415,11 +442,11 @@
                     <a href="#guides">ガイド</a>
                     <a href="https://www.majosystem.com/privacy.html">プライバシーポリシー</a>
                     <a href="https://www.majosystem.com/contact.html">お問い合わせ</a>
-                    <a href="https://www.majosystem.com/en/" hreflang="en" lang="en">English</a>
+                    <a href="https://www.majosystem.com/en/" hreflang="en" lang="en" onclick="try{localStorage.setItem('lang_pref','en')}catch(e){}">English</a>
                 </nav>
                 <div class="brand-right">
                     <div class="last-update-badge">Data Time: <span id="last-update-time">--/-- --:--</span></div>
-                    <a class="lang-link-mobile" href="https://www.majosystem.com/en/" hreflang="en" lang="en">English</a>
+                    <a class="lang-link-mobile" href="https://www.majosystem.com/en/" hreflang="en" lang="en" onclick="try{localStorage.setItem('lang_pref','en')}catch(e){}">English</a>
                     <a class="guide-link-btn" href="#how-to-use">使い方 ↓</a>
                 </div>
             </div>
@@ -438,7 +465,7 @@
                         <input type="checkbox" id="filter-toggle" onchange="toggleFilter()">
                     </label>
                     <span class="filter-label">Filter</span>
-                    <input type="text" id="keyword-input" placeholder="キーワード（例: GPS）" disabled oninput="applyFilters()">
+                    <input type="text" id="keyword-input" placeholder="キーワード（例: GNSS）" disabled oninput="applyFilters()">
                     <div class="date-btn-group">
                         <input type="date" id="date-input" onchange="onDateChange()" aria-label="有効日で絞り込み">
                         <button type="button" id="clear-date-btn" onclick="clearDate()" aria-label="日付をクリア">×</button>
@@ -494,7 +521,7 @@
                 <li><strong>ICAOコードを入力して検索する。</strong>羽田空港なら <strong>RJTT</strong>、福岡FIRなら <strong>RJJJ</strong>、ロンドン・ヒースローなら <strong>EGLL</strong> のように4文字のコードを入れます。スペース区切りで複数のコードを同時に検索することもできます。</li>
                 <li><strong>地図とリストで範囲を確認する。</strong>検索結果は右側（スマホでは下部）のリストに並び、座標を含むNOTAMは地図上にオレンジ色で描画されます。地図上の図形をタップすると本文の詳細が開きます。</li>
                 <li><strong>カードを選んで絞り込む。</strong>リストのカードをタップすると、そのNOTAMだけが地図に残ります。複数選択も可能で、「選択解除」で元に戻ります。</li>
-                <li><strong>キーワードや日付でさらに絞る。</strong>Filterスイッチをオンにして「GPS」「RWY」「CLOSED」などの語を入れると、本文にその語を含むNOTAMだけが表示されます。日付を指定すると、その日に有効なNOTAMだけに絞り込めます。</li>
+                <li><strong>キーワードや日付でさらに絞る。</strong>Filterスイッチをオンにして「GNSS」「RWY」「CLOSED」などの語を入れると、本文にその語を含むNOTAMだけが表示されます。日付を指定すると、その日に有効なNOTAMだけに絞り込めます。</li>
             </ol>
             <p>検索したコードは履歴チップとして残るので、よく確認する空港やFIRはワンタップで再検索できます。地図を大きく見たいときは「画面を広く」ボタンでリストを隠せます。</p>
         </section>
@@ -613,7 +640,7 @@ F) SFC G) UNL</div>
             <a href="https://www.majosystem.com/about.html">概要・使い方（About）</a>
             <a href="https://www.majosystem.com/privacy.html">プライバシーポリシー</a>
             <a href="https://www.majosystem.com/contact.html">お問い合わせ</a>
-            <a href="https://www.majosystem.com/en/" hreflang="en" lang="en">English</a>
+            <a href="https://www.majosystem.com/en/" hreflang="en" lang="en" onclick="try{localStorage.setItem('lang_pref','en')}catch(e){}">English</a>
         </nav>
         <p class="disclaimer">本サイトの情報は参考情報であり、実際の運航には使用できません。運航前には公式の航空情報サービスで最新のNOTAMを確認してください。</p>
         <div>© 2026 majosystem / NOTAM MAP View</div>
