@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="qAs5C_HIV--J1RTbZB0OC53woMWOL0ZaIFP2a8SGWw8">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9711360644462159" crossorigin="anonymous"></script>
+<title>NOTAM Map — Real-Time NOTAMs by ICAO Code | NOTAM MAP View</title>
+<meta name="description" content="Search NOTAMs by ICAO airport or FIR code and see airspace restrictions, runway closures and GNSS jamming areas drawn on an interactive map. Free, no sign-up.">
+<link rel="canonical" href="https://www.majosystem.com/en/">
+<link rel="alternate" hreflang="ja" href="https://www.majosystem.com/">
+<link rel="alternate" hreflang="en" href="https://www.majosystem.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://www.majosystem.com/">
+<link rel="icon" href="https://www.majosystem.com/icon.png" type="image/png" sizes="any">
+<link rel="apple-touch-icon" href="https://www.majosystem.com/icon.png">
+<meta property="og:title" content="NOTAM Map — Real-Time NOTAMs by ICAO Code | NOTAM MAP View">
+<meta property="og:description" content="Enter an ICAO code and see current NOTAMs — restricted areas, runway closures, GNSS interference zones — plotted on a map instead of buried in text.">
+<meta property="og:image" content="https://www.majosystem.com/icon.png">
+<meta property="og:url" content="https://www.majosystem.com/en/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "NOTAM MAP View",
+  "alternateName": ["NOTAM Map", "NOTAM MAP Web"],
+  "url": "https://www.majosystem.com/en/",
+  "applicationCategory": "NavigationApplication",
+  "operatingSystem": "All",
+  "inLanguage": "en",
+  "description": "Interactive map that plots current NOTAMs by ICAO airport or FIR code, including airspace restrictions, runway closures and GNSS jamming areas.",
+  "author": { "@type": "Organization", "name": "majosystem", "url": "https://www.majosystem.com/" },
+  "publisher": { "@type": "Organization", "name": "majosystem", "url": "https://www.majosystem.com/" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "dateModified": "2026-12-20"
+}
+</script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{
+  --bg:#121212; --surface:#1e1e1e; --surface2:#2a2a2a; --card:#333;
+  --primary:#d0bcff; --primary-dark:#381e72; --text:#fff; --sub:#bdbdbd;
+  --muted:#9a9a9a; --orange:#ff9800; --line:#3d3d3d; --green:#66bb6a; --red:#ff8a80;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;padding:0 0 max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.6}
+a{color:var(--orange)}
+button,select,input{font-family:inherit}
+button,select{min-height:36px}
+
+/* ---------- Tool (first screen) ---------- */
+.tool{display:flex;flex-direction:column;height:100dvh;min-height:600px}
+#header-container{flex-shrink:0;background:var(--bg);padding:8px 12px;display:flex;flex-direction:column;gap:10px;z-index:1000;box-shadow:0 2px 5px rgba(0,0,0,.5)}
+#header-collapsible{display:flex;flex-direction:column;gap:10px}
+.brand-row{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #333;padding-bottom:6px;gap:12px;flex-wrap:wrap}
+.brand-left{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.brand-icon{width:32px;height:32px;border-radius:6px;object-fit:cover}
+.brand-title{margin:0;font-size:16px;font-weight:700;color:var(--primary);line-height:1.2}
+.brand-title small{display:block;font-size:11px;font-weight:400;color:var(--muted)}
+.top-nav{display:flex;align-items:center;gap:2px;flex-wrap:wrap}
+.top-nav a{color:var(--sub);text-decoration:none;font-size:12.5px;font-weight:700;padding:9px 10px;border-radius:6px;white-space:nowrap}
+.top-nav a:hover{color:var(--primary);background:var(--surface2)}
+.top-nav a.active{color:var(--primary);background:var(--surface);border:1px solid #333}
+.brand-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.last-update-badge{font-size:11px;color:var(--sub);background:var(--surface);border:1px solid #444;padding:6px 9px;border-radius:12px;white-space:nowrap}
+.last-update-badge span{color:var(--primary);font-weight:700}
+@media(max-width:900px){.top-nav{display:none}}
+.search-row{display:flex;gap:8px;align-items:center;position:relative;margin:0}
+.search-row input[type=text]{flex:1;min-width:0;padding:12px;font-size:16px;border-radius:8px;border:1px solid #444;background:var(--surface);color:var(--text);text-transform:uppercase}
+.search-row input[type=text]:focus{border-color:var(--primary);outline:none}
+.search-row label{position:absolute;top:-8px;left:12px;background:var(--bg);padding:0 4px;font-size:12px;color:var(--primary)}
+.search-btn{padding:12px 22px;font-size:16px;background:var(--primary);color:var(--primary-dark);border:none;border-radius:24px;font-weight:700;cursor:pointer}
+.chip-row{display:flex;gap:8px;flex-wrap:wrap}
+.chip-row:empty{display:none}
+.chip{padding:7px 16px;background:var(--surface2);border:1px solid #444;border-radius:16px;color:var(--text);white-space:nowrap;font-size:14px;cursor:pointer}
+.chip:hover{background:#333}
+.filter-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.toggle-switch{position:relative;display:inline-flex;align-items:center;width:48px;height:36px;flex-shrink:0;cursor:pointer}
+.toggle-switch input{appearance:none;-webkit-appearance:none;width:44px;height:24px;margin:0 2px;background:#555;border:none;border-radius:24px;position:relative;cursor:pointer;transition:.3s;flex-shrink:0}
+.toggle-switch input:before{position:absolute;content:"";height:18px;width:18px;left:3px;bottom:3px;background:#fff;transition:.3s;border-radius:50%}
+.toggle-switch input:checked{background:var(--primary)}
+.toggle-switch input:checked:before{transform:translateX(20px);background:var(--primary-dark)}
+.toggle-switch input:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.slider{display:none}
+.filter-label{font-size:14px}
+#keyword-input{flex:1;min-width:120px;padding:9px;border-radius:6px;border:1px solid #444;background:var(--surface);color:var(--text);font-size:15px}
+#keyword-input:disabled{opacity:.5}
+.date-btn-group{display:flex;align-items:center;background:var(--surface2);border:1px solid #444;border-radius:6px;padding:0 4px}
+#date-input{background:transparent;border:none;color:var(--text);padding:8px 4px;font-size:14px;outline:none;color-scheme:dark;min-height:36px}
+#clear-date-btn{background:none;border:none;color:var(--text);font-size:18px;padding:0 10px;cursor:pointer;display:none}
+.scroll-hint{flex-shrink:0;text-align:center;font-size:12px;color:var(--muted);padding:4px 8px;background:var(--bg)}
+.scroll-hint a{color:var(--muted);text-decoration:none;padding:6px;display:inline-block}
+.scroll-hint a:hover{color:var(--primary)}
+
+#main-container{flex:1;position:relative;overflow:hidden;width:100%;min-height:0}
+#map{position:absolute;top:0;left:0;background:#aad3df}
+#toggle-panel-btn{position:absolute;top:10px;left:50px;z-index:1000;background:var(--surface2);color:var(--primary);border:1px solid #444;padding:8px 12px;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 2px 5px rgba(0,0,0,.5)}
+#toggle-panel-btn:hover{background:#333}
+#notam-panel{background:var(--surface2);display:flex;flex-direction:column;padding:12px;box-shadow:0 -4px 10px rgba(0,0,0,.5);z-index:1000;overflow:hidden}
+@media(max-width:768px){
+  #map{right:0;bottom:34dvh}
+  body.map-expanded #map{bottom:0}
+  #notam-panel{position:absolute;bottom:0;left:0;right:0;height:34dvh;border-top-left-radius:16px;border-top-right-radius:16px;border-top:1px solid #444}
+}
+@media(min-width:769px){
+  #map{right:400px;bottom:0}
+  body.map-expanded #map{right:0}
+  #notam-panel{position:absolute;top:0;right:0;bottom:0;width:400px;height:100%;border-left:1px solid #444}
+}
+.panel-header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:14px;font-weight:700;flex-shrink:0}
+#selected-count{font-size:13px;color:var(--orange)}
+.panel-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#clear-selection-btn{background:var(--surface);color:var(--orange);border:1px solid var(--orange);border-radius:4px;font-size:11px;padding:4px 8px;cursor:pointer;display:none;font-weight:700}
+#show-all-btn{background:var(--surface);color:var(--green);border:1px solid var(--green);border-radius:4px;font-size:11px;padding:4px 8px;cursor:pointer;display:none;font-weight:700}
+.panel-actions select{background:var(--surface);color:var(--text);border:1px solid #444;border-radius:4px;font-size:12px;padding:4px;cursor:pointer}
+#status-banner{display:none;flex-shrink:0;font-size:12.5px;line-height:1.5;border:1px solid var(--orange);color:#ffd9a0;background:#3a2e1f;border-radius:8px;padding:8px 10px;margin-bottom:10px}
+#notam-list{flex:1;overflow-y:auto;min-height:0;padding-bottom:10px;display:flex;flex-direction:column;gap:8px}
+.notam-card{background:var(--card);padding:12px;border-radius:12px;cursor:pointer;border:1px solid transparent;position:relative}
+.notam-card:active{background:#444}
+.notam-card.selected{border-color:var(--orange);background:#3a2e1f}
+.notam-card.hidden-item{opacity:.45;border:1px dashed #666;background:#222}
+.notam-id{font-size:14px;color:var(--primary);font-weight:700;margin-bottom:4px}
+.notam-text{font-size:13px;color:var(--sub);white-space:pre-wrap;word-break:break-word;display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;padding-right:64px}
+.details-btn{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--primary);font-size:14px;font-weight:700;cursor:pointer;padding:8px}
+.details-btn:hover{text-decoration:underline}
+.empty-msg{color:var(--sub);font-size:14px;line-height:1.7;padding:16px 8px}
+.overlay{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.8);display:none;justify-content:center;align-items:center;flex-direction:column;z-index:3000;color:#fff}
+.spinner{border:4px solid rgba(255,255,255,.3);border-top:4px solid var(--primary);border-radius:50%;width:40px;height:40px;animation:spin 1s linear infinite;margin-bottom:10px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;justify-content:center;align-items:center;z-index:4000;padding:16px}
+.modal-content{background:var(--surface2);width:100%;max-width:560px;max-height:82dvh;border-radius:16px;display:flex;flex-direction:column;box-shadow:0 10px 25px rgba(0,0,0,.8);overflow:hidden}
+.modal-header{padding:20px 20px 10px;font-size:18px;font-weight:700;color:var(--primary);border-bottom:1px solid #444}
+.modal-body{padding:16px 20px 20px;overflow-y:auto;flex:1;font-size:14px;white-space:pre-wrap;word-break:break-word;line-height:1.6}
+.modal-footer{padding:10px 20px 16px;display:flex;justify-content:flex-end;gap:10px}
+.modal-btn{background:none;border:none;color:var(--primary);font-size:16px;font-weight:700;cursor:pointer;padding:10px 16px}
+.modal-btn:hover{background:rgba(255,255,255,.1);border-radius:8px}
+.graticule-label{color:rgba(255,255,255,.9);font-size:10px;font-weight:600;text-shadow:1px 1px 1px rgba(0,0,0,.7),-1px -1px 1px rgba(0,0,0,.7),1px -1px 1px rgba(0,0,0,.7),-1px 1px 1px rgba(0,0,0,.7);pointer-events:none;white-space:nowrap;text-align:center;line-height:14px}
+.leaflet-container{font:inherit}
+
+/* ---------- Content below the map ---------- */
+.content{max-width:860px;margin:0 auto;padding:8px 20px 24px}
+.content section{padding:26px 0 6px;border-top:1px solid #2c2c2c}
+.content section:first-child{border-top:none}
+.content h2{color:var(--primary);font-size:22px;margin:0 0 14px;line-height:1.35}
+.content h3{color:#fff;font-size:16.5px;margin:22px 0 8px}
+.content p,.content li{color:#d6d6d6;font-size:15.5px;line-height:1.75}
+.content p{margin:0 0 14px}
+.content ul,.content ol{margin:0 0 14px;padding-left:22px}
+.content li{margin-bottom:7px}
+.content strong{color:#fff}
+code{background:#262626;border:1px solid #3a3a3a;border-radius:4px;padding:1px 6px;font-size:.92em;color:#ffd9a0;word-break:break-word}
+.code-box{background:#161616;border:1px solid #444;border-radius:8px;padding:14px 16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;color:#ffb74d;margin:14px 0;white-space:pre-wrap;word-break:break-word;line-height:1.65}
+.example-note{font-size:13px;color:var(--muted)}
+table.decode{width:100%;border-collapse:collapse;margin:14px 0 18px;font-size:14.5px}
+table.decode th,table.decode td{border:1px solid #383838;padding:10px 12px;text-align:left;vertical-align:top;line-height:1.6}
+table.decode th{background:var(--surface);color:var(--primary);white-space:nowrap;width:64px;font-size:15px}
+table.decode td{color:#d6d6d6}
+table.decode td:first-of-type{white-space:nowrap;color:#fff;font-weight:600;width:150px}
+@media(max-width:560px){table.decode td:first-of-type{white-space:normal;width:auto}}
+.preset-row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.preset-row a{display:inline-flex;align-items:center;min-height:40px;padding:8px 16px;background:var(--surface2);border:1px solid #4a4a4a;border-radius:20px;color:var(--text);text-decoration:none;font-size:14px;font-weight:600}
+.preset-row a:hover{border-color:var(--primary);color:var(--primary)}
+.guide-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:640px){.guide-list{grid-template-columns:1fr}}
+.guide-list a{display:block;height:100%;padding:14px 16px;background:var(--surface);border:1px solid #383838;border-radius:10px;text-decoration:none}
+.guide-list a:hover{border-color:var(--primary)}
+.guide-list .g-title{display:block;color:#fff;font-weight:700;font-size:15px;margin-bottom:4px;line-height:1.45}
+.guide-list .g-desc{display:block;color:var(--sub);font-size:13.5px;line-height:1.6}
+details.faq{background:var(--surface);border:1px solid #383838;border-radius:10px;padding:4px 16px;margin-bottom:10px}
+details.faq summary{cursor:pointer;font-weight:700;color:#fff;font-size:15.5px;padding:12px 0;min-height:36px}
+details.faq p{margin:0 0 14px}
+.callout{background:#241f33;border:1px solid #4a3f73;border-radius:10px;padding:16px 18px;margin:16px 0}
+.callout p{margin:0}
+.disclaimer{background:#2a2118;border:1px solid #6b4d26;border-radius:10px;padding:16px 18px}
+.disclaimer p{margin:0 0 10px}
+.disclaimer p:last-child{margin-bottom:0}
+footer{background:var(--surface);border-top:1px solid #333;padding:26px 20px 34px;text-align:center;font-size:13px;color:var(--muted);margin-top:26px}
+.footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 18px;margin-bottom:12px}
+.footer-links a{color:var(--sub);text-decoration:none;font-weight:700;padding:8px 4px}
+.footer-links a:hover{color:var(--primary)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.spinner{animation-duration:2.4s}}
+</style>
+</head>
+<body>
+<div class="tool">
+  <div id="header-container">
+    <div class="brand-row">
+      <div class="brand-left">
+        <img src="https://www.majosystem.com/icon.png" alt="" class="brand-icon" onerror="this.style.display='none'">
+        <h1 class="brand-title">NOTAM MAP View<small>Real-time NOTAM map by ICAO code</small></h1>
+      </div>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a href="https://www.majosystem.com/en/" class="active">Map</a>
+        <a href="https://www.majosystem.com/about.html?lang=en">About &amp; Guide</a>
+        <a href="#guides">Guides</a>
+        <a href="https://www.majosystem.com/privacy.html?lang=en">Privacy Policy</a>
+        <a href="https://www.majosystem.com/contact.html?lang=en">Contact</a>
+        <a href="https://www.majosystem.com/" hreflang="ja" lang="ja">日本語</a>
+      </nav>
+      <div class="brand-right">
+        <div class="last-update-badge">Data Time: <span id="last-update-time">--/-- --:--</span></div>
+      </div>
+    </div>
+
+    <form class="search-row" onsubmit="event.preventDefault(); handleSearchSubmit();">
+      <label for="search-input">ICAO Code</label>
+      <input type="text" id="search-input" value="RJJJ" placeholder="e.g. RJJJ RJTT EGLL KZLA" autocapitalize="characters" inputmode="search" autocomplete="off" autocorrect="off" spellcheck="false">
+      <button type="submit" class="search-btn">Search</button>
+    </form>
+
+    <div id="header-collapsible">
+      <div class="chip-row" id="history-chips" aria-label="Recent searches"></div>
+      <div class="filter-row">
+        <label class="toggle-switch" title="Enable keyword filter">
+          <input type="checkbox" id="filter-toggle" onchange="toggleFilter()" aria-label="Enable keyword filter">
+          <span class="slider"></span>
+        </label>
+        <span class="filter-label">Filter</span>
+        <input type="text" id="keyword-input" placeholder="Keyword, e.g. GNSS" disabled oninput="applyFilters()" aria-label="Keyword filter">
+        <div class="date-btn-group">
+          <input type="date" id="date-input" onchange="onDateChange()" aria-label="Show NOTAMs active on this date (UTC)">
+          <button type="button" id="clear-date-btn" onclick="clearDate()" aria-label="Clear date">×</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="main-container">
+    <div id="map"></div>
+    <button type="button" id="toggle-panel-btn" onclick="toggleNotamPanel()">⛶ Expand Map</button>
+    <div id="notam-panel">
+      <div class="panel-header">
+        <div><span id="list-title">NOTAM List</span> <span id="selected-count">[Selected: 0]</span></div>
+        <div class="panel-actions">
+          <button type="button" id="show-all-btn" onclick="showAllNotams()">View All</button>
+          <button type="button" id="clear-selection-btn" onclick="clearSelection()">Clear Selection</button>
+          <select id="sort-type" onchange="applyFilters()" aria-label="Sort by">
+            <option value="id">By ID</option>
+            <option value="date">By Date</option>
+          </select>
+          <select id="sort-order" onchange="applyFilters()" aria-label="Sort order">
+            <option value="asc">Asc</option>
+            <option value="desc">Desc</option>
+          </select>
+        </div>
+      </div>
+      <div id="status-banner" role="status"></div>
+      <div id="notam-list"></div>
+    </div>
+    <div id="loading" class="overlay">
+      <div class="spinner"></div>
+      <div>Fetching NOTAMs…</div>
+    </div>
+  </div>
+  <div class="scroll-hint"><a href="#how-to-use">How to use this map, how to read a NOTAM, and FAQs ↓</a></div>
+</div>
+
+<main class="content">
+  <section id="how-to-use">
+    <h2>See NOTAMs on a map, not just in text</h2>
+    <p>A NOTAM (Notice to Air Missions) warns pilots and operators about things that affect a flight: a closed runway, a temporary restricted area, an unserviceable navigation aid, military exercises, or interference with satellite navigation. The messages themselves are terse blocks of abbreviations and coordinates, which makes it hard to tell at a glance <em>where</em> a restriction actually is and whether it touches your route.</p>
+    <p>NOTAM MAP View reads the coordinates inside each NOTAM and draws them: bounded areas become polygons, circular areas become circles, and routes become lines. Enter an ICAO code above and the current NOTAMs for that airport or airspace appear on the map and in the list beside it. The page opens with the Fukuoka FIR (<code>RJJJ</code>) already loaded so you can see how it works before typing anything.</p>
+
+    <h3>How to use</h3>
+    <ol>
+      <li><strong>Enter one or more ICAO codes</strong> — an airport such as <code>RJTT</code> (Tokyo Haneda) or <code>EGLL</code> (London Heathrow), or a whole Flight Information Region such as <code>RJJJ</code> (Fukuoka FIR) or <code>EGTT</code> (London FIR). Separate multiple codes with spaces to search them together, then press <strong>Search</strong>. Recent searches are kept as shortcuts under the search box.</li>
+      <li><strong>Read the map and the list together.</strong> Orange shapes are the areas and routes described in the NOTAMs. Clicking a shape, or <strong>Details</strong> on a card, opens the full original text.</li>
+      <li><strong>Tap cards to isolate.</strong> Selecting one or more cards redraws the map with only those NOTAMs, which is the fastest way to untangle a busy FIR. <strong>Clear Selection</strong> brings everything back.</li>
+      <li><strong>Filter by keyword or date.</strong> Switch on <strong>Filter</strong> and type a word such as <code>GNSS</code>, <code>RWY</code> or <code>TFR</code> to keep only matching NOTAMs, or pick a date to see only the NOTAMs in force on that day (UTC). You can also sort by NOTAM number or by start date.</li>
+      <li><strong>Hide the noise.</strong> From the details view you can hide a NOTAM you have already checked; <strong>View All</strong> restores hidden items. <strong>Expand Map</strong> hides the list when you want the full screen for the map.</li>
+    </ol>
+    <p>The <strong>Data Time</strong> badge at the top shows when the server data behind the current results was last updated, so you can judge how fresh what you are looking at is.</p>
+
+    <h3>Try a preset search</h3>
+    <div class="preset-row">
+      <a href="?icao=RJJJ">Fukuoka FIR (RJJJ)</a>
+      <a href="?icao=RJTT">Tokyo Haneda (RJTT)</a>
+      <a href="?icao=EGLL">London Heathrow (EGLL)</a>
+      <a href="?icao=RJJJ&amp;keyword=GNSS&amp;filter=1">GNSS NOTAMs in Japan</a>
+      <a href="?icao=EGTT&amp;keyword=GPS&amp;filter=1">GPS NOTAMs, London FIR</a>
+    </div>
+
+    <h3>Looking for a GNSS jamming map?</h3>
+    <p>Warnings about GNSS jamming and spoofing — where satellite navigation is unreliable or actively misleading — are issued as ordinary NOTAMs, often covering a large polygon across part of an FIR. There is no separate feed for them, which is why a dedicated “GNSS jamming map” is really a filtered NOTAM map. That is exactly what the keyword filter does here: search the FIR you care about, switch the filter on, and enter <code>GNSS</code>, <code>GPS</code> or <code>JAMMING</code>. The affected areas stay on the map and everything else disappears. Our guide to <a href="https://www.majosystem.com/article-gps-jamming.html?lang=en">reading GNSS/GPS jamming and spoofing NOTAMs</a> explains the wording you will see, such as <code>GNSS UNREL</code> and <code>RAIM NOT AVBL</code>.</p>
+  </section>
+
+  <section id="how-to-read">
+    <h2>How to read a NOTAM</h2>
+    <p>An ICAO-format NOTAM is built from labelled items. Once you know what each letter means, most messages take a few seconds to decode. Here is a simplified example of the kind of message this tool plots:</p>
+    <div class="code-box">A0123/26 NOTAMN
+Q) RJJJ/QARLC/IV/NBO/E/000/999/3500N13800E050
+A) RJJJ
+B) 2612200000 C) 2612312359
+E) TEMPO RESTRICTED AREA ESTABLISHED WI AREA BOUNDED BY
+3500N13800E-3600N14000E-3500N14100E-3400N13930E-3500N13800E
+F) SFC G) FL200</div>
+    <p class="example-note">Illustrative example only — not a real NOTAM. Dates are YYMMDDHHMM in UTC, so this one runs from 20 December 2026, 00:00 UTC to 31 December 2026, 23:59 UTC.</p>
+    <table class="decode">
+      <tr><th>Item</th><td>Meaning</td><td>In the example</td></tr>
+      <tr><th>Q</th><td>Qualifier line</td><td><code>RJJJ</code> is the FIR. <code>QARLC</code> is the Q-code: subject <code>AR</code> (area) with condition <code>LC</code> (closed/restricted). Then traffic type, purpose, scope, lower/upper limits, and finally the centre coordinates with a radius in nautical miles (<code>050</code> = 50 NM) used for filtering.</td></tr>
+      <tr><th>A</th><td>Location</td><td>The airport or FIR the NOTAM applies to — here the Fukuoka FIR, <code>RJJJ</code>.</td></tr>
+      <tr><th>B</th><td>Start of validity</td><td><code>2612200000</code> — when it takes effect, in UTC.</td></tr>
+      <tr><th>C</th><td>End of validity</td><td><code>2612312359</code>, or <code>PERM</code> for a permanent change. <code>EST</code> after the time means the end is estimated.</td></tr>
+      <tr><th>D</th><td>Schedule</td><td>Present only when the NOTAM is active at certain times within B–C, e.g. daily 0100–0500. Absent here, so it applies continuously.</td></tr>
+      <tr><th>E</th><td>Plain-language text</td><td>The actual message, in ICAO abbreviations. The coordinates in this item are what this tool draws as the polygon.</td></tr>
+      <tr><th>F</th><td>Lower limit</td><td><code>SFC</code> — from the surface. Could also be an altitude such as <code>3000FT AMSL</code>.</td></tr>
+      <tr><th>G</th><td>Upper limit</td><td><code>FL200</code> — up to flight level 200 (about 20,000 ft on standard pressure). <code>UNL</code> means unlimited.</td></tr>
+    </table>
+    <p>Two habits make NOTAMs much easier: always check B and C first, because a dramatic-sounding restriction may not start until next week; and treat the Q-line radius as a rough filter circle, not the real boundary — the real shape is in item E, which is why plotting it matters.</p>
+  </section>
+
+  <section id="features">
+    <h2>Features</h2>
+    <ul>
+      <li><strong>Multiple ICAO codes at once</strong> — combine an airport and its FIR, or several airports along a route, in one search.</li>
+      <li><strong>Shapes drawn from the text</strong> — polygons for bounded areas, circles for radius-based areas, lines for routes and airways, with a latitude/longitude graticule for reference.</li>
+      <li><strong>Keyword and date filters</strong> — isolate GNSS interference, runway closures, TFRs or anything else by word, and check what will be in force on a future date.</li>
+      <li><strong>Selection and hiding</strong> — focus the map on the NOTAMs you are assessing and hide the ones you have already dealt with.</li>
+      <li><strong>Shareable preset links</strong> — add <code>?icao=</code>, <code>?keyword=</code> and <code>?filter=1</code> to the address to open the map already searched and filtered, as in the preset buttons above.</li>
+      <li><strong>Free, no account</strong> — works in any modern browser on phone or desktop; the list moves to the bottom of the screen on small displays.</li>
+    </ul>
+  </section>
+
+  <section id="guides">
+    <h2>Guides</h2>
+    <p>Short explanations of the terms that come up most often in NOTAMs:</p>
+    <ul class="guide-list">
+      <li><a href="https://www.majosystem.com/article-gps-jamming.html?lang=en"><span class="g-title">GNSS/GPS jamming &amp; spoofing NOTAMs</span><span class="g-desc">What “GNSS UNREL” and “RAIM NOT AVBL” mean, and how to see the affected area.</span></a></li>
+      <li><a href="https://www.majosystem.com/article-notam.html?lang=en"><span class="g-title">NOTAM basics: how to read one</span><span class="g-desc">The Q line and items A–G explained for first-time readers.</span></a></li>
+      <li><a href="https://www.majosystem.com/article-tfr.html?lang=en"><span class="g-title">TFR — temporary flight restrictions</span><span class="g-desc">Why airspace is closed around VIP movements, events and emergencies.</span></a></li>
+      <li><a href="https://www.majosystem.com/article-snowtam.html?lang=en"><span class="g-title">SNOWTAM and runway condition codes</span><span class="g-desc">How winter runway state is reported, including RWYCC.</span></a></li>
+    </ul>
+  </section>
+
+  <section id="faq">
+    <h2>Frequently asked questions</h2>
+    <details class="faq">
+      <summary>What is a NOTAM?</summary>
+      <p>A NOTAM (Notice to Air Missions, formerly Notice to Airmen) is an official notice about anything that could affect a flight: closed runways or taxiways, restricted or danger areas, unserviceable navigation aids or lighting, obstacles, military activity, and interference with satellite navigation. They are issued by each country's aeronautical information service and distributed worldwide in a standard ICAO format.</p>
+    </details>
+    <details class="faq">
+      <summary>What code do I type — ICAO or IATA?</summary>
+      <p>ICAO codes: four letters, such as <code>RJTT</code> for Tokyo Haneda (IATA: HND) or <code>EGLL</code> for London Heathrow (IATA: LHR). You can also enter an FIR code such as <code>RJJJ</code> or <code>EGTT</code> to get the wide-area NOTAMs for that region, which is where most airspace restrictions and GNSS interference warnings live.</p>
+    </details>
+    <details class="faq">
+      <summary>Why does a NOTAM in the list have no shape on the map?</summary>
+      <p>Not every NOTAM describes a mappable area. A runway-lighting outage or a changed opening hour has no boundary to draw, and some messages reference a named area without listing coordinates. Those NOTAMs still appear in the list with their full text; only messages containing coordinates produce polygons, circles or lines.</p>
+    </details>
+    <details class="faq">
+      <summary>How do I see only GNSS jamming or GPS interference areas?</summary>
+      <p>Search the FIR you are interested in, turn on the Filter switch, and type <code>GNSS</code> (or <code>GPS</code> / <code>JAMMING</code>). Only NOTAMs containing that word remain, with their areas drawn on the map. The preset buttons above do this in one tap.</p>
+    </details>
+    <details class="faq">
+      <summary>How current is the data?</summary>
+      <p>Each search fetches the latest data held on the server, and the Data Time badge shows when that data was last updated. NOTAMs can be issued, replaced or cancelled at any moment, so treat the badge — and the B/C validity times in each message — as part of reading the result.</p>
+    </details>
+    <details class="faq">
+      <summary>Can I use this for actual flight planning?</summary>
+      <p>No. This is a visualisation and study aid. For any real operation, brief from official sources — your national AIS / NOTAM office, your operator's briefing system, or an approved flight-planning provider — and follow your operator's procedures.</p>
+    </details>
+  </section>
+
+  <section id="about">
+    <h2>About the operator</h2>
+    <p>NOTAM MAP View is built and run by <strong>majosystem</strong>, an independent developer. It started from a simple frustration: NOTAMs describe areas with strings of coordinates, and reading them as text makes it needlessly hard to see whether a restriction overlaps the airspace you care about. The tool parses those coordinates and draws them, so the geography is visible at a glance. The same map is available in <a href="https://www.majosystem.com/" hreflang="ja">Japanese</a>. Corrections and suggestions are welcome via the <a href="https://www.majosystem.com/contact.html?lang=en">contact page</a>.</p>
+
+    <h3>Data sources</h3>
+    <p>NOTAM data is retrieved from the site's server API, which serves current NOTAMs for the ICAO code requested; the Data Time badge reflects the freshness of that data. The base map is © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, rendered with the <a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a> library. Shapes are derived automatically from coordinates in the NOTAM text, so a shape is only as precise as the message it came from.</p>
+  </section>
+
+  <section id="disclaimer">
+    <h2>Disclaimer</h2>
+    <div class="disclaimer">
+      <p>NOTAM MAP View is provided for general information, study and situational awareness only. It is <strong>not</strong> an official aeronautical information service and must not be used as the basis for flight planning, navigation, or any operational decision.</p>
+      <p>Data may be delayed, incomplete, or drawn incorrectly where a NOTAM's coordinates are ambiguous. Always confirm NOTAMs through official AIS channels and your operator's briefing before flying. majosystem accepts no liability for decisions made using this site.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-links">
+    <a href="https://www.majosystem.com/en/">Map Home</a>
+    <a href="https://www.majosystem.com/about.html?lang=en">About &amp; Guide</a>
+    <a href="https://www.majosystem.com/privacy.html?lang=en">Privacy Policy</a>
+    <a href="https://www.majosystem.com/contact.html?lang=en">Contact</a>
+    <a href="https://www.majosystem.com/" hreflang="ja" lang="ja">日本語版</a>
+  </div>
+  <div>© 2026 NOTAM MAP View (majosystem). Map data © OpenStreetMap contributors.</div>
+</footer>
+
+<div id="details-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-content">
+    <div class="modal-header" id="modal-title"></div>
+    <div class="modal-body" id="modal-text"></div>
+    <div class="modal-footer">
+      <button type="button" class="modal-btn" id="details-modal-hide" onclick="toggleHideCurrentNotam()">Hide</button>
+      <button type="button" class="modal-btn" onclick="closeDetailsModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function(){
+'use strict';
+var DEFAULT_ICAO = 'RJJJ';
+var allFetchedNotams = [], displayedNotams = [];
+var selectedIds = new Set(), hiddenIds = new Set();
+var currentModalNotamId = null, isMapExpanded = false;
+var searchHistory = [];
+try { searchHistory = JSON.parse(localStorage.getItem('notam_history') || '[]'); } catch(e) { searchHistory = []; }
+
+function $(id){ return document.getElementById(id); }
+function escapeHtml(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+
+/* ---------- Map ---------- */
+var hasLeaflet = (typeof L !== 'undefined');
+var map = null, mapLayers = null, graticuleLayer = null;
+if (hasLeaflet){
+  map = L.map('map', { zoomControl:false, preferCanvas:true, worldCopyJump:true }).setView([35.5, 139.7], 5);
+  L.control.zoom({ position:'topleft' }).addTo(map);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
+  }).addTo(map);
+  mapLayers = L.layerGroup().addTo(map);
+  graticuleLayer = L.layerGroup().addTo(map);
+} else {
+  $('map').innerHTML = '<div style="padding:70px 24px 24px;color:#333;font-size:14px;line-height:1.6">The map library could not be loaded, so shapes cannot be drawn here. The NOTAM list still works; on majosystem.com the map loads normally. Map data \u00a9 OpenStreetMap contributors.</div>';
+}
+
+function gridStep(z){ return z<3?20 : z<4.5?10 : z<6.5?5 : z<8.5?2 : z<10?1 : 0.5; }
+function fmtDeg(v){ var r = Math.round(v*100)/100; return String(r); }
+function lonLabel(lon){
+  var w = ((lon+180)%360+360)%360-180;
+  if (Math.abs(w) < 1e-9) return '0°';
+  if (Math.abs(Math.abs(w)-180) < 1e-9) return '180°';
+  return w < 0 ? fmtDeg(-w)+'°W' : fmtDeg(w)+'°E';
+}
+function latLabel(lat){
+  if (Math.abs(lat) < 1e-9) return '0°';
+  return lat < 0 ? fmtDeg(-lat)+'°S' : fmtDeg(lat)+'°N';
+}
+function drawGraticule(){
+  if (!map || !graticuleLayer) return;
+  graticuleLayer.clearLayers();
+  var b = map.getBounds(), step = gridStep(map.getZoom());
+  var style = { color:'rgba(0,0,0,0.25)', weight:1, interactive:false };
+  var labelEvery = Math.max(step*3, 6);
+  var lon, lat, pts, i;
+  for (lon = Math.floor(b.getWest()/step)*step; lon <= b.getEast(); lon += step){
+    pts = [];
+    for (lat = Math.max(-85, b.getSouth()); lat <= Math.min(85, b.getNorth()); lat += step/2) pts.push([lat, lon]);
+    if (pts.length > 1) L.polyline(pts, style).addTo(graticuleLayer);
+    for (lat = Math.floor(b.getSouth()/labelEvery)*labelEvery; lat <= b.getNorth(); lat += labelEvery){
+      if (lat < -85 || lat > 85) continue;
+      L.marker([lat + step*0.15, lon], { interactive:false,
+        icon: L.divIcon({ className:'graticule-label', html: lonLabel(lon), iconSize:[54,14], iconAnchor:[27,7] })
+      }).addTo(graticuleLayer);
+    }
+  }
+  for (lat = Math.floor(Math.max(-85,b.getSouth())/step)*step; lat <= Math.min(85,b.getNorth()); lat += step){
+    pts = [];
+    for (lon = b.getWest(); lon <= b.getEast(); lon += step/2) pts.push([lat, lon]);
+    if (pts.length > 1) L.polyline(pts, style).addTo(graticuleLayer);
+    for (lon = Math.floor(b.getWest()/labelEvery)*labelEvery; lon <= b.getEast(); lon += labelEvery){
+      L.marker([lat, lon + step*0.15], { interactive:false,
+        icon: L.divIcon({ className:'graticule-label', html: latLabel(lat), iconSize:[54,14], iconAnchor:[27,7] })
+      }).addTo(graticuleLayer);
+    }
+  }
+}
+if (map) map.on('moveend zoomend', drawGraticule);
+drawGraticule();
+window.addEventListener('resize', function(){ if (map) map.invalidateSize(); drawGraticule(); });
+
+/* ---------- NOTAM parsing ---------- */
+function calculateCoordinate(numStr, dirStr){
+  try {
+    var parts = numStr.split('.'), base = parts[0];
+    var dec = parts.length > 1 ? parseFloat('0.' + parts[1]) : 0;
+    var coord;
+    if (base.length === 4 || base.length === 5){
+      var d1 = base.length === 4 ? 2 : 3;
+      coord = parseFloat(base.substring(0,d1)) + (parseFloat(base.substring(d1,d1+2)) + dec) / 60;
+    } else if (base.length === 6 || base.length === 7){
+      var d2 = base.length === 6 ? 2 : 3;
+      coord = parseFloat(base.substring(0,d2)) + parseFloat(base.substring(d2,d2+2)) / 60 +
+              (parseFloat(base.substring(d2+2,d2+4)) + dec) / 3600;
+    } else return null;
+    if (dirStr === 'S' || dirStr === 'W') coord = -coord;
+    return coord;
+  } catch(e){ return null; }
+}
+
+function parseCoordinateGroups(text){
+  var noQ = text.replace(/Q\)[\s\S]*?A\)/g, 'A)');
+  var blocks = noQ.split(/(?=\(\d+\)|\b\d+\.\s|\n\s*\n)/);
+  var allGroups = [];
+  blocks.forEach(function(block){
+    var clean = block.replace(/\s+/g, ''), locations = [], m;
+    var reSuffix = /(\d{4,6}(?:\.\d+)?)(N|S)(\d{5,7}(?:\.\d+)?)(E|W)/g;
+    while ((m = reSuffix.exec(clean)) !== null){
+      var la = calculateCoordinate(m[1], m[2]), lo = calculateCoordinate(m[3], m[4]);
+      if (la !== null && lo !== null) locations.push([la, lo]);
+    }
+    var rePrefix = /(N|S)(\d{4,6}(?:\.\d+)?)(E|W)(\d{5,7}(?:\.\d+)?)/g;
+    while ((m = rePrefix.exec(clean)) !== null){
+      var la2 = calculateCoordinate(m[2], m[1]), lo2 = calculateCoordinate(m[4], m[3]);
+      if (la2 !== null && lo2 !== null) locations.push([la2, lo2]);
+    }
+    if (!locations.length) return;
+    var group = [];
+    locations.forEach(function(loc){
+      if (!group.length){ group.push(loc); return; }
+      var last = group[group.length-1];
+      if (Math.abs(last[0]-loc[0]) > 30 || Math.abs(last[1]-loc[1]) > 30){
+        if (group.length >= 2) allGroups.push(group);
+        group = [loc];
+      } else group.push(loc);
+    });
+    if (group.length) allGroups.push(group);
+  });
+  return allGroups;
+}
+
+function buildNotam(id, text){
+  var isArea = /BOUNDED|LINE JOINING|AREA|POLYGON|\bWI\b|\bWI:|WITHIN/i.test(text);
+  var isCircle = /CIRCLE|RADIUS/i.test(text);
+  var qCenter = null, radiusMeters = null;
+  var qm = text.match(/Q\).*?\/(\d{4})(N|S)(\d{5})(E|W)(\d{3})/);
+  if (qm){
+    qCenter = [calculateCoordinate(qm[1], qm[2]), calculateCoordinate(qm[3], qm[4])];
+    radiusMeters = parseFloat(qm[5]) * 1852;
+  }
+  var groups = parseCoordinateGroups(text);
+  if (!groups.length && qCenter && qCenter[0] !== null) groups.push([qCenter]);
+  return { id:id, text:text, groups:groups, isArea:isArea, isCircle:isCircle, radiusMeters:radiusMeters };
+}
+
+function fmtDate(dStr){
+  if (!dStr) return '';
+  var d = new Date(dStr);
+  if (isNaN(d.getTime())) return '';
+  function p(n){ return String(n).padStart(2,'0'); }
+  return String(d.getUTCFullYear()).slice(-2) + p(d.getUTCMonth()+1) + p(d.getUTCDate()) + p(d.getUTCHours()) + p(d.getUTCMinutes());
+}
+
+function extractNotams(json){
+  var list = [];
+  var items = (json && json.data && json.data.geojson) || [];
+  items.forEach(function(item){
+    var props = item.properties || {};
+    var notamObj = (props.coreNOTAMData && props.coreNOTAMData.notam) || null;
+    if (!notamObj) return;
+    var candidates = [props.rawText, props.rawNotam, props.traditionalMessage,
+                      notamObj.rawText, notamObj.rawNotam, notamObj.traditionalMessage];
+    var raw = '';
+    for (var i = 0; i < candidates.length; i++){
+      if (candidates[i] && typeof candidates[i] === 'string' && candidates[i].indexOf('B)') !== -1){ raw = candidates[i]; break; }
+    }
+    var text = raw;
+    if (!text){
+      var q = notamObj.qLine || notamObj.qCode || notamObj.q || '';
+      var a = notamObj.location || notamObj.aCode || notamObj.a || '';
+      var b = notamObj.bCode || notamObj.b || fmtDate(notamObj.effectiveStart);
+      var c = notamObj.cCode || notamObj.c || fmtDate(notamObj.effectiveEnd);
+      if (!c && notamObj.effectiveEnd === null) c = 'PERM';
+      var d = notamObj.dCode || notamObj.d || notamObj.schedule || '';
+      var e = notamObj.eCode || notamObj.text || notamObj.e || '';
+      var f = notamObj.fCode || notamObj.f || notamObj.lowerLimit || '';
+      var g = notamObj.gCode || notamObj.g || notamObj.upperLimit || '';
+      function line(label, v){ return v ? (v.indexOf(label + ')') === 0 ? v : label + ') ' + v) : ''; }
+      var parts = [];
+      if (notamObj.number) parts.push(notamObj.number + ' ' + (notamObj.type || 'NOTAMN'));
+      if (q) parts.push(line('Q', q));
+      if (a) parts.push(line('A', a));
+      var bc = [line('B', b), line('C', c)].filter(Boolean).join(' ');
+      if (bc) parts.push(bc);
+      if (d) parts.push(line('D', d));
+      if (e) parts.push(line('E', e));
+      var fg = [line('F', f), line('G', g)].filter(Boolean).join(' ');
+      if (fg) parts.push(fg);
+      text = parts.join('\n').trim();
+    }
+    if (!text || !text.trim()) return;
+    var id = notamObj.number || '';
+    if (!id || id.indexOf('NMS_ID') === 0){
+      var mm = text.match(/([A-Z]\d{4}\/\d{2})/);
+      id = mm ? mm[1] : (notamObj.id || 'NOTAM');
+    }
+    list.push(buildNotam(id, text));
+  });
+  return list;
+}
+
+function extractDates(text){
+  var clean = text.replace(/\s+/g,'').toUpperCase();
+  var bm = clean.match(/B\)(\d{10})/), cm = clean.match(/C\)(\d{10}|PERM)/);
+  function parse(s){
+    var y = parseInt(s.substring(0,2),10);
+    y = y >= 50 ? 1900 + y : 2000 + y;
+    return Date.UTC(y, parseInt(s.substring(2,4),10)-1, parseInt(s.substring(4,6),10),
+                    parseInt(s.substring(6,8),10), parseInt(s.substring(8,10),10));
+  }
+  return {
+    start: bm ? parse(bm[1]) : 0,
+    end: cm ? (cm[1] === 'PERM' ? Number.MAX_SAFE_INTEGER : parse(cm[1])) : Number.MAX_SAFE_INTEGER
+  };
+}
+
+/* ---------- Sample fallback (preview / API unavailable) ---------- */
+function sampleNotams(){
+  var raw = [
+    ['SAMPLE 1',
+     'SAMPLE NOTAMN\nQ) RJJJ/QARLC/IV/NBO/E/000/999/3500N13930E080\nA) RJJJ\nB) 2612200000 C) 2612312359\nE) SAMPLE DATA FOR PREVIEW ONLY - NOT A REAL NOTAM. TEMPO RESTRICTED AREA WI AREA BOUNDED BY 3500N13800E-3600N14000E-3500N14100E-3400N13930E-3500N13800E\nF) SFC G) FL200'],
+    ['SAMPLE 2',
+     'SAMPLE NOTAMN\nQ) RJJJ/QGWXX/IV/NBO/E/000/999/3330N13530E060\nA) RJJJ\nB) 2612200000 C) 2701312359\nE) SAMPLE DATA FOR PREVIEW ONLY - NOT A REAL NOTAM. GNSS UNREL DUE TO JAMMING WI AREA BOUNDED BY 3430N13400E-3430N13700E-3230N13700E-3230N13400E-3430N13400E. RAIM NOT AVBL\nF) SFC G) UNL'],
+    ['SAMPLE 3',
+     'SAMPLE NOTAMN\nQ) RJTT/QMRLC/IV/NBO/A/000/999/3533N13946E005\nA) RJTT\nB) 2612210100 C) 2612210600\nE) SAMPLE DATA FOR PREVIEW ONLY - NOT A REAL NOTAM. RWY 16R/34L CLSD DUE TO MAINT. CIRCLE CENTRE 3533N13946E RADIUS 5NM\nF) SFC G) 3000FT AMSL'],
+    ['SAMPLE 4',
+     'SAMPLE NOTAMN\nQ) RJJJ/QARXX/IV/BO/E/000/999/3600N14000E100\nA) RJJJ\nB) 2612200000 C) PERM\nE) SAMPLE DATA FOR PREVIEW ONLY - NOT A REAL NOTAM. RTE CHANGED VIA 3600N13830E-3650N14000E-3550N14130E\nF) FL100 G) FL240']
+  ];
+  return raw.map(function(r){ return buildNotam(r[0], r[1]); });
+}
+
+/* ---------- Fetch ---------- */
+function setStatus(msg){
+  var el = $('status-banner');
+  if (msg){ el.textContent = msg; el.style.display = 'block'; }
+  else { el.textContent = ''; el.style.display = 'none'; }
+}
+
+function fetchNotams(isAutoLoad){
+  var rawInput = $('search-input').value.trim().toUpperCase();
+  var icaos = rawInput.split(/[\s,]+/).filter(Boolean);
+  if (!icaos.length){
+    $('search-input').value = DEFAULT_ICAO;
+    icaos = [DEFAULT_ICAO];
+    rawInput = DEFAULT_ICAO;
+  }
+  if (!isAutoLoad) icaos.forEach(saveToHistory);
+  $('loading').style.display = 'flex';
+  allFetchedNotams = [];
+  selectedIds.clear(); hiddenIds.clear();
+  setStatus('');
+
+  var anyOk = false, chain = Promise.resolve();
+  icaos.forEach(function(icao){
+    chain = chain.then(function(){
+      return fetch('/api/notams?location=' + encodeURIComponent(icao) + '&_t=' + Date.now())
+        .then(function(res){
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then(function(json){
+          anyOk = true;
+          if (json && json.lastModified){
+            var d = new Date(json.lastModified * 1000);
+            $('last-update-time').textContent =
+              (d.getMonth()+1) + '/' + d.getDate() + ' ' +
+              String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+          }
+          extractNotams(json).forEach(function(p){
+            if (!allFetchedNotams.some(function(x){ return x.id === p.id && x.text === p.text; })) allFetchedNotams.push(p);
+          });
+        })
+        .catch(function(){ /* handled after all requests */ });
+    });
+  });
+
+  chain.then(function(){
+    $('loading').style.display = 'none';
+    if (!anyOk){
+      allFetchedNotams = sampleNotams();
+      $('last-update-time').textContent = 'sample';
+      setStatus('Live NOTAM data could not be loaded here, so clearly labelled sample NOTAMs are shown to demonstrate the map. On majosystem.com this search returns current data.');
+    } else if (!allFetchedNotams.length){
+      setStatus('No NOTAMs were returned for ' + icaos.join(', ') + '. Check the ICAO code, or try the surrounding FIR.');
+    }
+    try { localStorage.setItem('last_search_query', rawInput); } catch(e){}
+    applyFilters();
+    renderUI(true);
+  });
+}
+
+function handleSearchSubmit(){ fetchNotams(false); }
+
+/* ---------- Filters / sorting ---------- */
+function toggleFilter(){
+  $('keyword-input').disabled = !$('filter-toggle').checked;
+  applyFilters();
+}
+function onDateChange(){
+  $('clear-date-btn').style.display = $('date-input').value ? 'block' : 'none';
+  applyFilters();
+}
+function clearDate(){
+  $('date-input').value = '';
+  $('clear-date-btn').style.display = 'none';
+  applyFilters();
+}
+function applyFilters(){
+  var enabled = $('filter-toggle').checked;
+  var keyword = $('keyword-input').value.trim().toUpperCase();
+  var dateStr = $('date-input').value;
+  var sortType = $('sort-type').value, sortOrder = $('sort-order').value;
+  var filtered = allFetchedNotams.filter(function(n){
+    if (enabled && keyword && n.text.toUpperCase().indexOf(keyword) === -1) return false;
+    if (dateStr){
+      var p = dateStr.split('-');
+      var dayStart = Date.UTC(+p[0], +p[1]-1, +p[2], 0, 0, 0);
+      var dayEnd = Date.UTC(+p[0], +p[1]-1, +p[2], 23, 59, 59);
+      var d = extractDates(n.text);
+      if (d.start > dayEnd || d.end < dayStart) return false;
+    }
+    return true;
+  });
+  filtered.sort(function(a, b){
+    if (sortType === 'date') return extractDates(a.text).start - extractDates(b.text).start;
+    function key(id){
+      var m = id.match(/([A-Z]?)(\d+)\/(\d{2})/);
+      return m ? [parseInt(m[3],10), m[1], parseInt(m[2],10)] : [0, '', 0];
+    }
+    var ka = key(a.id), kb = key(b.id);
+    if (ka[0] !== kb[0]) return ka[0] - kb[0];
+    if (ka[1] !== kb[1]) return ka[1] < kb[1] ? -1 : 1;
+    if (ka[2] !== kb[2]) return ka[2] - kb[2];
+    return a.id.localeCompare(b.id, 'en', { numeric:true });
+  });
+  if (sortOrder === 'desc') filtered.reverse();
+  displayedNotams = filtered;
+  renderUI(false);
+}
+
+/* ---------- Rendering ---------- */
+function renderUI(autoZoom){
+  var container = $('notam-list');
+  container.innerHTML = '';
+  if (mapLayers) mapLayers.clearLayers();
+  $('list-title').textContent = 'NOTAM List (' + displayedNotams.length + (displayedNotams.length === 1 ? ' item' : ' items') + ')';
+  $('selected-count').textContent = '[Selected: ' + selectedIds.size + ']';
+  $('clear-selection-btn').style.display = selectedIds.size ? 'inline-block' : 'none';
+  $('show-all-btn').style.display = hiddenIds.size ? 'inline-block' : 'none';
+
+  if (!displayedNotams.length){
+    var empty = document.createElement('div');
+    empty.className = 'empty-msg';
+    empty.textContent = allFetchedNotams.length
+      ? 'No NOTAMs match the current keyword/date filter. Clear the filter to see all ' + allFetchedNotams.length + ' results.'
+      : 'No NOTAMs to show for this search.';
+    container.appendChild(empty);
+    return;
+  }
+
+  var frag = document.createDocumentFragment();
+  displayedNotams.forEach(function(item){
+    var card = document.createElement('div');
+    card.className = 'notam-card' + (selectedIds.has(item.id) ? ' selected' : '') + (hiddenIds.has(item.id) ? ' hidden-item' : '');
+    card.innerHTML = '<div class="notam-id">[' + escapeHtml(item.id) + ']</div>' +
+                     '<div class="notam-text">' + escapeHtml(item.text) + '</div>' +
+                     '<button type="button" class="details-btn">Details</button>';
+    card.querySelector('.details-btn').addEventListener('click', function(ev){
+      ev.stopPropagation();
+      openDetailsModal(item.id, item.text);
+    });
+    card.addEventListener('click', function(){
+      if (selectedIds.has(item.id)) selectedIds.delete(item.id); else selectedIds.add(item.id);
+      renderUI(false);
+    });
+    frag.appendChild(card);
+  });
+  container.appendChild(frag);
+
+  var bounds = hasLeaflet ? L.latLngBounds() : null, hasPoints = false;
+  var targets = displayedNotams.filter(function(n){
+    return !hiddenIds.has(n.id) && (!selectedIds.size || selectedIds.has(n.id));
+  });
+  if (hasLeaflet) targets.forEach(function(item){
+    var isRoute = /RTE|ROUTE|AWY|AIRWAY|DCT /i.test(item.text);
+    item.groups.forEach(function(locs){
+      var layer = null;
+      if (isRoute && locs.length >= 2){
+        layer = L.polyline(locs, { color:'#ff9800', weight:4 });
+      } else if (item.isArea && locs.length >= 3){
+        layer = L.polygon(locs, { color:'#ff9800', fillColor:'#ff9800', fillOpacity:0.13 });
+      } else if (item.isCircle && locs.length === 1 && item.radiusMeters > 0){
+        layer = L.circle(locs[0], { radius:item.radiusMeters, color:'#ff9800', fillOpacity:0.13 });
+      } else if (locs.length >= 3){
+        layer = L.polygon(locs, { color:'#ff9800', fillColor:'#ff9800', fillOpacity:0.10 });
+      }
+      if (layer){
+        locs.forEach(function(ll){ bounds.extend(ll); });
+        hasPoints = true;
+        layer.on('click', function(){ openDetailsModal(item.id, item.text); });
+        layer.addTo(mapLayers);
+      }
+    });
+  });
+  if (autoZoom && hasPoints && map) map.fitBounds(bounds, { padding:[50,50], maxZoom:12 });
+}
+
+function clearSelection(){ selectedIds.clear(); renderUI(false); }
+function showAllNotams(){ hiddenIds.clear(); renderUI(false); }
+
+/* ---------- Details modal ---------- */
+function openDetailsModal(id, text){
+  currentModalNotamId = id;
+  $('modal-title').textContent = '[' + id + ']';
+  $('modal-text').textContent = text;
+  var btn = $('details-modal-hide');
+  btn.textContent = hiddenIds.has(id) ? 'Show' : 'Hide';
+  btn.style.color = hiddenIds.has(id) ? '#66bb6a' : '#ff8a80';
+  $('details-modal').style.display = 'flex';
+}
+function closeDetailsModal(){
+  $('details-modal').style.display = 'none';
+  currentModalNotamId = null;
+}
+function toggleHideCurrentNotam(){
+  if (!currentModalNotamId) return;
+  if (hiddenIds.has(currentModalNotamId)) hiddenIds.delete(currentModalNotamId);
+  else hiddenIds.add(currentModalNotamId);
+  closeDetailsModal();
+  renderUI(false);
+}
+$('details-modal').addEventListener('click', function(ev){
+  if (ev.target === this) closeDetailsModal();
+});
+document.addEventListener('keydown', function(ev){
+  if (ev.key === 'Escape') closeDetailsModal();
+});
+
+/* ---------- Panel / history ---------- */
+function toggleNotamPanel(){
+  isMapExpanded = !isMapExpanded;
+  $('notam-panel').style.display = isMapExpanded ? 'none' : 'flex';
+  $('header-collapsible').style.display = isMapExpanded ? 'none' : 'flex';
+  $('toggle-panel-btn').textContent = isMapExpanded ? '▶ Show List & Filters' : '⛶ Expand Map';
+  document.body.classList.toggle('map-expanded', isMapExpanded);
+  setTimeout(function(){ if (map) map.invalidateSize(); drawGraticule(); }, 60);
+}
+function renderHistory(){
+  var c = $('history-chips');
+  c.innerHTML = '';
+  searchHistory.forEach(function(icao){
+    var chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'chip';
+    chip.textContent = icao;
+    chip.addEventListener('click', function(){
+      $('search-input').value = icao;
+      fetchNotams(false);
+    });
+    c.appendChild(chip);
+  });
+}
+function saveToHistory(icao){
+  searchHistory = [icao].concat(searchHistory.filter(function(i){ return i !== icao; })).slice(0, 10);
+  try { localStorage.setItem('notam_history', JSON.stringify(searchHistory)); } catch(e){}
+  renderHistory();
+}
+
+/* Expose handlers used by inline attributes */
+window.handleSearchSubmit = handleSearchSubmit;
+window.toggleFilter = toggleFilter;
+window.onDateChange = onDateChange;
+window.clearDate = clearDate;
+window.applyFilters = applyFilters;
+window.toggleNotamPanel = toggleNotamPanel;
+window.clearSelection = clearSelection;
+window.showAllNotams = showAllNotams;
+window.closeDetailsModal = closeDetailsModal;
+window.toggleHideCurrentNotam = toggleHideCurrentNotam;
+
+/* ---------- Init: preset > previous query > RJJJ ---------- */
+document.addEventListener('DOMContentLoaded', function(){
+  var input = $('search-input'), composing = false;
+  input.addEventListener('compositionstart', function(){ composing = true; });
+  input.addEventListener('compositionend', function(){ composing = false; formatInput(); });
+  input.addEventListener('input', function(){ if (!composing) formatInput(); });
+  function formatInput(){
+    var start = input.selectionStart, end = input.selectionEnd;
+    var v = input.value.replace(/[Ａ-Ｚａ-ｚ０-９]/g, function(s){
+      return String.fromCharCode(s.charCodeAt(0) - 0xFEE0);
+    }).replace(/　/g, ' ').replace(/[、，]/g, ',').toUpperCase();
+    if (input.value !== v){
+      input.value = v;
+      try { input.setSelectionRange(start, end); } catch(e){}
+    }
+  }
+
+  var params = new URLSearchParams(window.location.search);
+  var presetIcao = (params.get('icao') || '').trim().toUpperCase();
+  var presetKeyword = (params.get('keyword') || '').trim();
+  var presetFilter = params.get('filter') === '1' || !!presetKeyword;
+  var lastQuery = '';
+  try { lastQuery = localStorage.getItem('last_search_query') || ''; } catch(e){}
+
+  input.value = presetIcao || lastQuery || DEFAULT_ICAO;
+  if (presetKeyword) $('keyword-input').value = presetKeyword;
+  if (presetFilter){
+    $('filter-toggle').checked = true;
+    $('keyword-input').disabled = false;
+  }
+  renderHistory();
+  if (map) map.invalidateSize();
+  drawGraticule();
+  fetchNotams(true);
+});
+})();
+</script>
+</body>
+</html>

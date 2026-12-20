@@ -1,30 +1,32 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <!-- Google Search Console 所有権確認タグ -->
-    <meta name="google-site-verification" content="qAs5C_HIV--J1RTbZB0OC53woMWOL0ZaIFP2a8SGWw8" />
-
-    <!-- Google AdSense コード -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9711360644462159"
-     crossorigin="anonymous"></script>
-
-    <!-- 正規URLの指定（SEO・ドメイン移行対策） -->
-    <link rel="canonical" href="https://www.majosystem.com/" />
-
-    <!-- 検索結果やブラウザタブに表示するアイコン -->
-    <link rel="icon" href="/icon.png" type="image/png" sizes="any">
-    <link rel="apple-touch-icon" href="/icon.png">
-
-    <!-- Google検索やSNSシェア時にタイトル・説明・画像を表示する設定 -->
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>NOTAM MAP View｜リアルタイムNOTAM地図表示・ICAO空港検索ツール</title>
-    <meta name="description" content="Real-time NOTAM Map & ICAO Airport Search Tool. ICAOコードを入力することで、リアルタイムな航空情報（NOTAM）をNOTAM Map上でビジュアルに確認できるパイロット・航空ファン向けマップアプリ。">
-    <meta property="og:title" content="NOTAM MAP View (NOTAM Map Web)">
-    <meta property="og:description" content="Real-time NOTAM Map & ICAO Airport Search Tool. ICAOコードを入力することで、リアルタイムな航空情報（NOTAM）をNOTAM Map上でビジュアルに確認できるマップアプリ。">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOTAM MAP View｜NOTAMを地図で確認できるICAOコード検索ツール</title>
+    <meta name="description" content="ICAOコードを入力すると、空港や空域のNOTAM（航空情報）を地図上にエリア・円・ルートとして描画して確認できる無料ツールです。キーワードや日付での絞り込みにも対応しています。">
+
+    <!-- Google Search Console 所有権確認タグ -->
+    <meta name="google-site-verification" content="qAs5C_HIV--J1RTbZB0OC53woMWOL0ZaIFP2a8SGWw8">
+
+    <!-- 正規URLと言語別URL（英語版は /en/ に分離） -->
+    <link rel="canonical" href="https://www.majosystem.com/">
+    <link rel="alternate" hreflang="ja" href="https://www.majosystem.com/">
+    <link rel="alternate" hreflang="en" href="https://www.majosystem.com/en/">
+    <link rel="alternate" hreflang="x-default" href="https://www.majosystem.com/">
+
+    <link rel="icon" href="https://www.majosystem.com/icon.png" type="image/png" sizes="any">
+    <link rel="apple-touch-icon" href="https://www.majosystem.com/icon.png">
+
+    <meta property="og:title" content="NOTAM MAP View｜NOTAMを地図で確認できるICAOコード検索ツール">
+    <meta property="og:description" content="ICAOコードを入力すると、空港や空域のNOTAM（航空情報）を地図上に描画して確認できる無料ツールです。">
     <meta property="og:image" content="https://www.majosystem.com/icon.png">
     <meta property="og:url" content="https://www.majosystem.com/">
     <meta property="og:type" content="website">
+    <meta property="og:locale" content="ja_JP">
+
+    <!-- Google AdSense コード -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9711360644462159" crossorigin="anonymous"></script>
 
     <!-- 構造化データ (JSON-LD) -->
     <script type="application/ld+json">
@@ -32,82 +34,52 @@
       "@context": "https://schema.org",
       "@type": "WebApplication",
       "name": "NOTAM MAP View",
-      "alternateName": ["NOTAM Map", "NOTAM MAP Web", "NOTAMマップ"],
       "url": "https://www.majosystem.com/",
       "applicationCategory": "NavigationApplication",
       "operatingSystem": "All",
-      "inLanguage": ["ja", "en"],
-      "description": "Real-time NOTAM Map and ICAO airport/airspace search tool. リアルタイムな航空情報（NOTAM）をインタラクティブなNOTAM Map上に視覚化するツール。"
+      "inLanguage": "ja",
+      "description": "ICAOコードで空港・空域のNOTAM（航空情報）を検索し、影響範囲を地図上に描画して確認できる無料ツール。",
+      "author": { "@type": "Organization", "name": "majosystem", "url": "https://www.majosystem.com/" },
+      "publisher": { "@type": "Organization", "name": "majosystem", "url": "https://www.majosystem.com/" },
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+      "dateModified": "2026-12-20"
     }
     </script>
 
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <style>
         :root {
+            color-scheme: dark;
             --bg-color: #121212;
             --surface-color: #1e1e1e;
             --surface-variant: #2a2a2a;
-            --primary-color: #d0bcff; 
+            --primary-color: #d0bcff;
             --primary-dark: #381e72;
             --text-main: #ffffff;
-            --text-sub: #aaaaaa;
+            --text-sub: #bdbdbd;
             --orange-accent: #ff9800;
+            --border: #444;
         }
-
-        /* 🌟 画面全体のレイアウト構造 */
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
         body {
             margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.7;
+            padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        }
+        button, select, input[type="text"], input[type="date"] { min-height: 36px; }
+        a { color: var(--orange-accent); }
+
+        /* ===== アプリ画面（1画面分）。下に説明セクションが続く ===== */
+        .app-shell {
             display: flex;
             flex-direction: column;
             height: 100dvh;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            overflow: hidden;
+            min-height: 560px;
         }
-
-        /* 🌟 スマホ用アプリ誘導トップバナー */
-        #app-install-banner {
-            display: none;
-            background: linear-gradient(135deg, #381e72, #2a2a2a);
-            color: #fff;
-            padding: 8px 12px;
-            align-items: center;
-            justify-content: space-between;
-            font-size: 13px;
-            z-index: 2500;
-            border-bottom: 1px solid var(--primary-color);
-            flex-shrink: 0;
-        }
-        #app-install-banner .install-btn {
-            background-color: var(--primary-color);
-            color: var(--primary-dark);
-            padding: 5px 12px;
-            border-radius: 16px;
-            font-weight: bold;
-            text-decoration: none;
-            font-size: 12px;
-            white-space: nowrap;
-        }
-        #app-install-banner .close-banner {
-            background: none;
-            border: none;
-            color: #aaa;
-            font-size: 18px;
-            cursor: pointer;
-            padding: 0 4px;
-            line-height: 1;
-        }
-        /* GOOGLE_PLAY_OFF: スマホ（幅768px以下）バナー表示を一時停止中
-        @media (max-width: 768px) {
-            body.show-app-banner #app-install-banner {
-                display: flex;
-            }
-        }
-        */
-
         #header-container {
             flex-shrink: 0;
             background-color: var(--bg-color);
@@ -118,855 +90,596 @@
             z-index: 1000;
             box-shadow: 0 2px 5px rgba(0,0,0,0.5);
         }
-
-        #header-collapsible {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            transition: max-height 0.3s ease, opacity 0.3s ease;
-            overflow: hidden;
-        }
-
-        /* 🌟 トップブランドバー */
+        #header-collapsible { display: flex; flex-direction: column; gap: 10px; }
         .brand-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid #333;
-            padding-bottom: 6px;
-            gap: 12px;
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid #333; padding-bottom: 6px; gap: 12px;
         }
-        .brand-left {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-shrink: 0;
+        .brand-left { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+        .brand-icon { width: 32px; height: 32px; border-radius: 6px; object-fit: cover; }
+        .brand-title { margin: 0; font-size: 16px; font-weight: bold; color: var(--primary-color); line-height: 1.2; }
+        .top-common-nav { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+        .top-common-nav a {
+            color: var(--text-sub); text-decoration: none; font-size: 12px; font-weight: bold;
+            padding: 8px 10px; border-radius: 6px; white-space: nowrap;
         }
-        .brand-icon {
-            width: 32px;
-            height: 32px;
-            border-radius: 6px;
-            object-fit: cover;
+        .top-common-nav a:hover { color: var(--primary-color); background-color: var(--surface-variant); }
+        .top-common-nav a.active { color: var(--primary-color); background-color: var(--surface-color); border: 1px solid #333; }
+        @media (max-width: 900px) { .top-common-nav { display: none; } }
+        .brand-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+        .last-update-badge {
+            font-size: 11px; color: var(--text-sub); background-color: var(--surface-color);
+            border: 1px solid var(--border); padding: 5px 8px; border-radius: 12px; white-space: nowrap;
         }
-        .brand-title {
-            margin: 0;
-            font-size: 16px;
-            font-weight: bold;
-            color: var(--primary-color);
-            line-height: 1.2;
+        .last-update-badge span { color: var(--primary-color); font-weight: bold; }
+        .guide-link-btn {
+            background-color: var(--surface-variant); color: var(--text-main);
+            border: 1px solid var(--border); padding: 6px 14px; border-radius: 16px;
+            font-size: 13px; font-weight: bold; text-decoration: none; white-space: nowrap;
+            display: inline-flex; align-items: center; min-height: 36px;
         }
-
-        /* 🌟 共通ナビゲーションバー（PC表示） */
-        .top-common-nav {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex-wrap: wrap;
+        .guide-link-btn:hover { background-color: #333; color: var(--primary-color); }
+        @media (max-width: 560px) {
+            .brand-row { flex-wrap: wrap; }
+            .last-update-badge { font-size: 10px; }
         }
-        .top-common-nav a,
-        .top-common-nav button {
-            background: none;
-            border: none;
-            color: var(--text-sub);
-            text-decoration: none;
-            font-size: 12px;
-            font-weight: bold;
-            padding: 5px 10px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-family: inherit;
-            transition: color 0.2s, background-color 0.2s;
-            white-space: nowrap;
-        }
-        .top-common-nav a:hover,
-        .top-common-nav button:hover {
-            color: var(--primary-color);
-            background-color: var(--surface-variant);
-        }
-        .top-common-nav a.active {
-            color: var(--primary-color);
-            background-color: var(--surface-color);
-            border: 1px solid #333;
-        }
+        .lang-link-mobile { display: none; }
         @media (max-width: 900px) {
-            .top-common-nav {
-                display: none;
+            .lang-link-mobile {
+                display: inline-flex; align-items: center; min-height: 36px; padding: 6px 10px;
+                border: 1px solid var(--border); border-radius: 16px; background-color: var(--surface-variant);
+                color: var(--text-main); font-size: 13px; font-weight: bold; text-decoration: none; white-space: nowrap;
             }
         }
 
-        .brand-right {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-shrink: 0;
-        }
-        
-        /* 🌟 サーバー最新情報時刻 表示用のスタイル */
-        .last-update-badge {
-            font-size: 11px;
-            color: var(--text-sub);
-            background-color: var(--surface-color);
-            border: 1px solid #444;
-            padding: 5px 8px;
-            border-radius: 12px;
-            white-space: nowrap;
-        }
-        .last-update-badge span {
-            color: var(--primary-color);
-            font-weight: bold;
-        }
-
-        .menu-btn {
-            background-color: var(--surface-variant);
-            color: var(--text-main);
-            border: 1px solid #444;
-            padding: 6px 14px;
-            border-radius: 16px;
-            font-size: 14px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-        .menu-btn:hover {
-            background-color: #333;
-        }
-
-        .search-row {
-            display: flex;
-            gap: 8px;
-            align-items: center;
-            position: relative;
-            margin: 0;
-            padding: 0;
-            border: none;
-        }
+        .search-row { display: flex; gap: 8px; align-items: center; position: relative; margin: 0; }
         .search-row input[type="text"] {
-            flex: 1;
-            padding: 12px;
-            font-size: 16px;
-            border-radius: 8px;
-            border: 1px solid #444;
-            background-color: var(--surface-color);
-            color: var(--text-main);
-            text-transform: uppercase;
+            flex: 1; min-width: 0; padding: 12px; font-size: 16px; border-radius: 8px;
+            border: 1px solid var(--border); background-color: var(--surface-color);
+            color: var(--text-main); text-transform: uppercase;
         }
-        .search-row input[type="text"]:focus {
-            border-color: var(--primary-color);
-            outline: none;
-        }
+        .search-row input[type="text"]:focus { border-color: var(--primary-color); outline: none; }
         .search-row label {
-            position: absolute;
-            top: -8px;
-            left: 12px;
-            background: var(--bg-color);
-            padding: 0 4px;
-            font-size: 12px;
-            color: var(--primary-color);
+            position: absolute; top: -8px; left: 12px; background: var(--bg-color);
+            padding: 0 4px; font-size: 12px; color: var(--primary-color);
         }
         .search-btn {
-            padding: 12px 20px;
-            font-size: 16px;
-            background-color: var(--primary-color);
-            color: var(--primary-dark);
-            border: none;
-            border-radius: 24px;
-            font-weight: bold;
-            cursor: pointer;
+            padding: 12px 20px; font-size: 16px; background-color: var(--primary-color);
+            color: var(--primary-dark); border: none; border-radius: 24px; font-weight: bold; cursor: pointer;
         }
-
-        .chip-row {
-            display: flex;
-            gap: 8px;
-            overflow-x: auto;
-            padding-bottom: 4px;
-            scrollbar-width: none; 
-        }
+        .chip-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
         .chip-row::-webkit-scrollbar { display: none; }
+        .chip-row:empty { display: none; }
         .chip {
-            padding: 6px 16px;
-            background-color: var(--surface-variant);
-            border: 1px solid #444;
-            border-radius: 16px;
-            color: var(--text-main);
-            white-space: nowrap;
-            font-size: 14px;
-            cursor: pointer;
+            padding: 6px 16px; background-color: var(--surface-variant); border: 1px solid var(--border);
+            border-radius: 16px; color: var(--text-main); white-space: nowrap; font-size: 14px; cursor: pointer;
         }
         .chip:hover { background-color: #333; }
-
-        .filter-row {
-            display: flex;
-            gap: 8px;
-            align-items: center;
+        .filter-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+        .toggle-switch { display: inline-flex; align-items: center; height: 36px; flex-shrink: 0; cursor: pointer; }
+        .toggle-switch input {
+            appearance: none; -webkit-appearance: none; width: 44px; height: 24px; min-height: 24px;
+            margin: 0; border: none; border-radius: 24px; background-color: #555;
+            position: relative; cursor: pointer; transition: background-color .3s; flex-shrink: 0;
         }
-        
-        .toggle-switch {
-            position: relative;
-            display: inline-block;
-            width: 44px;
-            height: 24px;
+        .toggle-switch input::before {
+            position: absolute; content: ""; height: 18px; width: 18px; left: 3px; top: 3px;
+            background-color: white; transition: transform .3s; border-radius: 50%;
         }
-        .toggle-switch input { opacity: 0; width: 0; height: 0; }
-        .slider {
-            position: absolute;
-            cursor: pointer;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background-color: #555;
-            transition: .4s;
-            border-radius: 24px;
-        }
-        .slider:before {
-            position: absolute;
-            content: "";
-            height: 18px; width: 18px;
-            left: 3px; bottom: 3px;
-            background-color: white;
-            transition: .4s;
-            border-radius: 50%;
-        }
-        input:checked + .slider { background-color: var(--primary-color); }
-        input:checked + .slider:before { transform: translateX(20px); background-color: var(--primary-dark); }
-        
-        .filter-label { font-size: 14px; margin-right: 4px; }
-        
+        .toggle-switch input:checked { background-color: var(--primary-color); }
+        .toggle-switch input:checked::before { transform: translateX(20px); background-color: var(--primary-dark); }
+        .filter-label { font-size: 14px; }
         #keyword-input {
-            flex: 1;
-            padding: 8px;
-            border-radius: 6px;
-            border: 1px solid #444;
-            background-color: var(--surface-color);
-            color: var(--text-main);
-            min-width: 0;
+            flex: 1; padding: 8px; border-radius: 6px; border: 1px solid var(--border);
+            background-color: var(--surface-color); color: var(--text-main); min-width: 110px; font-size: 15px;
         }
         #keyword-input:disabled { opacity: 0.5; }
-
         .date-btn-group {
-            display: flex;
-            align-items: center;
-            background-color: var(--surface-variant);
-            border: 1px solid #444;
-            border-radius: 6px;
-            padding: 0 4px;
+            display: flex; align-items: center; background-color: var(--surface-variant);
+            border: 1px solid var(--border); border-radius: 6px; padding: 0 4px;
         }
         #date-input {
-            background: transparent;
-            border: none;
-            color: var(--text-main);
-            padding: 8px 4px;
-            font-size: 14px;
-            outline: none;
-            color-scheme: dark; 
+            background: transparent; border: none; color: var(--text-main);
+            padding: 8px 4px; font-size: 14px; outline: none; color-scheme: dark;
         }
         #clear-date-btn {
-            background: none;
-            border: none;
-            color: var(--text-main);
-            font-size: 16px;
-            padding: 0 8px;
-            cursor: pointer;
-            display: none;
+            background: none; border: none; color: var(--text-main); font-size: 18px;
+            padding: 0 8px; cursor: pointer; display: none; min-width: 36px;
+        }
+        #sample-banner {
+            display: none; background-color: #3a2e1f; color: #ffd9a0; border: 1px solid var(--orange-accent);
+            border-radius: 8px; padding: 8px 12px; font-size: 13px; font-weight: bold;
         }
 
-        /* 🌟 メインコンテナ */
-        #main-container {
-            flex: 1;
-            position: relative;
-            overflow: hidden; 
-            width: 100%;
-        }
-        
-        #map {
-            position: absolute;
-            top: 0;
-            left: 0;
-        }
-
+        #main-container { flex: 1; position: relative; overflow: hidden; width: 100%; min-height: 0; }
+        #map { position: absolute; top: 0; left: 0; background: #1a1a1a; }
         #toggle-panel-btn {
-            position: absolute;
-            top: 10px;
-            left: 50px;
-            z-index: 1000;
-            background-color: var(--surface-variant);
-            color: var(--primary-color);
-            border: 1px solid #444;
-            padding: 6px 12px;
-            border-radius: 6px;
-            font-size: 13px;
-            font-weight: bold;
-            cursor: pointer;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.5);
-            display: flex;
-            align-items: center;
-            gap: 6px;
+            position: absolute; top: 10px; left: 50px; z-index: 1000;
+            background-color: var(--surface-variant); color: var(--primary-color);
+            border: 1px solid var(--border); padding: 6px 12px; border-radius: 6px;
+            font-size: 13px; font-weight: bold; cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.5);
         }
         #toggle-panel-btn:hover { background-color: #333; }
-
         #notam-panel {
-            background-color: var(--surface-variant);
-            display: flex;
-            flex-direction: column;
-            padding: 12px;
-            box-shadow: 0 -4px 10px rgba(0,0,0,0.5);
-            z-index: 1000;
-            overflow: hidden; 
+            background-color: var(--surface-variant); display: flex; flex-direction: column;
+            padding: 12px; box-shadow: 0 -4px 10px rgba(0,0,0,0.5); z-index: 1000; overflow: hidden;
         }
-
-        /* 🌟 スマホとPCの表示切り替え */
         @media (max-width: 768px) {
-            #map {
-                right: 0;
-                bottom: 30.4vh; /* 🌟 リストの高さ（30.4vh）に合わせて調整 */
-            }
-            /* 🌟 「画面を広く」が押されて map-expanded クラスがついたときは下端まで地図を広げる */
-            body.map-expanded #map {
-                bottom: 0 !important;
-            }
+            #map { right: 0; bottom: 30.4vh; }
+            body.map-expanded #map { bottom: 0 !important; }
             #notam-panel {
-                position: absolute;
-                bottom: 0; 
-                left: 0; 
-                right: 0;
-                height: 30.4vh; /* 🌟 38vhから20%低くした高さ（38 * 0.8 = 30.4vh） */
-                border-top-left-radius: 16px;
-                border-top-right-radius: 16px;
-                border-top: 1px solid #444;
+                position: absolute; bottom: 0; left: 0; right: 0; height: 30.4vh;
+                border-top-left-radius: 16px; border-top-right-radius: 16px; border-top: 1px solid var(--border);
             }
         }
         @media (min-width: 769px) {
-            #map {
-                right: 400px;
-                bottom: 0;
-            }
-            /* 🌟 PCで「画面を広く」が押されたときは右端（400px分）まで地図を広げる */
-            body.map-expanded #map {
-                right: 0 !important;
-            }
+            #map { right: 400px; bottom: 0; }
+            body.map-expanded #map { right: 0 !important; }
             #notam-panel {
-                position: absolute;
-                top: 0;
-                right: 0;
-                bottom: 0;
-                width: 400px;
-                height: 100%;
-                border-radius: 0;
-                border-left: 1px solid #444;
+                position: absolute; top: 0; right: 0; bottom: 0; width: 400px; height: 100%;
+                border-left: 1px solid var(--border);
             }
         }
-
         .panel-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 12px;
-            font-size: 14px;
-            font-weight: bold;
-            flex-shrink: 0;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+            margin-bottom: 12px; font-size: 14px; font-weight: bold; flex-shrink: 0;
         }
-        
-        #clear-selection-btn {
-            background-color: var(--surface-color);
-            color: var(--orange-accent);
-            border: 1px solid var(--orange-accent);
-            border-radius: 4px;
-            font-size: 11px;
-            padding: 4px 8px;
-            cursor: pointer;
-            display: none;
-            font-weight: bold;
+        #selected-count { font-size: 13px; color: var(--orange-accent); }
+        .panel-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+        .panel-actions select {
+            background: var(--surface-color); color: var(--text-main); border: 1px solid var(--border);
+            border-radius: 4px; font-size: 12px; padding: 4px; cursor: pointer;
         }
-        #clear-selection-btn:hover { background-color: #3a2e1f; }
-
-        #show-all-btn {
-            background-color: var(--surface-color);
-            color: #4CAF50;
-            border: 1px solid #4CAF50;
-            border-radius: 4px;
-            font-size: 11px;
-            padding: 4px 8px;
-            cursor: pointer;
-            display: none;
-            font-weight: bold;
+        #clear-selection-btn, #show-all-btn {
+            background-color: var(--surface-color); border-radius: 4px; font-size: 11px;
+            padding: 4px 8px; cursor: pointer; display: none; font-weight: bold;
         }
-        #show-all-btn:hover { background-color: #1e3a1f; }
-
-        #notam-list, #welcome-guide {
-            flex: 1;
-            overflow-y: auto;
-            min-height: 0; 
-            padding-bottom: 10px;
-        }
+        #clear-selection-btn { color: var(--orange-accent); border: 1px solid var(--orange-accent); }
+        #show-all-btn { color: #4CAF50; border: 1px solid #4CAF50; }
         #notam-list {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            display: none; 
+            flex: 1; overflow-y: auto; min-height: 0; padding-bottom: 10px;
+            display: flex; flex-direction: column; gap: 8px;
         }
-        
-        #notam-list::-webkit-scrollbar, #welcome-guide::-webkit-scrollbar { width: 8px; }
-        #notam-list::-webkit-scrollbar-track, #welcome-guide::-webkit-scrollbar-track { background: transparent; }
-        #notam-list::-webkit-scrollbar-thumb, #welcome-guide::-webkit-scrollbar-thumb { background: #555; border-radius: 4px; }
-        #notam-list::-webkit-scrollbar-thumb:hover, #welcome-guide::-webkit-scrollbar-thumb:hover { background: #777; }
-
+        #notam-list::-webkit-scrollbar { width: 8px; }
+        #notam-list::-webkit-scrollbar-thumb { background: #555; border-radius: 4px; }
         .notam-card {
-            background-color: #333333;
-            padding: 12px;
-            border-radius: 12px;
-            cursor: pointer;
-            border: 1px solid transparent;
-            position: relative;
-            transition: opacity 0.2s;
+            background-color: #333; padding: 12px; border-radius: 12px; cursor: pointer;
+            border: 1px solid transparent; position: relative; transition: opacity 0.2s; flex-shrink: 0;
         }
         .notam-card:active { background-color: #444; }
-        .notam-card.selected {
-            border-color: var(--orange-accent);
-            background-color: #3a2e1f;
-        }
-        .notam-card.hidden {
-            opacity: 0.4;
-            border: 1px dashed #666;
-            background-color: #222;
-        }
-
-        .notam-id {
-            font-size: 14px;
-            color: var(--primary-color);
-            font-weight: bold;
-            margin-bottom: 4px;
-        }
+        .notam-card.selected { border-color: var(--orange-accent); background-color: #3a2e1f; }
+        .notam-card.hidden { opacity: 0.4; border: 1px dashed #666; background-color: #222; }
+        .notam-id { font-size: 14px; color: var(--primary-color); font-weight: bold; margin-bottom: 4px; }
         .notam-text {
-            font-size: 13px;
-            color: var(--text-sub);
-            white-space: pre-wrap;
-            word-break: break-all;
-            display: -webkit-box;
-            -webkit-line-clamp: 3;
-            line-clamp: 3; 
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-            padding-right: 60px;
+            font-size: 13px; color: var(--text-sub); white-space: pre-wrap; word-break: break-all;
+            display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical;
+            overflow: hidden; padding-right: 56px; line-height: 1.5;
         }
         .details-btn {
-            position: absolute;
-            right: 12px;
-            top: 50%;
-            transform: translateY(-50%);
-            background: none;
-            border: none;
-            color: var(--primary-color);
-            font-size: 14px;
-            font-weight: bold;
-            cursor: pointer;
-            padding: 4px 8px;
+            position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+            background: none; border: none; color: var(--primary-color);
+            font-size: 14px; font-weight: bold; cursor: pointer; padding: 8px;
         }
         .details-btn:hover { text-decoration: underline; }
-
-        /* FIXED_AD_OFF: 手動固定バナー広告を一時停止中
-        #fixed-ad-banner {
-            flex-shrink: 0;
-            width: 100%;
-            height: 50px;
-            background-color: #1e1e1e;
-            align-items: center;
-            justify-content: center;
-            border-top: 1px solid #444;
-            z-index: 2000; 
-            overflow: hidden;
+        .empty-state { color: var(--text-sub); font-size: 14px; padding: 16px 8px; line-height: 1.8; }
+        .graticule-label {
+            color: rgba(255,255,255,0.85); font-size: 10px; font-weight: 600;
+            text-shadow: 1px 1px 1px rgba(0,0,0,0.7), -1px -1px 1px rgba(0,0,0,0.7),
+                         1px -1px 1px rgba(0,0,0,0.7), -1px 1px 1px rgba(0,0,0,0.7);
+            pointer-events: none; white-space: nowrap; text-align: center; line-height: 14px;
         }
-        */
+        .leaflet-control-attribution { font-size: 10px; }
+        #map-attribution {
+            position: absolute; left: 8px; bottom: 8px; z-index: 1000;
+            background: rgba(255,255,255,0.85); color: #333; font-size: 10px;
+            padding: 2px 6px; border-radius: 3px; line-height: 1.4;
+        }
+        #map-attribution a { color: #0078a8; text-decoration: none; }
+        @media (max-width: 768px) {
+            #map-attribution { bottom: calc(30.4vh + 8px); }
+            body.map-expanded #map-attribution { bottom: 8px; }
+        }
 
         .overlay {
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(0,0,0,0.8);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            flex-direction: column;
-            z-index: 3000;
-            color: #fff;
+            position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: none;
+            justify-content: center; align-items: center; flex-direction: column; z-index: 3000; color: #fff;
         }
+        #loading { position: absolute; }
         .spinner {
-            border: 4px solid rgba(255,255,255,0.3);
-            border-top: 4px solid var(--primary-color);
-            border-radius: 50%;
-            width: 40px; height: 40px;
-            animation: spin 1s linear infinite;
-            margin-bottom: 10px;
+            border: 4px solid rgba(255,255,255,0.3); border-top: 4px solid var(--primary-color);
+            border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin-bottom: 10px;
         }
-        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .spinner { animation-duration: 2.4s; }
+        }
         .modal-content {
-            background-color: var(--surface-variant);
-            width: 85%;
-            max-width: 560px;
-            max-height: 82vh;
-            border-radius: 16px;
-            display: flex;
-            flex-direction: column;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.8);
-            overflow: hidden;
+            background-color: var(--surface-variant); width: 88%; max-width: 560px; max-height: 82vh;
+            border-radius: 16px; display: flex; flex-direction: column;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.8); overflow: hidden;
         }
         .modal-header {
-            padding: 20px 20px 10px 20px;
-            font-size: 18px;
-            font-weight: bold;
-            color: var(--primary-color);
-            border-bottom: 1px solid #444;
+            padding: 18px 20px 10px; font-size: 18px; font-weight: bold;
+            color: var(--primary-color); border-bottom: 1px solid var(--border);
         }
         .modal-body {
-            padding: 16px 20px 20px 20px;
-            overflow-y: auto;
-            flex: 1;
-            font-size: 14px;
-            color: var(--text-main);
-            white-space: pre-wrap;
-            line-height: 1.6;
+            padding: 16px 20px; overflow-y: auto; flex: 1; font-size: 14px;
+            white-space: pre-wrap; word-break: break-all; line-height: 1.6;
         }
-        .modal-footer {
-            padding: 10px 20px 20px 20px;
-            display: flex;
-            justify-content: flex-end;
-            gap: 10px;
-        }
+        .modal-footer { padding: 10px 20px 16px; display: flex; justify-content: flex-end; gap: 10px; }
         .modal-btn {
-            background: none;
-            border: none;
-            color: var(--primary-color);
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-            padding: 8px 16px;
+            background: none; border: none; color: var(--primary-color);
+            font-size: 16px; font-weight: bold; cursor: pointer; padding: 8px 16px;
         }
-        .modal-btn:hover {
-            background-color: rgba(255,255,255,0.1);
-            border-radius: 8px;
-        }
+        .modal-btn:hover { background-color: rgba(255,255,255,0.1); border-radius: 8px; }
 
-        .graticule-label {
-            color: rgba(255, 255, 255, 0.85);
-            font-size: 10px;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            font-weight: 600;
-            text-shadow:
-                1px 1px 1px rgba(0, 0, 0, 0.7),
-               -1px -1px 1px rgba(0, 0, 0, 0.7),
-                1px -1px 1px rgba(0, 0, 0, 0.7),
-               -1px 1px 1px rgba(0, 0, 0, 0.7);
-            pointer-events: none;
-            white-space: nowrap;
-            text-align: center;
-            line-height: 14px;
+        /* ===== 地図の下の説明セクション ===== */
+        .content { max-width: 880px; margin: 0 auto; padding: 36px 20px 8px; }
+        .content section { margin-bottom: 40px; }
+        .content h2 {
+            color: var(--primary-color); font-size: 21px; margin: 0 0 14px;
+            border-bottom: 2px solid #333; padding-bottom: 8px; line-height: 1.4;
         }
-
-        .nav-link {
-            display: flex;
-            align-items: center;
-            padding: 12px 14px;
-            background-color: var(--surface-color);
-            color: var(--text-main);
-            text-decoration: none;
-            border-radius: 8px;
-            border: 1px solid #444;
-            font-size: 14px;
-            font-weight: bold;
-            transition: background-color 0.2s;
+        .content h3 { color: #fff; font-size: 16px; margin: 22px 0 8px; }
+        .content p, .content li { color: var(--text-sub); font-size: 15px; }
+        .content p { margin: 0 0 14px; }
+        .content ul, .content ol { padding-left: 24px; margin: 0 0 14px; }
+        .content li { margin-bottom: 8px; }
+        .content strong { color: #fff; }
+        .lead { font-size: 16px !important; }
+        .steps { counter-reset: step; list-style: none; padding-left: 0; }
+        .steps li {
+            counter-increment: step; position: relative; padding-left: 46px; margin-bottom: 14px;
         }
-        .nav-link:hover {
-            background-color: #333;
-            border-color: var(--primary-color);
-            color: var(--primary-color);
+        .steps li::before {
+            content: counter(step); position: absolute; left: 0; top: 0;
+            width: 32px; height: 32px; border-radius: 50%;
+            background-color: var(--primary-dark); color: var(--primary-color);
+            font-weight: bold; display: flex; align-items: center; justify-content: center; font-size: 15px;
         }
+        .code-box {
+            background-color: #161616; border: 1px solid var(--border); border-radius: 8px;
+            padding: 14px 16px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 13px; color: #ffb74d; margin: 14px 0; white-space: pre-wrap; word-break: break-all; line-height: 1.7;
+        }
+        .decode-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+        .decode-table th, .decode-table td {
+            border: 1px solid #383838; padding: 10px 12px; text-align: left; vertical-align: top;
+        }
+        .decode-table th { background-color: var(--surface-variant); color: var(--primary-color); width: 118px; white-space: nowrap; }
+        .decode-table td { color: var(--text-sub); word-break: break-word; }
+        .decode-table td code { color: #ffb74d; font-size: 13px; word-break: break-all; }
+        @media (max-width: 560px) {
+            .decode-table th { width: 84px; white-space: normal; }
+            .decode-table th, .decode-table td { padding: 8px; font-size: 13px; }
+        }
+        .feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
+        @media (max-width: 640px) { .feature-grid { grid-template-columns: 1fr; } }
+        .feature-item {
+            background-color: var(--surface-color); border: 1px solid #333; border-radius: 10px; padding: 14px 16px;
+        }
+        .feature-item h3 { margin: 0 0 6px; font-size: 15px; color: var(--primary-color); }
+        .feature-item p { margin: 0; font-size: 14px; }
+        .guide-list { list-style: none; padding-left: 0; }
+        .guide-list li { margin-bottom: 10px; }
+        .guide-list a {
+            display: block; background-color: var(--surface-color); border: 1px solid #333; border-radius: 10px;
+            padding: 14px 16px; text-decoration: none; min-height: 36px;
+        }
+        .guide-list a:hover { border-color: var(--primary-color); }
+        .guide-list .guide-title { display: block; color: var(--orange-accent); font-weight: bold; font-size: 15px; margin-bottom: 4px; }
+        .guide-list .guide-desc { display: block; color: var(--text-sub); font-size: 14px; }
+        details.faq {
+            background-color: var(--surface-color); border: 1px solid #333; border-radius: 10px;
+            padding: 4px 16px; margin-bottom: 10px;
+        }
+        details.faq summary {
+            cursor: pointer; font-weight: bold; color: #fff; font-size: 15px;
+            padding: 12px 0; min-height: 36px; list-style-position: outside;
+        }
+        details.faq p { margin: 0 0 14px; }
+        .notice-box {
+            background-color: #2b2118; border: 1px solid var(--orange-accent); border-radius: 10px;
+            padding: 16px 18px; margin: 14px 0;
+        }
+        .notice-box p { margin: 0; color: #ffd9a0; font-size: 14px; }
+        .notice-box strong { color: #fff; }
+        footer {
+            background-color: var(--surface-color); border-top: 1px solid #333;
+            padding: 28px 20px calc(28px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+            text-align: center; font-size: 13px; color: #999;
+        }
+        .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 14px; }
+        .footer-links a {
+            color: var(--text-sub); text-decoration: none; font-weight: bold;
+            display: inline-flex; align-items: center; min-height: 36px; padding: 0 4px;
+        }
+        .footer-links a:hover { color: var(--primary-color); }
+        footer .disclaimer { max-width: 720px; margin: 0 auto 12px; line-height: 1.8; }
     </style>
 </head>
 <body>
 
-    <!-- GOOGLE_PLAY_OFF: スマホ用公式アプリ誘導トップバナーを一時停止中
-    <div id="app-install-banner">
-        <div style="display: flex; align-items: center; gap: 8px; overflow: hidden;">
-            <span style="font-size: 18px;">📱</span>
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" id="banner-text">公式アプリ版公開中！</span>
-        </div>
-        <div style="display: flex; align-items: center; gap: 8px;">
-            <a href="https://play.google.com/store/apps/details?id=com.majo.notammapview" class="install-btn" target="_blank" id="banner-install-btn">Google Play</a>
-            <button class="close-banner" onclick="closeAppBanner()">×</button>
-        </div>
-    </div>
-    -->
-
-    <div id="header-container">
-        <div class="brand-row">
-            <div class="brand-left">
-                <img src="/icon.png" alt="NOTAM Map Logo" class="brand-icon">
-                <h1 class="brand-title">NOTAM MAP View</h1>
-            </div>
-
-            <!-- 🌟 全ページ・全コラム共通ナビゲーション -->
-            <nav class="top-common-nav" aria-label="Global Navigation">
-                <a href="https://www.majosystem.com/" class="active" id="top-nav-home">🗺️ マップ (Home)</a>
-                <a href="https://www.majosystem.com/about.html" id="top-nav-about">ℹ️ 概要・使い方</a>
-                <button type="button" onclick="openMenuModal()" id="top-nav-columns">📖 全13コラム一覧 ▾</button>
-                <a href="https://www.majosystem.com/privacy.html" id="top-nav-privacy">🛡️ プライバシーポリシー</a>
-                <a href="https://www.majosystem.com/contact.html" id="top-nav-contact">✉️ お問い合わせ</a>
-            </nav>
-
-            <div class="brand-right">
-                <div class="last-update-badge" id="last-update-container">
-                    <span id="last-update-label">Data Time:</span> <span id="last-update-time">--/-- --:--</span>
+    <!-- ===== 地図アプリ画面 ===== -->
+    <div class="app-shell">
+        <div id="header-container">
+            <div class="brand-row">
+                <div class="brand-left">
+                    <img src="https://www.majosystem.com/icon.png" alt="NOTAM MAP View ロゴ" class="brand-icon">
+                    <h1 class="brand-title">NOTAM MAP View</h1>
                 </div>
-                <button class="menu-btn" onclick="openMenuModal()" id="menu-btn-el">Menu / コラム</button>
-            </div>
-        </div>
-
-        <form class="search-row" onsubmit="event.preventDefault(); handleSearchSubmit();">
-            <label>ICAO Code</label>
-            <input type="text" id="search-input" placeholder="e.g. RJJJ ATFM EGTT KZLA (4-Letter Uppercase)" autocapitalize="characters" inputmode="search" autocomplete="off" autocorrect="off" spellcheck="false">
-            <button type="submit" class="search-btn" id="search-btn-el">Search</button>
-        </form>
-        
-        <div id="header-collapsible">
-            <div class="chip-row" id="history-chips"></div>
-
-            <div class="filter-row">
-                <label class="toggle-switch">
-                    <input type="checkbox" id="filter-toggle" onchange="toggleFilter()">
-                    <span class="slider"></span>
-                </label>
-                <span class="filter-label">Filter</span>
-                
-                <input type="text" id="keyword-input" placeholder="Keyword" disabled oninput="applyFilters()">
-                
-                <div class="date-btn-group">
-                    <input type="date" id="date-input" onchange="onDateChange()">
-                    <button id="clear-date-btn" onclick="clearDate()">×</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- 🌟 メインコンテナ -->
-    <div id="main-container">
-        <div id="map"></div>
-        
-        <button id="toggle-panel-btn" onclick="toggleNotamPanel()"></button>
-        
-        <div id="notam-panel">
-            <div class="panel-header">
-                <div style="display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px;">
-                    <span id="list-title">NOTAM List (0 items)</span>
-                    <span id="selected-count" style="font-size: 13px; color: var(--orange-accent);">[Selected: 0]</span>
-                </div>
-                <div style="display:flex; gap:6px; align-items: center;">
-                    <button id="show-all-btn" onclick="showAllNotams()">View All</button>
-                    <button id="clear-selection-btn" onclick="clearSelection()">Clear Selection</button>
-                    <select id="sort-type" onchange="applyFilters()" style="background: var(--surface-color); color: var(--text-main); border: 1px solid #444; border-radius: 4px; font-size: 12px; padding: 4px; outline:none; cursor:pointer;">
-                        <option value="id" id="opt-sort-id"></option>
-                        <option value="date" id="opt-sort-date"></option>
-                    </select>
-                    <select id="sort-order" onchange="applyFilters()" style="background: var(--surface-color); color: var(--text-main); border: 1px solid #444; border-radius: 4px; font-size: 12px; padding: 4px; outline:none; cursor:pointer;">
-                        <option value="asc" id="opt-sort-asc"></option>
-                        <option value="desc" id="opt-sort-desc"></option>
-                    </select>
-                </div>
-            </div>
-            
-            <div id="welcome-guide">
-                <!-- 🇯🇵 日本語用の初期表示テキスト -->
-                <div id="intro-ja" style="padding: 20px; color: var(--text-sub); line-height: 1.8;">
-                    <h2 style="color: var(--primary-color); margin-top: 0; font-size: 18px;">リアルタイム航空情報（NOTAM）をNOTAM Map上で視覚化</h2>
-                    <p>当サイト「NOTAM MAP View」は、世界中の航空従事者や航空ファンに向けて、最新のNOTAM（Notice to Air Missions：航空情報）をインタラクティブな地図（NOTAM Map）上に描画し、視覚的に把握できる専門ツールです。</p>
-                    <h3 style="color: #ffffff; font-size: 15px; border-bottom: 1px solid #444; padding-bottom: 4px;">NOTAM（Notice to Air Missions）とは？</h3>
-                    <p>NOTAMとは、航空機の運航に関わる重要な情報（滑走路の閉鎖、空域の制限、航法無線の障害など）を関係者に通知するためのシステムです。かつては「Notice to Airmen」と呼ばれていましたが、現在ではより包括的な「Notice to Air Missions」という名称が正式に採用されています。これらは通常、暗号のようなテキスト形式で配信されるため、直感的に位置や範囲を把握するのが困難でした。当ツールは、その複雑なテキストデータを解析し、ポリゴンやラインとしてNOTAM Map上にマッピングすることで、フライトプランニングや空域確認の効率を劇的に向上させます。</p>
-                    <h3 style="color: #ffffff; font-size: 15px; border-bottom: 1px solid #444; padding-bottom: 4px;">基本的な使い方</h3>
-                    <p>画面上部の検索バーに、確認したい空港や空域のICAOコード（例: <strong>RJTT</strong>（羽田）, <strong>EGLL</strong>（ヒースロー）, <strong>RJJJ</strong>（福岡FIR）など）を入力し、「Search」ボタンを押してください。最新のデータがサーバーから取得され、NOTAM Map上に規制エリアやルートがハイライト表示されます。複数のICAOコードをスペース区切りで同時検索することも可能です。</p>
-                    
-                    <h3 style="color: #ffffff; font-size: 15px; border-bottom: 1px solid #444; padding-bottom: 4px;">関連ガイド・全13コラム一覧</h3>
-                    <p>当ツールの詳しい活用方法やNOTAM・航空システムに関する解説については、以下のページをご参照ください。</p>
-                    <ul style="padding-left: 20px; font-weight: bold;">
-                        <li><a href="https://www.majosystem.com/about.html" style="color: var(--orange-accent);" target="_blank">ℹ️ 当アプリの概要と詳細な使い方（About & Guide）</a></li>
-                        <li><a href="https://www.majosystem.com/privacy.html" style="color: var(--orange-accent);" target="_blank">🛡️ プライバシーポリシー (Privacy Policy)</a></li>
-                        <li><a href="https://www.majosystem.com/contact.html" style="color: var(--orange-accent);" target="_blank">✉️ お問い合わせ (Contact Us)</a></li>
-                        <br>
-                        <li><a href="https://www.majosystem.com/article-notam.html" style="color: var(--orange-accent);" target="_blank">📖 【コラム】初心者向け NOTAMの基礎知識と読み方</a></li>
-                        <li><a href="https://www.majosystem.com/article-icao.html" style="color: var(--orange-accent);" target="_blank">📖 【コラム】ICAOコードとは？空港を識別する4文字の秘密</a></li>
-                        <li><a href="https://www.majosystem.com/article-swim.html" style="color: var(--orange-accent);" target="_blank">📖 【コラム】AIS JapanからSWIMへ！日本の航空情報システムの進化</a></li>
-                        <li><a href="https://www.majosystem.com/article-fir.html" style="color: var(--orange-accent);" target="_blank">📖 【コラム】FIR（飛行情報区）とは？空の境界線と広域NOTAMの読み解き方</a></li>
-                        <li><a href="https://www.majosystem.com/article-drone.html" style="color: var(--orange-accent);" target="_blank">📖 【コラム】ドローンの法律改正（イエローゾーン1000m）とNOTAM表記</a></li>
-                        <li><a href="https://www.majosystem.com/article-military.html" style="color: var(--orange-accent);" target="_blank">📖 【コラム】民間と軍事で違う？特殊なNOTAMと空域制限</a></li>
-                        <li><a href="https://www.majosystem.com/article-weather.html" style="color: var(--orange-accent);" target="_blank">📖 【コラム】METAR・TAF（気象）とNOTAMの違いと組み合わせ方</a></li>
-                        <li><a href="https://www.majosystem.com/article-faa.html" style="color: var(--orange-accent);" target="_blank">📖 【コラム】海外のNOTAMはどう違う？FAAフォーマットの落とし穴</a></li>
-                        <li><a href="https://www.majosystem.com/article-qcode.html" style="color: var(--orange-accent);" target="_blank">📖 【コラム】Qコード（Q-Code）とは？NOTAMの5文字の暗号を解読する方法</a></li>
-                        <li><a href="https://www.majosystem.com/article-tfr.html" style="color: var(--orange-accent);" target="_blank">📖 【コラム】TFR（一時飛行制限空域）とは？VIP移動やイベント時の空域規制</a></li>
-                        <li><a href="https://www.majosystem.com/article-airspace.html" style="color: var(--orange-accent);" target="_blank">📖 【コラム】NOTAMの高度表記（FL・AMSL・AGL）と空域クラス（Class A〜G）</a></li>
-                        <li><a href="https://www.majosystem.com/article-gps-jamming.html" style="color: var(--orange-accent);" target="_blank">📖 【コラム】GNSS・GPS妨害（ジャミング・スプーフィング）NOTAMの読み方</a></li>
-                        <li><a href="https://www.majosystem.com/article-snowtam.html" style="color: var(--orange-accent);" target="_blank">📖 【コラム】SNOWTAM（スノーナム）とは？冬季の滑走路状態（RWYCC・GRF）</a></li>
-                    </ul>
-                </div>
-                
-                <!-- 🇬🇧 英語用の初期表示テキスト -->
-                <div id="intro-en" style="padding: 20px; color: var(--text-sub); line-height: 1.8; display: none;">
-                    <h2 style="color: var(--primary-color); margin-top: 0; font-size: 18px;">Visualize Real-Time NOTAMs on the NOTAM Map</h2>
-                    <p>This site, "NOTAM MAP View", is a specialized NOTAM Map tool for aviation professionals and enthusiasts worldwide. It visually maps the latest NOTAMs (Notice to Air Missions) on an interactive map for easy understanding.</p>
-                    <h3 style="color: #ffffff; font-size: 15px; border-bottom: 1px solid #444; padding-bottom: 4px;">What is a NOTAM?</h3>
-                    <p>A NOTAM is a system used to notify those concerned with aircraft operations about essential information such as runway closures, airspace restrictions, and navigation aid outages. Previously known as "Notice to Airmen," the more inclusive term "Notice to Air Missions" is now officially adopted. Since these are usually distributed in a cryptic text format, it was difficult to intuitively grasp their location and extent. This NOTAM Map tool parses that complex text data and maps it as polygons and lines, dramatically improving the efficiency of flight planning and airspace verification.</p>
-                    <h3 style="color: #ffffff; font-size: 15px; border-bottom: 1px solid #444; padding-bottom: 4px;">Basic Usage</h3>
-                    <p>Enter the ICAO code of the airport or airspace you want to check (e.g., <strong>RJTT</strong>, <strong>EGLL</strong>, <strong>RJJJ</strong>) in the search bar at the top of the screen and press the "Search" button. The latest data will be fetched from the server, and restricted areas and routes will be highlighted on the NOTAM Map. You can also search for multiple ICAO codes simultaneously by separating them with a space.</p>
-                    
-                    <h3 style="color: #ffffff; font-size: 15px; border-bottom: 1px solid #444; padding-bottom: 4px;">Related Columns and Guides</h3>
-                    <p>For more detailed explanations on reading NOTAMs and ICAO codes, as well as how to use this NOTAM Map tool, please refer to the specialized columns and guide pages below.</p>
-                    <ul style="padding-left: 20px; font-weight: bold;">
-                        <li><a href="https://www.majosystem.com/about.html?lang=en" style="color: var(--orange-accent);" target="_blank">ℹ️ About & Guide</a></li>
-                        <li><a href="https://www.majosystem.com/privacy.html?lang=en" style="color: var(--orange-accent);" target="_blank">🛡️ Privacy Policy</a></li>
-                        <li><a href="https://www.majosystem.com/contact.html?lang=en" style="color: var(--orange-accent);" target="_blank">✉️ Contact Us</a></li>
-                        <br>
-                        <li><a href="https://www.majosystem.com/article-notam.html?lang=en" style="color: var(--orange-accent);" target="_blank">📖 [Guide] NOTAM Basics & How to Read</a></li>
-                        <li><a href="https://www.majosystem.com/article-icao.html?lang=en" style="color: var(--orange-accent);" target="_blank">📖 [Guide] What is an ICAO Code?</a></li>
-                        <li><a href="https://www.majosystem.com/article-swim.html?lang=en" style="color: var(--orange-accent);" target="_blank">📖 [Guide] Evolution of Japan Aeronautical Info: AIS Japan to SWIM</a></li>
-                        <li><a href="https://www.majosystem.com/article-fir.html?lang=en" style="color: var(--orange-accent);" target="_blank">📖 [Guide] What is a FIR? Understanding Flight Information Regions</a></li>
-                        <li><a href="https://www.majosystem.com/article-drone.html?lang=en" style="color: var(--orange-accent);" target="_blank">📖 [Guide] Drone Law Updates (1000m Yellow Zone) & NOTAM Terminology</a></li>
-                        <li><a href="https://www.majosystem.com/article-military.html?lang=en" style="color: var(--orange-accent);" target="_blank">📖 [Guide] Civil vs. Military NOTAMs</a></li>
-                        <li><a href="https://www.majosystem.com/article-weather.html?lang=en" style="color: var(--orange-accent);" target="_blank">📖 [Guide] METAR/TAF vs NOTAMs</a></li>
-                        <li><a href="https://www.majosystem.com/article-faa.html?lang=en" style="color: var(--orange-accent);" target="_blank">📖 [Guide] FAA vs ICAO NOTAMs</a></li>
-                        <li><a href="https://www.majosystem.com/article-qcode.html?lang=en" style="color: var(--orange-accent);" target="_blank">📖 [Guide] What is a NOTAM Q-Code? Decoding the 5-Letter Code</a></li>
-                        <li><a href="https://www.majosystem.com/article-tfr.html?lang=en" style="color: var(--orange-accent);" target="_blank">📖 [Guide] What is a TFR (Temporary Flight Restriction)?</a></li>
-                        <li><a href="https://www.majosystem.com/article-airspace.html?lang=en" style="color: var(--orange-accent);" target="_blank">📖 [Guide] NOTAM Altitudes (FL, AMSL, AGL) & Airspace Classes A–G</a></li>
-                        <li><a href="https://www.majosystem.com/article-gps-jamming.html?lang=en" style="color: var(--orange-accent);" target="_blank">📖 [Guide] Reading GNSS/GPS Jamming & Spoofing NOTAMs</a></li>
-                        <li><a href="https://www.majosystem.com/article-snowtam.html?lang=en" style="color: var(--orange-accent);" target="_blank">📖 [Guide] What is a SNOWTAM? Runway Condition Codes (RWYCC)</a></li>
-                    </ul>
+                <nav class="top-common-nav" aria-label="メインナビゲーション">
+                    <a href="https://www.majosystem.com/" class="active">マップ</a>
+                    <a href="https://www.majosystem.com/about.html">概要・使い方</a>
+                    <a href="#guides">ガイド</a>
+                    <a href="https://www.majosystem.com/privacy.html">プライバシーポリシー</a>
+                    <a href="https://www.majosystem.com/contact.html">お問い合わせ</a>
+                    <a href="https://www.majosystem.com/en/" hreflang="en" lang="en">English</a>
+                </nav>
+                <div class="brand-right">
+                    <div class="last-update-badge">Data Time: <span id="last-update-time">--/-- --:--</span></div>
+                    <a class="lang-link-mobile" href="https://www.majosystem.com/en/" hreflang="en" lang="en">English</a>
+                    <a class="guide-link-btn" href="#how-to-use">使い方 ↓</a>
                 </div>
             </div>
 
-            <div id="notam-list"></div>
+            <form class="search-row" onsubmit="event.preventDefault(); handleSearchSubmit();">
+                <label for="search-input">ICAO Code</label>
+                <input type="text" id="search-input" value="RJJJ" placeholder="例: RJJJ RJTT EGLL（スペース区切りで複数検索可）"
+                       autocapitalize="characters" inputmode="search" autocomplete="off" autocorrect="off" spellcheck="false">
+                <button type="submit" class="search-btn">検索</button>
+            </form>
+
+            <div id="header-collapsible">
+                <div class="chip-row" id="history-chips" aria-label="検索履歴"></div>
+                <div class="filter-row">
+                    <label class="toggle-switch" aria-label="キーワードフィルターの有効化">
+                        <input type="checkbox" id="filter-toggle" onchange="toggleFilter()">
+                    </label>
+                    <span class="filter-label">Filter</span>
+                    <input type="text" id="keyword-input" placeholder="キーワード（例: GPS）" disabled oninput="applyFilters()">
+                    <div class="date-btn-group">
+                        <input type="date" id="date-input" onchange="onDateChange()" aria-label="有効日で絞り込み">
+                        <button type="button" id="clear-date-btn" onclick="clearDate()" aria-label="日付をクリア">×</button>
+                    </div>
+                </div>
+                <div id="sample-banner" role="status"></div>
+            </div>
         </div>
 
-        <div id="loading" class="overlay">
-            <div class="spinner"></div>
-            <div id="loading-text">Fetching NOTAMs...</div>
+        <div id="main-container">
+            <div id="map" aria-label="NOTAM地図"></div>
+            <div id="map-attribution">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</div>
+            <button type="button" id="toggle-panel-btn" onclick="toggleNotamPanel()">⛶ 画面を広く</button>
+
+            <div id="notam-panel">
+                <div class="panel-header">
+                    <div>
+                        <span id="list-title">NOTAMリスト</span>
+                        <span id="selected-count">[選択中: 0]</span>
+                    </div>
+                    <div class="panel-actions">
+                        <button type="button" id="show-all-btn" onclick="showAllNotams()">全て表示</button>
+                        <button type="button" id="clear-selection-btn" onclick="clearSelection()">選択解除</button>
+                        <select id="sort-type" onchange="applyFilters()" aria-label="並び替えの基準">
+                            <option value="id">番号順</option>
+                            <option value="date">発令順</option>
+                        </select>
+                        <select id="sort-order" onchange="applyFilters()" aria-label="並び替えの方向">
+                            <option value="asc">昇順</option>
+                            <option value="desc">降順</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="notam-list"></div>
+            </div>
+
+            <div id="loading" class="overlay">
+                <div class="spinner"></div>
+                <div>NOTAMを取得中...</div>
+            </div>
         </div>
     </div>
 
-    <!-- FIXED_AD_OFF: 手動バナー広告枠を一時停止中（<head>の自動広告スクリプトは有効）
-    <div id="fixed-ad-banner">
-        <ins class="adsbygoogle"
-             style="display:block; width:100%; height:50px;"
-             data-ad-client="ca-pub-9711360644462159"
-             data-ad-slot="9969479962"
-             data-format="auto"
-             data-full-width-responsive="true"></ins>
-    </div>
-    -->
+    <!-- ===== 説明セクション（スクロールで表示） ===== -->
+    <main class="content">
+        <section id="how-to-use">
+            <h2>NOTAMを地図で確認するツールです</h2>
+            <p class="lead">NOTAM MAP View は、空港や空域のICAOコードを入力すると、その場所に関するNOTAM（Notice to Air Missions：航空情報）を一覧表示し、影響範囲を地図上に描画する無料ツールです。滑走路の閉鎖、空域の制限、航法援助施設の障害といった情報は、通常は略語だらけのテキストで配信されるため、位置や広がりを直感的につかみにくいのが難点です。このツールは本文中の座標を解析し、エリアはポリゴン、半径指定は円、ルートはラインとして地図に重ねて表示します。</p>
+            <p>初期表示では福岡FIR（RJJJ）のNOTAMを自動で読み込みます。前回検索したコードがある場合は、その検索結果から表示します。</p>
 
-    <div id="details-modal" class="overlay" style="z-index: 3500;">
+            <h3>基本的な使い方</h3>
+            <ol class="steps">
+                <li><strong>ICAOコードを入力して検索する。</strong>羽田空港なら <strong>RJTT</strong>、福岡FIRなら <strong>RJJJ</strong>、ロンドン・ヒースローなら <strong>EGLL</strong> のように4文字のコードを入れます。スペース区切りで複数のコードを同時に検索することもできます。</li>
+                <li><strong>地図とリストで範囲を確認する。</strong>検索結果は右側（スマホでは下部）のリストに並び、座標を含むNOTAMは地図上にオレンジ色で描画されます。地図上の図形をタップすると本文の詳細が開きます。</li>
+                <li><strong>カードを選んで絞り込む。</strong>リストのカードをタップすると、そのNOTAMだけが地図に残ります。複数選択も可能で、「選択解除」で元に戻ります。</li>
+                <li><strong>キーワードや日付でさらに絞る。</strong>Filterスイッチをオンにして「GPS」「RWY」「CLOSED」などの語を入れると、本文にその語を含むNOTAMだけが表示されます。日付を指定すると、その日に有効なNOTAMだけに絞り込めます。</li>
+            </ol>
+            <p>検索したコードは履歴チップとして残るので、よく確認する空港やFIRはワンタップで再検索できます。地図を大きく見たいときは「画面を広く」ボタンでリストを隠せます。</p>
+        </section>
+
+        <section id="reading-example">
+            <h2>NOTAMの読み方：実例で解読する</h2>
+            <p>NOTAMは決まった書式で書かれています。次の架空のサンプルを使って、各項目が何を意味するかを見ていきます（実際のNOTAMではありません）。</p>
+            <div class="code-box">A1234/26 NOTAMN
+Q) RJJJ/QFAXX/IV/NBO/A/000/999/3545N13945E005
+A) RJTT B) 2601200000 C) 2601272359
+D) DLY 1500-2100
+E) RWY 16R/34L CLSD DUE TO MAINT
+F) SFC G) UNL</div>
+            <table class="decode-table">
+                <tr><th>番号・種別</th><td><code>A1234/26 NOTAMN</code> ― 通し番号と種別です。NOTAMNは新規、NOTAMRは置換、NOTAMCは取消を表します。</td></tr>
+                <tr><th>Q行</th><td><code>RJJJ/QFAXX/IV/NBO/A/000/999/3545N13945E005</code> ― 機械処理用の要約行です。対象FIR、Qコード（QFAは飛行場関連）、交通種別、目的、範囲、上下限高度、そして中心座標と半径（005＝5NM）が並びます。当ツールはこの中心座標と半径を、本文に座標がないNOTAMの描画にも使います。</td></tr>
+                <tr><th>A項</th><td><code>RJTT</code> ― 対象となる空港またはFIRのICAOコードです。</td></tr>
+                <tr><th>B項 / C項</th><td><code>2601200000</code> から <code>2601272359</code> ― 有効期間です。年・月・日・時・分をUTCで表します。C項が <code>PERM</code> の場合は恒久的な変更です。当ツールの日付フィルターはこの期間で判定しています。</td></tr>
+                <tr><th>D項</th><td><code>DLY 1500-2100</code> ― 有効期間のうち、実際に適用される時間帯（スケジュール）です。この例では毎日15:00〜21:00 UTCに限られます。</td></tr>
+                <tr><th>E項</th><td><code>RWY 16R/34L CLSD DUE TO MAINT</code> ― 本文です。「滑走路16R/34Lは整備のため閉鎖」という意味で、略語はICAOの標準略語表に基づきます。エリア制限の場合は、ここに境界の座標列が書かれ、当ツールはそれをポリゴンとして描画します。</td></tr>
+                <tr><th>F項 / G項</th><td><code>SFC</code> から <code>UNL</code> ― 影響する高度の範囲です。SFCは地表面、UNLは上限なしを意味します。FL（フライトレベル）やFT AMSL/AGLで書かれることもあります。</td></tr>
+            </table>
+            <p>つまりこのサンプルは、「羽田空港の滑走路16R/34Lが、2026年1月20日から27日までの毎日15:00〜21:00 UTCに整備のため閉鎖される」という通知です。書式に慣れれば、E項とB・C項を見るだけでも要点はつかめます。</p>
+        </section>
+
+        <section id="features">
+            <h2>主な機能</h2>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <h3>影響範囲の地図描画</h3>
+                    <p>本文の座標列からエリアをポリゴン、半径指定を円、経路指定をラインとして描画します。緯度・経度のグリッドも重ねて表示します。</p>
+                </div>
+                <div class="feature-item">
+                    <h3>複数コードの同時検索</h3>
+                    <p>「RJJJ RJTT」のようにスペース区切りで入力すると、FIRと空港のNOTAMをまとめて取得し、重複を除いて表示します。</p>
+                </div>
+                <div class="feature-item">
+                    <h3>キーワード・日付フィルター</h3>
+                    <p>「GPS」「JAMMING」「TFR」などの語や、指定日に有効なものだけに絞り込めます。広域FIRの大量のNOTAMから目的の情報を探すときに便利です。</p>
+                </div>
+                <div class="feature-item">
+                    <h3>選択・非表示・並び替え</h3>
+                    <p>カード選択で地図表示を絞り込んだり、不要なNOTAMを非表示にしたりできます。番号順・発令順の並び替えにも対応しています。</p>
+                </div>
+                <div class="feature-item">
+                    <h3>検索履歴</h3>
+                    <p>直近10件の検索コードをこの端末のブラウザに保存し、チップから再検索できます。前回の検索結果は次回アクセス時に自動で表示されます。</p>
+                </div>
+                <div class="feature-item">
+                    <h3>データ更新時刻の表示</h3>
+                    <p>画面上部の「Data Time」に、サーバー側データの最終更新時刻を表示します。情報の鮮度を確認してから内容を判断できます。</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="guides">
+            <h2>代表ガイド</h2>
+            <p>NOTAMの読み方や関連用語を解説したガイドを用意しています。まずは次の4本からどうぞ。</p>
+            <ul class="guide-list">
+                <li><a href="https://www.majosystem.com/article-notam.html">
+                    <span class="guide-title">初心者向け NOTAMの基礎知識と読み方</span>
+                    <span class="guide-desc">NOTAMとは何か、Q行やA〜G項目の意味、略語の読み解き方を基礎から解説します。</span>
+                </a></li>
+                <li><a href="https://www.majosystem.com/article-gps-jamming.html">
+                    <span class="guide-title">GNSS・GPS妨害（ジャミング・スプーフィング）NOTAMの読み方</span>
+                    <span class="guide-desc">近年増えているGNSS妨害の警告NOTAMで使われる用語と、影響範囲の確認方法を解説します。</span>
+                </a></li>
+                <li><a href="https://www.majosystem.com/article-qcode.html">
+                    <span class="guide-title">Qコード（Q-Code）とは？NOTAMの5文字の暗号を解読する方法</span>
+                    <span class="guide-desc">Q行に並ぶ5文字コードの仕組みと、対象・状態の読み取り方を解説します。</span>
+                </a></li>
+                <li><a href="https://www.majosystem.com/article-fir.html">
+                    <span class="guide-title">FIR（飛行情報区）とは？空の境界線と広域NOTAMの読み解き方</span>
+                    <span class="guide-desc">空港単位ではなく空域全体に出されるNOTAMの仕組みと、FIRコードでの検索のコツを解説します。</span>
+                </a></li>
+            </ul>
+            <p>その他のガイドは<a href="https://www.majosystem.com/about.html">概要・使い方ページ</a>からご覧いただけます。</p>
+        </section>
+
+        <section id="faq">
+            <h2>よくある質問</h2>
+            <details class="faq">
+                <summary>ICAOコードが分からない場合はどうすればいいですか？</summary>
+                <p>日本の主要空港は「RJ」から始まります（羽田 RJTT、成田 RJAA、関西 RJBB、新千歳 RJCC、福岡 RJFF など）。空域全体を確認したい場合はFIRコード（日本は福岡FIRの RJJJ）で検索すると、広域の制限や警告をまとめて確認できます。コードの仕組みはガイド記事でも解説しています。</p>
+            </details>
+            <details class="faq">
+                <summary>地図に図形が表示されないNOTAMがあるのはなぜですか？</summary>
+                <p>本文に座標や半径の情報が含まれていないNOTAMは、描画する範囲を特定できないためリスト表示のみになります。滑走路の閉鎖や施設の障害など、空港内の事象を伝えるNOTAMに多く見られます。詳細ボタンから本文を確認してください。</p>
+            </details>
+            <details class="faq">
+                <summary>GNSS妨害のNOTAMだけを見たい場合は？</summary>
+                <p>対象のFIRコード（例: RJJJ や欧州のFIR）で検索し、Filterをオンにしてキーワードに「GPS」または「GNSS」「JAMMING」と入力してください。影響エリアがポリゴンで表示されます。</p>
+            </details>
+            <details class="faq">
+                <summary>データはどのくらいの頻度で更新されますか？</summary>
+                <p>サーバー側で公式の航空情報源と定期的に同期しており、画面上部の「Data Time」に最終更新時刻を表示しています。ただし同期のタイミングによっては、最新のNOTAMが反映されるまで時間差が生じることがあります。</p>
+            </details>
+            <details class="faq">
+                <summary>このツールの情報を実際の運航に使ってもいいですか？</summary>
+                <p>いいえ。本ツールは参考情報の提供を目的としたもので、実際の運航判断には使用できません。運航にあたっては、AIS Japanなど公式の航空情報サービスで最新のNOTAMを必ず確認してください。</p>
+            </details>
+        </section>
+
+        <section id="about-operator">
+            <h2>運営者情報とデータ出典</h2>
+            <p>NOTAM MAP View は、個人開発者 <strong>majosystem</strong> が運営する非公式ツールです。テキスト形式で配信されるNOTAMの位置や範囲を、地図上で直感的に把握できるようにすることを目的に開発・運用しています。不具合の報告やご意見は<a href="https://www.majosystem.com/contact.html">お問い合わせページ</a>からお送りください。</p>
+            <p>NOTAMデータは、FAA等の公式航空情報源から取得したものをサーバー経由で配信しています。地図タイルは OpenStreetMap のデータを利用しています（© OpenStreetMap contributors）。</p>
+            <div class="notice-box">
+                <p><strong>免責事項：</strong>本サイトで提供する情報は参考情報であり、正確性・完全性・最新性を保証するものではありません。実際の運航には使用せず、公式の航空情報（AIS Japan、各国のAIS、FAA等）で必ず最新のNOTAMを確認してください。本サイトの情報の利用により生じたいかなる損害についても、運営者は責任を負いません。</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <nav class="footer-links" aria-label="フッターナビゲーション">
+            <a href="https://www.majosystem.com/about.html">概要・使い方（About）</a>
+            <a href="https://www.majosystem.com/privacy.html">プライバシーポリシー</a>
+            <a href="https://www.majosystem.com/contact.html">お問い合わせ</a>
+            <a href="https://www.majosystem.com/en/" hreflang="en" lang="en">English</a>
+        </nav>
+        <p class="disclaimer">本サイトの情報は参考情報であり、実際の運航には使用できません。運航前には公式の航空情報サービスで最新のNOTAMを確認してください。</p>
+        <div>© 2026 majosystem / NOTAM MAP View</div>
+    </footer>
+
+    <!-- NOTAM詳細モーダル -->
+    <div id="details-modal" class="overlay" role="dialog" aria-modal="true">
         <div class="modal-content">
             <div class="modal-header" id="modal-title"></div>
             <div class="modal-body" id="modal-text"></div>
             <div class="modal-footer">
-                <button class="modal-btn" id="details-modal-hide" onclick="toggleHideCurrentNotam()"></button>
-                <button class="modal-btn" id="details-modal-close" onclick="closeDetailsModal()"></button>
-            </div>
-        </div>
-    </div>
-
-    <!-- POPUP_AD_OFF: 3回検索時のポップアップ広告枠を一時停止中
-    <div id="fullscreen-ad-overlay" class="overlay">
-        <div style="background:#1e1e1e; color:#fff; padding:20px; border-radius:12px; text-align:center; width:90%; max-width:400px; border:1px solid #444;">
-            <h3 style="margin-top:0; color:var(--primary-color);">Advertisement</h3>
-            <div style="margin:15px 0; min-height:250px; display:flex; align-items:center; justify-content:center;">
-                <ins class="adsbygoogle"
-                     style="display:block; width:100%;"
-                     data-ad-client="ca-pub-9711360644462159"
-                     data-ad-slot="9969479962"
-                     data-format="auto"
-                     data-full-width-responsive="true"></ins>
-            </div>
-            <button onclick="closeFullScreenAd()" style="padding:10px 24px; background:var(--primary-color); color:var(--primary-dark); font-weight:bold; border:none; border-radius:8px; cursor:pointer;">Close</button>
-        </div>
-    </div>
-    -->
-
-    <!-- 🌟 共通ナビゲーション＆全コラム一覧モーダル -->
-    <div id="menu-modal" class="overlay" style="z-index: 4000;">
-        <div class="modal-content">
-            <div class="modal-header" id="menu-header-title">共通ナビゲーション / 全13コラム一覧</div>
-            <div class="modal-body" style="display: flex; flex-direction: column; gap: 10px;">
-                <!-- GOOGLE_PLAY_OFF: メニュー内Google Playリンクを一時停止中
-                <a href="https://play.google.com/store/apps/details?id=com.majo.notammapview" class="nav-link" target="_blank" style="background-color: var(--primary-dark); color: var(--primary-color); border-color: var(--primary-color);">
-                    📱 Android公式アプリ版をインストール (Google Play)
-                </a>
-                <hr style="border: 0; border-top: 1px solid #444; margin: 2px 0;">
-                -->
-                <a href="https://www.majosystem.com/" class="nav-link" id="menu-home">🗺️ NOTAM MAP View トップページ (Map Home)</a>
-                <a href="https://www.majosystem.com/about.html" class="nav-link" target="_blank" id="menu-about">ℹ️ About & Guide (概要・使い方)</a>
-                <a href="https://www.majosystem.com/privacy.html" class="nav-link" target="_blank" id="menu-privacy">🛡️ Privacy Policy (プライバシーポリシー)</a>
-                <a href="https://www.majosystem.com/contact.html" class="nav-link" target="_blank" id="menu-contact">✉️ Contact Us (お問い合わせ)</a>
-                <hr style="border: 0; border-top: 1px solid #444; margin: 4px 0;">
-                <a href="https://www.majosystem.com/article-notam.html" class="nav-link" target="_blank" id="menu-notam">📖 【コラム】初心者向け NOTAMの基礎知識と読み方</a>
-                <a href="https://www.majosystem.com/article-icao.html" class="nav-link" target="_blank" id="menu-icao">📖 【コラム】ICAOコードとは？空港を識別する4文字の秘密</a>
-                <a href="https://www.majosystem.com/article-swim.html" class="nav-link" target="_blank" id="menu-swim">📖 【コラム】AIS JapanからSWIMへ！日本の航空情報システムの進化</a>
-                <a href="https://www.majosystem.com/article-fir.html" class="nav-link" target="_blank" id="menu-fir">📖 【コラム】FIR（飛行情報区）とは？空の境界線と広域NOTAMの読み解き方</a>
-                <a href="https://www.majosystem.com/article-drone.html" class="nav-link" target="_blank" id="menu-drone">📖 【コラム】ドローンの法律改正（イエローゾーン1000m）とNOTAM表記</a>
-                <a href="https://www.majosystem.com/article-military.html" class="nav-link" target="_blank" id="menu-military">📖 【コラム】民間と軍事で違う？特殊なNOTAMと空域制限</a>
-                <a href="https://www.majosystem.com/article-weather.html" class="nav-link" target="_blank" id="menu-weather">📖 【コラム】METAR・TAF（気象）とNOTAMの違いと組み合わせ方</a>
-                <a href="https://www.majosystem.com/article-faa.html" class="nav-link" target="_blank" id="menu-faa">📖 【コラム】海外のNOTAMはどう違う？FAAフォーマットの落とし穴</a>
-                <a href="https://www.majosystem.com/article-qcode.html" class="nav-link" target="_blank" id="menu-qcode">📖 【コラム】Qコード（Q-Code）とは？NOTAMの5文字の暗号を解読する方法</a>
-                <a href="https://www.majosystem.com/article-tfr.html" class="nav-link" target="_blank" id="menu-tfr">📖 【コラム】TFR（一時飛行制限空域）とは？VIP移動やイベント時の空域規制</a>
-                <a href="https://www.majosystem.com/article-airspace.html" class="nav-link" target="_blank" id="menu-airspace">📖 【コラム】NOTAMの高度表記（FL・AMSL・AGL）と空域クラス（Class A〜G）</a>
-                <a href="https://www.majosystem.com/article-gps-jamming.html" class="nav-link" target="_blank" id="menu-gps-jamming">📖 【コラム】GNSS・GPS妨害（ジャミング・スプーフィング）NOTAMの読み方</a>
-                <a href="https://www.majosystem.com/article-snowtam.html" class="nav-link" target="_blank" id="menu-snowtam">📖 【コラム】SNOWTAM（スノーナム）とは？冬季の滑走路状態（RWYCC・GRF）</a>
-                <button onclick="closeMenuModal()" class="nav-link" id="menu-close" style="margin-top: 8px; justify-content: center; background-color: var(--surface-variant); color: white; border: 1px solid #444; cursor: pointer;">
-                    ⬅ マップ画面に戻る (Close Menu)
-                </button>
-            </div>
-            <div class="modal-footer">
-                <button class="modal-btn" id="about-modal-close" onclick="closeMenuModal()"></button>
+                <button type="button" class="modal-btn" id="details-modal-hide" onclick="toggleHideCurrentNotam()">非表示</button>
+                <button type="button" class="modal-btn" onclick="closeDetailsModal()">閉じる</button>
             </div>
         </div>
     </div>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    
     <script>
-        function detectIsJapanese() {
-            const params = new URLSearchParams(window.location.search);
-            const langParam = (params.get('lang') || '').toLowerCase();
-            if (langParam === 'en') return false;
-            if (langParam === 'ja') return true;
-            const browserLang = (navigator.language || navigator.userLanguage || '').toLowerCase();
-            return browserLang.startsWith('ja');
+        // 旧URL（?lang=en）からのアクセスは英語版ページへ移す
+        (function () {
+            var params = new URLSearchParams(window.location.search);
+            if ((params.get('lang') || '').toLowerCase() === 'en') {
+                window.location.replace('/en/');
+            }
+        })();
+
+        var urlParams = new URLSearchParams(window.location.search);
+        var allFetchedNotams = [];
+        var displayedNotams = [];
+        var selectedIds = new Set();
+        var hiddenIds = new Set();
+        var currentModalNotamId = null;
+        var isMapExpanded = false;
+        var isSampleData = false;
+        var searchHistory = [];
+        try { searchHistory = JSON.parse(localStorage.getItem('notam_history') || '[]'); } catch (e) { searchHistory = []; }
+
+        function escapeHtml(str) {
+            return String(str == null ? '' : str)
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
         }
 
-        const isJa = detectIsJapanese();
-        document.documentElement.lang = isJa ? 'ja' : 'en';
+        /* ===== 地図初期化 ===== */
+        var map = null, mapLayers = null, graticuleLayer = null;
+        if (window.L) {
+            map = L.map('map', { zoomControl: false, preferCanvas: true, worldCopyJump: true, attributionControl: false })
+                .setView([35.5, 139.7], 5);
+            L.control.zoom({ position: 'topleft' }).addTo(map);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(map);
+            mapLayers = L.layerGroup().addTo(map);
+            graticuleLayer = L.layerGroup().addTo(map);
+        } else {
+            document.getElementById('map').innerHTML =
+                '<div style="padding:64px 20px 20px;color:#bdbdbd;font-size:14px;line-height:1.8;">' +
+                '地図ライブラリを読み込めませんでした。NOTAMリストは右側（スマホでは下部）に表示されます。</div>';
+        }
 
-        let searchCount = 0;
-        let allFetchedNotams = []; 
-        let displayedNotams = [];  
-        
-        let selectedIds = new Set();
-        let hiddenIds = new Set();
-        let currentModalNotamId = null;
-
-        let isMapExpanded = false;
-        let searchHistory = JSON.parse(localStorage.getItem('notam_history') || '[]');
-
-        const map = L.map('map', { 
-            zoomControl: false,
-            preferCanvas: true,
-            worldCopyJump: true
-        }).setView([35.5, 139.7], 5);
-        
-        L.control.zoom({ position: 'topleft' }).addTo(map);
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(map);
-        let mapLayers = L.layerGroup().addTo(map);
-        const graticuleLayer = L.layerGroup().addTo(map);
-
-        let stableZoom = map.getZoom();
-        let stableCenter = map.getCenter();
-
+        /* ===== 緯度・経度グリッド ===== */
+        var stableZoom = map ? map.getZoom() : 5;
+        var stableCenter = map ? map.getCenter() : { lat: 35.5, lng: 139.7 };
         function formatGrid(val) {
-            const rounded = Math.round(val * 100) / 100;
-            return Number.isInteger(rounded) ? String(rounded) : String(rounded);
+            var rounded = Math.round(val * 100) / 100;
+            return String(rounded);
         }
-
-        // ズームを引いたときに細かくなりすぎないよう粗めの刻み幅に設定
         function getGridStep(zoom) {
             if (zoom < 3.0) return 20.0;
             if (zoom < 4.5) return 10.0;
@@ -975,7 +688,6 @@
             if (zoom < 10.0) return 1.0;
             return 0.5;
         }
-
         function getSpanLon(zoom) {
             if (zoom < 3.0) return 360.0;
             if (zoom < 4.5) return 180.0;
@@ -984,253 +696,104 @@
             if (zoom < 10.0) return 12.0;
             return 5.0;
         }
-
-        // 任意の経度（180°超や-180°未満のラップ座標含む）を [-180, 180] に正規化
         function normalizeLon(lon) {
-            let wrapped = ((lon + 180) % 360 + 360) % 360 - 180;
-            if (Math.abs(wrapped + 180) < 1e-9 && lon > 0) {
-                wrapped = 180;
-            }
-            if (Math.abs(wrapped) < 1e-9) {
-                wrapped = 0;
-            }
+            var wrapped = ((lon + 180) % 360 + 360) % 360 - 180;
+            if (Math.abs(wrapped + 180) < 1e-9 && lon > 0) wrapped = 180;
+            if (Math.abs(wrapped) < 1e-9) wrapped = 0;
             return Math.round(wrapped * 10000) / 10000;
         }
-
         function formatLonLabel(lon) {
-            const norm = normalizeLon(lon);
+            var norm = normalizeLon(lon);
             if (norm === 0) return '0°';
             if (Math.abs(Math.abs(norm) - 180) < 1e-9) return '180°';
-            return norm < 0 ? `${formatGrid(-norm)}°W` : `${formatGrid(norm)}°E`;
+            return norm < 0 ? formatGrid(-norm) + '°W' : formatGrid(norm) + '°E';
         }
-
         function formatLatLabel(lat) {
-            const snapped = Math.round(lat * 10000) / 10000;
+            var snapped = Math.round(lat * 10000) / 10000;
             if (Math.abs(snapped) < 1e-9) return '0°';
-            return snapped < 0 ? `${formatGrid(-snapped)}°S` : `${formatGrid(snapped)}°N`;
+            return snapped < 0 ? formatGrid(-snapped) + '°S' : formatGrid(snapped) + '°N';
         }
-
-        function drawGraticule(force = false) {
-            const currentZoom = map.getZoom();
-            const currentCenter = map.getCenter();
-            const currentSpan = getSpanLon(stableZoom);
-
-            const zDiff = Math.abs(currentZoom - stableZoom);
-            const lonDiff = Math.abs(currentCenter.lng - stableCenter.lng);
-            const latDiff = Math.abs(currentCenter.lat - stableCenter.lat);
-
-            if (!force && zDiff <= 0.4 && lonDiff <= currentSpan / 3 && latDiff <= currentSpan / 3) {
-                return;
-            }
-
+        function drawGraticule(force) {
+            if (!map || !graticuleLayer) return;
+            var currentZoom = map.getZoom();
+            var currentCenter = map.getCenter();
+            var currentSpan = getSpanLon(stableZoom);
+            if (!force &&
+                Math.abs(currentZoom - stableZoom) <= 0.4 &&
+                Math.abs(currentCenter.lng - stableCenter.lng) <= currentSpan / 3 &&
+                Math.abs(currentCenter.lat - stableCenter.lat) <= currentSpan / 3) return;
             stableZoom = currentZoom;
             stableCenter = currentCenter;
-
             graticuleLayer.clearLayers();
+            var gridStep = getGridStep(stableZoom);
+            var spanLon = getSpanLon(stableZoom);
+            var spanLat = spanLon * 0.8;
+            var minLon = stableCenter.lng - spanLon;
+            var maxLon = stableCenter.lng + spanLon;
+            var minLat = Math.max(-85.0, stableCenter.lat - spanLat);
+            var maxLat = Math.min(85.0, stableCenter.lat + spanLat);
+            var lineStyle = { color: 'rgba(0,0,0,0.25)', weight: 1.0, interactive: false };
+            var labelInterval = Math.max(gridStep * 3.0, 6.0);
+            var subStep = Math.max(gridStep / 2.0, 0.5);
 
-            const gridStep = getGridStep(stableZoom);
-            const spanLon = getSpanLon(stableZoom);
-            const spanLat = spanLon * 0.8;
-
-            // 経度は [-180, 180] で制限せず、東経〜西経またぎもそのまま描画範囲に含める
-            const minLon = stableCenter.lng - spanLon;
-            const maxLon = stableCenter.lng + spanLon;
-            const minLat = Math.max(-85.0, stableCenter.lat - spanLat);
-            const maxLat = Math.min(85.0, stableCenter.lat + spanLat);
-
-            const lineStyle = {
-                color: 'rgba(0, 0, 0, 0.25)',
-                weight: 1.0,
-                interactive: false
-            };
-
-            const labelInterval = Math.max(gridStep * 3.0, 6.0);
-            const subStep = Math.max(gridStep / 2.0, 0.5);
-
-            // 経線（南北ライン）＋ 東経/西経ラベル
-            let lon = Math.floor(minLon / gridStep) * gridStep;
+            var lon = Math.floor(minLon / gridStep) * gridStep;
             while (lon <= maxLon + 1e-9) {
-                const drawLng = Math.round(lon * 10000) / 10000;
-                const points = [];
-                let lat = minLat;
-                while (lat <= maxLat) {
-                    points.push([lat, drawLng]);
-                    lat += subStep;
-                }
+                var drawLng = Math.round(lon * 10000) / 10000;
+                var points = [];
+                for (var lat = minLat; lat <= maxLat; lat += subStep) points.push([lat, drawLng]);
                 points.push([maxLat, drawLng]);
-
-                if (points.length >= 2) {
-                    L.polyline(points, lineStyle).addTo(graticuleLayer);
-                }
-
-                const lonText = formatLonLabel(drawLng);
-
-                let lLat = Math.floor(minLat / labelInterval) * labelInterval;
-                while (lLat <= maxLat + 1e-9) {
-                    const labelLat = lLat + (gridStep * 0.15);
+                if (points.length >= 2) L.polyline(points, lineStyle).addTo(graticuleLayer);
+                var lonText = formatLonLabel(drawLng);
+                for (var lLat = Math.floor(minLat / labelInterval) * labelInterval; lLat <= maxLat + 1e-9; lLat += labelInterval) {
+                    var labelLat = lLat + gridStep * 0.15;
                     if (labelLat >= -85.0 && labelLat <= 85.0) {
-                        const icon = L.divIcon({
-                            className: 'graticule-label',
-                            html: lonText,
-                            iconSize: [54, 14],
-                            iconAnchor: [27, 7]
-                        });
-                        L.marker([labelLat, drawLng], { icon, interactive: false }).addTo(graticuleLayer);
+                        L.marker([labelLat, drawLng], {
+                            icon: L.divIcon({ className: 'graticule-label', html: lonText, iconSize: [54, 14], iconAnchor: [27, 7] }),
+                            interactive: false
+                        }).addTo(graticuleLayer);
                     }
-                    lLat += labelInterval;
                 }
                 lon += gridStep;
             }
-
-            // 緯線（東西ライン）＋ 北緯/南緯ラベル
-            let lat2 = Math.floor(minLat / gridStep) * gridStep;
+            var lat2 = Math.floor(minLat / gridStep) * gridStep;
             while (lat2 <= maxLat + 1e-9) {
-                const sLat = Math.round(lat2 * 10000) / 10000;
+                var sLat = Math.round(lat2 * 10000) / 10000;
                 if (sLat >= -85.0 && sLat <= 85.0) {
-                    const points = [];
-                    let lon2 = minLon;
-                    while (lon2 <= maxLon) {
-                        points.push([sLat, lon2]);
-                        lon2 += subStep;
-                    }
-                    points.push([sLat, maxLon]);
-
-                    if (points.length >= 2) {
-                        L.polyline(points, lineStyle).addTo(graticuleLayer);
-                    }
-
-                    const latText = formatLatLabel(sLat);
-
-                    let lLon = Math.floor(minLon / labelInterval) * labelInterval;
-                    while (lLon <= maxLon + 1e-9) {
-                        const labelLon = lLon + (gridStep * 0.15);
-                        const icon = L.divIcon({
-                            className: 'graticule-label',
-                            html: latText,
-                            iconSize: [54, 14],
-                            iconAnchor: [27, 7]
-                        });
-                        L.marker([sLat, labelLon], { icon, interactive: false }).addTo(graticuleLayer);
-                        lLon += labelInterval;
+                    var points2 = [];
+                    for (var lon2 = minLon; lon2 <= maxLon; lon2 += subStep) points2.push([sLat, lon2]);
+                    points2.push([sLat, maxLon]);
+                    if (points2.length >= 2) L.polyline(points2, lineStyle).addTo(graticuleLayer);
+                    var latText = formatLatLabel(sLat);
+                    for (var lLon = Math.floor(minLon / labelInterval) * labelInterval; lLon <= maxLon + 1e-9; lLon += labelInterval) {
+                        L.marker([sLat, lLon + gridStep * 0.15], {
+                            icon: L.divIcon({ className: 'graticule-label', html: latText, iconSize: [54, 14], iconAnchor: [27, 7] }),
+                            interactive: false
+                        }).addTo(graticuleLayer);
                     }
                 }
                 lat2 += gridStep;
             }
         }
+        if (map) {
+            map.on('move', function () { drawGraticule(false); });
+            map.on('zoomend', function () { drawGraticule(true); });
+            drawGraticule(true);
+        }
+        window.addEventListener('resize', function () { if (map) map.invalidateSize(); });
 
-        map.on('move', () => drawGraticule(false));
-        map.on('zoomend', () => drawGraticule(true));
-        drawGraticule(true);
-
-        window.addEventListener('resize', () => { map.invalidateSize(); });
-
-        document.addEventListener('DOMContentLoaded', () => {
-            // GOOGLE_PLAY_OFF: スマホ用トップバナーの表示判定を一時停止中
-            // if (!localStorage.getItem('hide_app_banner') && window.innerWidth <= 768) {
-            //     document.body.classList.add('show-app-banner');
-            // }
-
-            // 言語に応じたテキスト切り替え
-            if (!isJa) {
-                document.title = 'NOTAM MAP View | Real-Time NOTAM Map & ICAO Search Tool';
-
-                // 共通ナビゲーション（PC上部）の英語切り替え
-                document.getElementById('top-nav-home').innerText = '🗺️ Map Home';
-                document.getElementById('top-nav-about').innerText = 'ℹ️ About & Guide';
-                document.getElementById('top-nav-about').href = 'https://www.majosystem.com/about.html?lang=en';
-                document.getElementById('top-nav-columns').innerText = '📖 All 13 Guides ▾';
-                document.getElementById('top-nav-privacy').innerText = '🛡️ Privacy Policy';
-                document.getElementById('top-nav-privacy').href = 'https://www.majosystem.com/privacy.html?lang=en';
-                document.getElementById('top-nav-contact').innerText = '✉️ Contact';
-                document.getElementById('top-nav-contact').href = 'https://www.majosystem.com/contact.html?lang=en';
-                document.getElementById('menu-btn-el').innerText = 'Menu / Guides';
-                document.getElementById('menu-header-title').innerText = 'Navigation & All 13 Aviation Guides';
-
-                // GOOGLE_PLAY_OFF: バナー文言切り替えを一時停止中
-                // document.getElementById('banner-text').innerText = 'Official Android App Available!';
-                // document.getElementById('banner-install-btn').innerText = 'Install';
-
-                document.getElementById('intro-ja').style.display = 'none';
-                document.getElementById('intro-en').style.display = 'block';
-
-                document.getElementById('menu-home').innerHTML = '🗺️ NOTAM MAP View Map Home';
-                document.getElementById('menu-about').innerHTML = 'ℹ️ About & Guide';
-                document.getElementById('menu-about').href = 'https://www.majosystem.com/about.html?lang=en';
-                document.getElementById('menu-privacy').innerHTML = '🛡️ Privacy Policy';
-                document.getElementById('menu-privacy').href = 'https://www.majosystem.com/privacy.html?lang=en';
-                document.getElementById('menu-contact').innerHTML = '✉️ Contact Us';
-                document.getElementById('menu-contact').href = 'https://www.majosystem.com/contact.html?lang=en';
-
-                document.getElementById('menu-notam').innerHTML = '📖 [Guide] NOTAM Basics & How to Read';
-                document.getElementById('menu-notam').href = 'https://www.majosystem.com/article-notam.html?lang=en';
-                document.getElementById('menu-icao').innerHTML = '📖 [Guide] What is an ICAO Code?';
-                document.getElementById('menu-icao').href = 'https://www.majosystem.com/article-icao.html?lang=en';
-                document.getElementById('menu-swim').innerHTML = '📖 [Guide] Evolution of Japan Aeronautical Info: AIS Japan to SWIM';
-                document.getElementById('menu-swim').href = 'https://www.majosystem.com/article-swim.html?lang=en';
-                document.getElementById('menu-fir').innerHTML = '📖 [Guide] What is a FIR? Understanding Flight Information Regions';
-                document.getElementById('menu-fir').href = 'https://www.majosystem.com/article-fir.html?lang=en';
-                document.getElementById('menu-drone').innerHTML = '📖 [Guide] Drone Law Updates (1000m Yellow Zone) & NOTAM Terminology';
-                document.getElementById('menu-drone').href = 'https://www.majosystem.com/article-drone.html?lang=en';
-                document.getElementById('menu-military').innerHTML = '📖 [Guide] Civil vs. Military NOTAMs';
-                document.getElementById('menu-military').href = 'https://www.majosystem.com/article-military.html?lang=en';
-                document.getElementById('menu-weather').innerHTML = '📖 [Guide] METAR/TAF vs NOTAMs';
-                document.getElementById('menu-weather').href = 'https://www.majosystem.com/article-weather.html?lang=en';
-                document.getElementById('menu-faa').innerHTML = '📖 [Guide] FAA vs ICAO NOTAMs';
-                document.getElementById('menu-faa').href = 'https://www.majosystem.com/article-faa.html?lang=en';
-                document.getElementById('menu-qcode').innerHTML = '📖 [Guide] What is a NOTAM Q-Code? Decoding the 5-Letter Code';
-                document.getElementById('menu-qcode').href = 'https://www.majosystem.com/article-qcode.html?lang=en';
-                document.getElementById('menu-tfr').innerHTML = '📖 [Guide] What is a TFR (Temporary Flight Restriction)?';
-                document.getElementById('menu-tfr').href = 'https://www.majosystem.com/article-tfr.html?lang=en';
-                document.getElementById('menu-airspace').innerHTML = '📖 [Guide] NOTAM Altitudes (FL, AMSL, AGL) & Airspace Classes A–G';
-                document.getElementById('menu-airspace').href = 'https://www.majosystem.com/article-airspace.html?lang=en';
-                document.getElementById('menu-gps-jamming').innerHTML = '📖 [Guide] Reading GNSS/GPS Jamming & Spoofing NOTAMs';
-                document.getElementById('menu-gps-jamming').href = 'https://www.majosystem.com/article-gps-jamming.html?lang=en';
-                document.getElementById('menu-snowtam').innerHTML = '📖 [Guide] What is a SNOWTAM? Runway Condition Codes (RWYCC)';
-                document.getElementById('menu-snowtam').href = 'https://www.majosystem.com/article-snowtam.html?lang=en';
-                document.getElementById('menu-close').innerHTML = '⬅ Return to Map (Close Menu)';
-            }
-
-            // FIXED_AD_OFF: 表示中の手動広告枠がないため push({}) を停止中
-            // try {
-            //     (adsbygoogle = window.adsbygoogle || []).push({});
-            // } catch (e) {
-            //     console.error("AdSense push error", e);
-            // }
-
-            document.getElementById('toggle-panel-btn').innerHTML = isJa ? '⛶ 画面を広く' : '⛶ Expand Map';
-            document.getElementById('opt-sort-id').innerText = isJa ? '番号順' : 'By ID';
-            document.getElementById('opt-sort-date').innerText = isJa ? '発令順' : 'By Date';
-            document.getElementById('opt-sort-asc').innerText = isJa ? '昇順' : 'Asc';
-            document.getElementById('opt-sort-desc').innerText = isJa ? '降順' : 'Desc';
-            document.getElementById('keyword-input').placeholder = isJa ? 'キーワード' : 'Keyword';
-            document.getElementById('loading-text').innerText = isJa ? 'NOTAMを取得中...' : 'Fetching NOTAMs...';
-            
-            document.getElementById('details-modal-close').innerText = isJa ? '閉じる' : 'Close';
-            document.getElementById('details-modal-hide').innerText = isJa ? '非表示 (Hide)' : 'Hide';
-            
-            document.getElementById('clear-selection-btn').innerText = isJa ? '選択解除' : 'Clear Selection';
-            document.getElementById('show-all-btn').innerText = isJa ? '全て表示 (View All)' : 'View All';
-            
-            document.getElementById('last-update-label').innerText = 'Data Time:';
-            document.getElementById('about-modal-close').innerText = isJa ? '閉じる' : 'Close';
-
-            const searchInput = document.getElementById('search-input');
-            let isComposing = false; 
-
-            searchInput.addEventListener('compositionstart', () => { isComposing = true; });
-            searchInput.addEventListener('compositionend', () => { isComposing = false; formatInput(searchInput); });
-            searchInput.addEventListener('input', function() { if (isComposing) return; formatInput(this); });
-
+        /* ===== 初期化：プリセット > 前回検索 > RJJJ の順で自動検索 ===== */
+        document.addEventListener('DOMContentLoaded', function () {
+            var searchInput = document.getElementById('search-input');
+            var isComposing = false;
+            searchInput.addEventListener('compositionstart', function () { isComposing = true; });
+            searchInput.addEventListener('compositionend', function () { isComposing = false; formatInput(searchInput); });
+            searchInput.addEventListener('input', function () { if (!isComposing) formatInput(this); });
             function formatInput(el) {
-                const start = el.selectionStart;
-                const end = el.selectionEnd;
-                let val = el.value;
-                val = val.replace(/[Ａ-Ｚａ-ｚ０-９]/g, function(s) {
-                    return String.fromCharCode(s.charCodeAt(0) - 0xFEE0);
-                });
-                val = val.replace(/ /g, ' ').replace(/[、，]/g, ',');
-                val = val.toUpperCase();
-                
+                var start = el.selectionStart, end = el.selectionEnd;
+                var val = el.value
+                    .replace(/[Ａ-Ｚａ-ｚ０-９]/g, function (s) { return String.fromCharCode(s.charCodeAt(0) - 0xFEE0); })
+                    .replace(/　/g, ' ').replace(/[、，]/g, ',')
+                    .toUpperCase();
                 if (el.value !== val) {
                     el.value = val;
                     try { el.setSelectionRange(start, end); } catch (e) {}
@@ -1238,351 +801,296 @@
             }
 
             renderHistory();
-            showWelcomeGuide();
-            
-            const lastQuery = localStorage.getItem('last_search_query');
-            if (lastQuery) {
-                document.getElementById('search-input').value = lastQuery;
+
+            // 記事CTA等からのプリセット（例: ?icao=RJJJ&keyword=GPS&filter=1）
+            var presetIcao = (urlParams.get('icao') || '').trim().toUpperCase();
+            var presetKeyword = (urlParams.get('keyword') || '').trim();
+            var presetFilter = urlParams.get('filter') === '1' || presetKeyword !== '';
+            if (presetKeyword) document.getElementById('keyword-input').value = presetKeyword;
+            if (presetFilter) {
+                document.getElementById('filter-toggle').checked = true;
+                document.getElementById('keyword-input').disabled = false;
             }
+
+            var lastQuery = '';
+            try { lastQuery = localStorage.getItem('last_search_query') || ''; } catch (e) {}
+            searchInput.value = presetIcao || lastQuery || 'RJJJ';
+            fetchNotams(true);
         });
 
-        // 🌟 アプリ誘導バナーを閉じる関数
-        function closeAppBanner() {
-            document.body.classList.remove('show-app-banner');
-            localStorage.setItem('hide_app_banner', 'true');
-        }
-
-        function showWelcomeGuide() {
-            allFetchedNotams = [];
-            displayedNotams = [];
-            selectedIds.clear();
-            hiddenIds.clear();
-            mapLayers.clearLayers();
-            
-            document.getElementById('last-update-time').innerText = '--/-- --:--';
-            
-            localStorage.removeItem('last_notam_data');
-            localStorage.removeItem('last_update_time');
-
-            document.getElementById('notam-list').style.display = 'none';
-            document.getElementById('welcome-guide').style.display = 'block';
-
-            if (isJa) {
-                document.getElementById('intro-ja').style.display = 'block';
-                document.getElementById('intro-en').style.display = 'none';
-            } else {
-                document.getElementById('intro-ja').style.display = 'none';
-                document.getElementById('intro-en').style.display = 'block';
-            }
-
-            document.getElementById('list-title').innerText = isJa ? 'NOTAMリスト (0件)' : 'NOTAM List (0 items)';
-            document.getElementById('selected-count').innerText = isJa ? '[選択中: 0]' : '[Selected: 0]';
-            document.getElementById('clear-selection-btn').style.display = 'none';
-            document.getElementById('show-all-btn').style.display = 'none';
-        }
-
         function handleSearchSubmit() {
-            const rawInput = document.getElementById('search-input').value.trim();
+            var rawInput = document.getElementById('search-input').value.trim();
             if (!rawInput) {
-                showWelcomeGuide();
-                return;
+                document.getElementById('search-input').value = 'RJJJ';
             }
             fetchNotams(false);
         }
 
-        function clearSelection() {
-            selectedIds.clear();
-            renderUI(false);
-        }
-
-        function showAllNotams() {
-            hiddenIds.clear();
-            renderUI(false);
-        }
-
         function toggleNotamPanel() {
-            const panel = document.getElementById('notam-panel');
-            const headerCollapsible = document.getElementById('header-collapsible');
-            const btn = document.getElementById('toggle-panel-btn');
-            
+            var panel = document.getElementById('notam-panel');
+            var headerCollapsible = document.getElementById('header-collapsible');
+            var btn = document.getElementById('toggle-panel-btn');
             isMapExpanded = !isMapExpanded;
-            
             if (isMapExpanded) {
                 panel.style.display = 'none';
                 headerCollapsible.style.display = 'none';
-                btn.innerHTML = isJa ? '▶ リストと検索条件を表示' : '▶ Show List & Filters';
-                document.body.classList.add('map-expanded'); 
+                btn.textContent = '▶ リストと検索条件を表示';
+                document.body.classList.add('map-expanded');
             } else {
                 panel.style.display = 'flex';
                 headerCollapsible.style.display = 'flex';
-                btn.innerHTML = isJa ? '⛶ 画面を広く' : '⛶ Expand Map';
-                document.body.classList.remove('map-expanded'); 
+                btn.textContent = '⛶ 画面を広く';
+                document.body.classList.remove('map-expanded');
             }
-            setTimeout(() => {
-                map.invalidateSize();
-                drawGraticule(true);
-            }, 350);
+            setTimeout(function () { if (map) map.invalidateSize(); drawGraticule(true); }, 350);
         }
 
-        function openMenuModal() { document.getElementById('menu-modal').style.display = 'flex'; }
-        function closeMenuModal() { document.getElementById('menu-modal').style.display = 'none'; }
-
+        /* ===== 検索履歴 ===== */
         function renderHistory() {
-            const container = document.getElementById('history-chips');
+            var container = document.getElementById('history-chips');
             container.innerHTML = '';
-            searchHistory.forEach(icao => {
-                const chip = document.createElement('div');
+            searchHistory.forEach(function (icao) {
+                var chip = document.createElement('button');
+                chip.type = 'button';
                 chip.className = 'chip';
-                chip.innerText = icao;
-                chip.onclick = () => {
+                chip.textContent = icao;
+                chip.onclick = function () {
                     document.getElementById('search-input').value = icao;
-                    fetchNotams();
+                    fetchNotams(false);
                 };
                 container.appendChild(chip);
             });
         }
-
         function saveToHistory(icao) {
-            searchHistory = [icao, ...searchHistory.filter(i => i !== icao)].slice(0, 10);
-            localStorage.setItem('notam_history', JSON.stringify(searchHistory));
+            searchHistory = [icao].concat(searchHistory.filter(function (i) { return i !== icao; })).slice(0, 10);
+            try { localStorage.setItem('notam_history', JSON.stringify(searchHistory)); } catch (e) {}
             renderHistory();
         }
 
+        /* ===== 詳細モーダル ===== */
         function openDetailsModal(id, text) {
             currentModalNotamId = id;
-            document.getElementById('modal-title').innerText = `[${id}]`;
-            document.getElementById('modal-text').innerText = text;
-            
-            const hideBtn = document.getElementById('details-modal-hide');
+            document.getElementById('modal-title').textContent = '[' + id + ']';
+            document.getElementById('modal-text').textContent = text;
+            var hideBtn = document.getElementById('details-modal-hide');
             if (hiddenIds.has(id)) {
-                hideBtn.innerText = isJa ? '再表示 (Show)' : 'Show';
+                hideBtn.textContent = '再表示';
                 hideBtn.style.color = '#4CAF50';
             } else {
-                hideBtn.innerText = isJa ? '非表示 (Hide)' : 'Hide';
+                hideBtn.textContent = '非表示';
                 hideBtn.style.color = '#ff5252';
             }
-
             document.getElementById('details-modal').style.display = 'flex';
         }
-        
         function closeDetailsModal() {
             document.getElementById('details-modal').style.display = 'none';
             currentModalNotamId = null;
         }
-
         function toggleHideCurrentNotam() {
-            if (currentModalNotamId) {
-                if (hiddenIds.has(currentModalNotamId)) {
-                    hiddenIds.delete(currentModalNotamId);
-                } else {
-                    hiddenIds.add(currentModalNotamId);
-                }
-                closeDetailsModal();
-                renderUI(false);
-            }
+            if (!currentModalNotamId) return;
+            if (hiddenIds.has(currentModalNotamId)) hiddenIds.delete(currentModalNotamId);
+            else hiddenIds.add(currentModalNotamId);
+            closeDetailsModal();
+            renderUI(false);
         }
+        document.getElementById('details-modal').addEventListener('click', function (e) {
+            if (e.target === this) closeDetailsModal();
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeDetailsModal();
+        });
 
+        /* ===== フィルター・並び替え ===== */
         function toggleFilter() {
-            const isEnabled = document.getElementById('filter-toggle').checked;
+            var isEnabled = document.getElementById('filter-toggle').checked;
             document.getElementById('keyword-input').disabled = !isEnabled;
             applyFilters();
         }
-
         function onDateChange() {
-            const dateVal = document.getElementById('date-input').value;
+            var dateVal = document.getElementById('date-input').value;
             document.getElementById('clear-date-btn').style.display = dateVal ? 'block' : 'none';
             applyFilters();
         }
-
         function clearDate() {
             document.getElementById('date-input').value = '';
             document.getElementById('clear-date-btn').style.display = 'none';
             applyFilters();
         }
+        function clearSelection() { selectedIds.clear(); renderUI(false); }
+        function showAllNotams() { hiddenIds.clear(); renderUI(false); }
 
         function extractNotamDates(text) {
-            const cleanText = text.replace(/\s+/g, '').toUpperCase();
-            const bMatch = cleanText.match(/B\)(\d{10})/);
-            const cMatch = cleanText.match(/C\)(\d{10}|PERM)/);
-            
-            let startTime = 0;
-            let endTime = Number.MAX_SAFE_INTEGER;
-
-            if (bMatch) {
-                const b = bMatch[1];
-                let year = parseInt(b.substring(0, 2), 10);
+            var cleanText = text.replace(/\s+/g, '').toUpperCase();
+            var bMatch = cleanText.match(/B\)(\d{10})/);
+            var cMatch = cleanText.match(/C\)(\d{10}|PERM)/);
+            function parse10(s) {
+                var year = parseInt(s.substring(0, 2), 10);
                 year = year >= 50 ? 1900 + year : 2000 + year;
-                const month = parseInt(b.substring(2, 4), 10) - 1;
-                const day = parseInt(b.substring(4, 6), 10);
-                const hour = parseInt(b.substring(6, 8), 10);
-                const min = parseInt(b.substring(8, 10), 10);
-                startTime = Date.UTC(year, month, day, hour, min, 0);
+                return Date.UTC(year, parseInt(s.substring(2, 4), 10) - 1, parseInt(s.substring(4, 6), 10),
+                                parseInt(s.substring(6, 8), 10), parseInt(s.substring(8, 10), 10), 0);
             }
-
-            if (cMatch) {
-                if (cMatch[1] === 'PERM') {
-                    endTime = Number.MAX_SAFE_INTEGER;
-                } else {
-                    const c = cMatch[1];
-                    let year = parseInt(c.substring(0, 2), 10);
-                    year = year >= 50 ? 1900 + year : 2000 + year;
-                    const month = parseInt(c.substring(2, 4), 10) - 1;
-                    const day = parseInt(c.substring(4, 6), 10);
-                    const hour = parseInt(c.substring(6, 8), 10);
-                    const min = parseInt(c.substring(8, 10), 10);
-                    endTime = Date.UTC(year, month, day, hour, min, 0);
-                }
-            }
-            return { startTime, endTime };
+            return {
+                startTime: bMatch ? parse10(bMatch[1]) : 0,
+                endTime: cMatch ? (cMatch[1] === 'PERM' ? Number.MAX_SAFE_INTEGER : parse10(cMatch[1]))
+                                 : Number.MAX_SAFE_INTEGER
+            };
         }
 
         function applyFilters() {
-            if (allFetchedNotams.length === 0) return;
+            var isFilterEnabled = document.getElementById('filter-toggle').checked;
+            var keyword = document.getElementById('keyword-input').value.toUpperCase();
+            var dateStr = document.getElementById('date-input').value;
+            var sortType = document.getElementById('sort-type').value;
+            var sortOrder = document.getElementById('sort-order').value;
 
-            const isFilterEnabled = document.getElementById('filter-toggle').checked;
-            const keyword = document.getElementById('keyword-input').value.toUpperCase();
-            const dateStr = document.getElementById('date-input').value;
-            const sortType = document.getElementById('sort-type').value;
-            const sortOrder = document.getElementById('sort-order').value;
-
-            let filtered = allFetchedNotams.filter(notam => {
-                if (isFilterEnabled && keyword && !notam.text.toUpperCase().includes(keyword)) {
-                    return false;
-                }
+            var filtered = allFetchedNotams.filter(function (notam) {
+                if (isFilterEnabled && keyword && notam.text.toUpperCase().indexOf(keyword) === -1) return false;
                 if (dateStr) {
-                    const [y, m, d] = dateStr.split('-');
-                    const targetStart = Date.UTC(parseInt(y), parseInt(m)-1, parseInt(d), 0, 0, 0);
-                    const targetEnd = Date.UTC(parseInt(y), parseInt(m)-1, parseInt(d), 23, 59, 59);
-                    
-                    const { startTime, endTime } = extractNotamDates(notam.text);
-                    if (startTime > targetEnd || endTime < targetStart) {
-                        return false;
-                    }
+                    var parts = dateStr.split('-');
+                    var targetStart = Date.UTC(+parts[0], +parts[1] - 1, +parts[2], 0, 0, 0);
+                    var targetEnd = Date.UTC(+parts[0], +parts[1] - 1, +parts[2], 23, 59, 59);
+                    var dates = extractNotamDates(notam.text);
+                    if (dates.startTime > targetEnd || dates.endTime < targetStart) return false;
                 }
                 return true;
             });
 
-            filtered.sort((a, b) => {
+            filtered.sort(function (a, b) {
                 if (sortType === 'id') {
-                    const getYearAndNum = (id) => {
-                        const match = id.match(/([A-Z]?)(\d+)\/(\d{2})/);
-                        if (match) return { letter: match[1], num: parseInt(match[2]), year: parseInt(match[3]) };
-                        return { letter: '', num: 0, year: 0 };
-                    };
-                    const valA = getYearAndNum(a.id);
-                    const valB = getYearAndNum(b.id);
-                    
-                    if (valA.year !== valB.year) return valA.year - valB.year;
-                    if (valA.letter !== valB.letter) return valA.letter.localeCompare(valB.letter);
-                    if (valA.num !== valB.num) return valA.num - valB.num;
-                    
+                    function key(id) {
+                        var m = id.match(/([A-Z]?)(\d+)\/(\d{2})/);
+                        return m ? { letter: m[1], num: parseInt(m[2], 10), year: parseInt(m[3], 10) }
+                                 : { letter: '', num: 0, year: 0 };
+                    }
+                    var va = key(a.id), vb = key(b.id);
+                    if (va.year !== vb.year) return va.year - vb.year;
+                    if (va.letter !== vb.letter) return va.letter.localeCompare(vb.letter);
+                    if (va.num !== vb.num) return va.num - vb.num;
                     return a.id.localeCompare(b.id, 'en', { numeric: true, sensitivity: 'base' });
-                } else if (sortType === 'date') {
-                    const dateA = extractNotamDates(a.text).startTime || 0;
-                    const dateB = extractNotamDates(b.text).startTime || 0;
-                    return dateA - dateB;
                 }
-                return 0;
+                return extractNotamDates(a.text).startTime - extractNotamDates(b.text).startTime;
             });
-
-            if (sortOrder === 'desc') {
-                filtered.reverse();
-            }
+            if (sortOrder === 'desc') filtered.reverse();
 
             displayedNotams = filtered;
             renderUI(false);
         }
 
-        // POPUP_AD_OFF: ポップアップ広告の制御を一時停止中
-        // function showFullScreenAd() { 
-        //     document.getElementById('fullscreen-ad-overlay').style.display = 'flex'; 
-        //     try {
-        //         (adsbygoogle = window.adsbygoogle || []).push({});
-        //     } catch (e) {}
-        // }
-        // function closeFullScreenAd() { document.getElementById('fullscreen-ad-overlay').style.display = 'none'; }
+        /* ===== サンプルデータ（API取得失敗時のフォールバック） ===== */
+        function fmtNotamDate(d) {
+            function p(n) { return String(n).padStart(2, '0'); }
+            return String(d.getUTCFullYear()).slice(-2) + p(d.getUTCMonth() + 1) + p(d.getUTCDate()) +
+                   p(d.getUTCHours()) + p(d.getUTCMinutes());
+        }
+        function buildSampleNotams(icao) {
+            var now = new Date();
+            var later = new Date(now.getTime() + 7 * 24 * 3600 * 1000);
+            var b = fmtNotamDate(now), c = fmtNotamDate(later);
+            var texts = [
+                {
+                    id: 'SAMPLE-01',
+                    text: 'SAMPLE-01 NOTAMN\n' +
+                          'Q) ' + icao + '/QWMLW/IV/BO/W/000/200/3540N13950E040\n' +
+                          'A) ' + icao + ' B) ' + b + ' C) ' + c + '\n' +
+                          'E) SAMPLE DATA - THIS IS NOT A REAL NOTAM. TEMPO RESTRICTED AREA BOUNDED BY ' +
+                          '360000N1393000E 360000N1401000E 352000N1401000E 352000N1393000E 360000N1393000E\n' +
+                          'F) SFC G) FL200'
+                },
+                {
+                    id: 'SAMPLE-02',
+                    text: 'SAMPLE-02 NOTAMN\n' +
+                          'Q) ' + icao + '/QGWXX/IV/NBO/W/000/999/3450N13800E050\n' +
+                          'A) ' + icao + ' B) ' + b + ' C) ' + c + '\n' +
+                          'E) SAMPLE DATA - THIS IS NOT A REAL NOTAM. GPS/GNSS UNREL DUE TO JAMMING WI CIRCLE RADIUS 50NM CENTRED AT 345000N1380000E\n' +
+                          'F) SFC G) UNL'
+                },
+                {
+                    id: 'SAMPLE-03',
+                    text: 'SAMPLE-03 NOTAMN\n' +
+                          'Q) ' + icao + '/QARLC/IV/NBO/E/000/999/3600N14000E060\n' +
+                          'A) ' + icao + ' B) ' + b + ' C) ' + c + '\n' +
+                          'E) SAMPLE DATA - THIS IS NOT A REAL NOTAM. RTE CLSD BTN 370000N1390000E 363000N1400000E 360000N1410000E\n' +
+                          'F) SFC G) UNL'
+                }
+            ];
+            return texts.map(function (t) { return decorateNotam(t.id, t.text); });
+        }
 
-        async function fetchNotams(isAutoLoad = false) {
-            let rawInput = document.getElementById('search-input').value.trim().toUpperCase();
-            if (!rawInput) {
-                showWelcomeGuide();
-                return;
-            }
-            const icaos = rawInput.split(/[\s,，、]+/).filter(code => code.length > 0);
-            if (icaos.length === 0) {
-                showWelcomeGuide();
-                return;
-            }
+        /* ===== データ取得 ===== */
+        async function fetchNotams(isAutoLoad) {
+            var rawInput = document.getElementById('search-input').value.trim().toUpperCase();
+            if (!rawInput) rawInput = 'RJJJ';
+            var icaos = rawInput.split(/[\s,]+/).filter(function (code) { return code.length > 0; });
+            if (icaos.length === 0) icaos = ['RJJJ'];
 
             if (!isAutoLoad) {
-                icaos.forEach(icao => saveToHistory(icao));
-                searchCount++;
-                // POPUP_AD_OFF: 3回検索時のポップアップ広告表示を一時停止中
-                // if (searchCount % 3 === 0) {
-                //     showFullScreenAd();
-                // }
+                icaos.forEach(saveToHistory);
+                try { localStorage.setItem('last_search_query', rawInput); } catch (e) {}
             }
-            
+
             document.getElementById('loading').style.display = 'flex';
             allFetchedNotams = [];
             selectedIds.clear();
             hiddenIds.clear();
+            isSampleData = false;
 
+            var anySuccess = false;
             try {
-                for (const icao of icaos) {
-                    const response = await fetch(`/api/notams?location=${icao}&_t=${Date.now()}`);
-                    if (response.ok) {
-                        const json = await response.json();
-                        
-                        if (json.lastModified) {
-                            const updateDate = new Date(json.lastModified * 1000);
-                            const month = updateDate.getMonth() + 1;
-                            const day = updateDate.getDate();
-                            const hours = String(updateDate.getHours()).padStart(2, '0');
-                            const minutes = String(updateDate.getMinutes()).padStart(2, '0');
-                            
-                            document.getElementById('last-update-time').innerText = `${month}/${day} ${hours}:${minutes}`;
-                        }
-
-                        const parsedList = extractGeoJsonNotams(json);
-                        parsedList.forEach(p => {
-                            if (!allFetchedNotams.find(existing => existing.id === p.id)) {
-                                allFetchedNotams.push(p);
-                            }
-                        });
+                for (var i = 0; i < icaos.length; i++) {
+                    var response = await fetch('/api/notams?location=' + encodeURIComponent(icaos[i]) + '&_t=' + Date.now());
+                    if (!response.ok) continue;
+                    var json = await response.json();
+                    anySuccess = true;
+                    if (json.lastModified) {
+                        var updateDate = new Date(json.lastModified * 1000);
+                        document.getElementById('last-update-time').textContent =
+                            (updateDate.getMonth() + 1) + '/' + updateDate.getDate() + ' ' +
+                            String(updateDate.getHours()).padStart(2, '0') + ':' +
+                            String(updateDate.getMinutes()).padStart(2, '0');
                     }
+                    extractGeoJsonNotams(json).forEach(function (p) {
+                        if (!allFetchedNotams.some(function (existing) { return existing.id === p.id; })) {
+                            allFetchedNotams.push(p);
+                        }
+                    });
                 }
-                
-                try {
-                    localStorage.setItem('last_search_query', rawInput);
-                    localStorage.setItem('last_notam_data', JSON.stringify(allFetchedNotams));
-                    const timeText = document.getElementById('last-update-time').innerText;
-                    if (timeText) localStorage.setItem('last_update_time', timeText);
-                } catch(e) {
-                    console.warn("Storage save error", e);
-                }
-
             } catch (e) {
-                console.error(e);
-            } finally {
-                document.getElementById('loading').style.display = 'none';
-                applyFilters(); 
-                renderUI(true); 
+                console.warn('NOTAM取得に失敗しました', e);
             }
+
+            var banner = document.getElementById('sample-banner');
+            if (!anySuccess) {
+                // プレビュー環境などAPIが使えない場合は、サンプルである旨を明示して表示する
+                isSampleData = true;
+                allFetchedNotams = buildSampleNotams(icaos[0]);
+                document.getElementById('last-update-time').textContent = 'サンプル';
+                banner.textContent = '⚠ サンプルデータを表示しています（実データではありません）。NOTAMデータの取得に失敗したため、表示確認用の架空データを表示中です。';
+                banner.style.display = 'block';
+            } else {
+                banner.style.display = 'none';
+            }
+
+            document.getElementById('loading').style.display = 'none';
+            applyFilters();
+            renderUI(true);
         }
 
+        /* ===== 座標解析・描画用データ生成 ===== */
         function calculateCoordinate(numStr, dirStr) {
             try {
-                const baseParts = numStr.split('.');
-                const base = baseParts[0];
-                const dec = baseParts.length > 1 ? parseFloat("0." + baseParts[1]) : 0.0;
-                let coord = 0.0;
+                var baseParts = numStr.split('.');
+                var base = baseParts[0];
+                var dec = baseParts.length > 1 ? parseFloat('0.' + baseParts[1]) : 0.0;
+                var coord = 0.0;
                 if (base.length === 4 || base.length === 5) {
-                    const degLen = base.length === 4 ? 2 : 3;
-                    coord = parseFloat(base.substring(0, degLen)) + (parseFloat(base.substring(degLen, degLen + 2)) + dec) / 60.0;
+                    var degLen1 = base.length === 4 ? 2 : 3;
+                    coord = parseFloat(base.substring(0, degLen1)) +
+                            (parseFloat(base.substring(degLen1, degLen1 + 2)) + dec) / 60.0;
                 } else if (base.length === 6 || base.length === 7) {
-                    const degLen = base.length === 6 ? 2 : 3;
-                    coord = parseFloat(base.substring(0, degLen)) + parseFloat(base.substring(degLen, degLen + 2)) / 60.0 + (parseFloat(base.substring(degLen + 2, degLen + 4)) + dec) / 3600.0;
+                    var degLen2 = base.length === 6 ? 2 : 3;
+                    coord = parseFloat(base.substring(0, degLen2)) +
+                            parseFloat(base.substring(degLen2, degLen2 + 2)) / 60.0 +
+                            (parseFloat(base.substring(degLen2 + 2, degLen2 + 4)) + dec) / 3600.0;
                 } else return null;
                 if (dirStr === 'S' || dirStr === 'W') coord = -coord;
                 return coord;
@@ -1590,218 +1098,198 @@
         }
 
         function parseCoordinateGroups(notamText) {
-            const textWithoutQLine = notamText.replace(/Q\)[\s\S]*?A\)/g, "A)");
-            const blocks = textWithoutQLine.split(/(?=\(\d+\)|\b\d+\.\s|\n\s*\n)/);
-            const allGroups = [];
-            blocks.forEach(block => {
-                const cleanText = block.replace(/\s+/g, "");
-                const locations = [];
-                const regexSuffix = /(\d{4,6}(?:\.\d+)?)(N|S)(\d{5,7}(?:\.\d+)?)(E|W)/g;
-                let match;
+            var textWithoutQLine = notamText.replace(/Q\)[\s\S]*?A\)/g, 'A)');
+            var blocks = textWithoutQLine.split(/(?=\(\d+\)|\b\d+\.\s|\n\s*\n)/);
+            var allGroups = [];
+            blocks.forEach(function (block) {
+                var cleanText = block.replace(/\s+/g, '');
+                var locations = [];
+                var match;
+                var regexSuffix = /(\d{4,6}(?:\.\d+)?)(N|S)(\d{5,7}(?:\.\d+)?)(E|W)/g;
                 while ((match = regexSuffix.exec(cleanText)) !== null) {
-                    const lat = calculateCoordinate(match[1], match[2]);
-                    const lon = calculateCoordinate(match[3], match[4]);
-                    if (lat !== null && lon !== null) locations.push([lat, lon]);
+                    var lat1 = calculateCoordinate(match[1], match[2]);
+                    var lon1 = calculateCoordinate(match[3], match[4]);
+                    if (lat1 !== null && lon1 !== null) locations.push([lat1, lon1]);
                 }
-                const regexPrefix = /(N|S)(\d{4,6}(?:\.\d+)?)(E|W)(\d{5,7}(?:\.\d+)?)/g;
+                var regexPrefix = /(N|S)(\d{4,6}(?:\.\d+)?)(E|W)(\d{5,7}(?:\.\d+)?)/g;
                 while ((match = regexPrefix.exec(cleanText)) !== null) {
-                    const lat = calculateCoordinate(match[2], match[1]);
-                    const lon = calculateCoordinate(match[4], match[3]);
-                    if (lat !== null && lon !== null) locations.push([lat, lon]);
+                    var lat2 = calculateCoordinate(match[2], match[1]);
+                    var lon2 = calculateCoordinate(match[4], match[3]);
+                    if (lat2 !== null && lon2 !== null) locations.push([lat2, lon2]);
                 }
                 if (locations.length > 0) {
-                    let currentGroup = [];
-                    for (let i = 0; i < locations.length; i++) {
-                        if (currentGroup.length === 0) currentGroup.push(locations[i]);
-                        else {
-                            const last = currentGroup[currentGroup.length - 1];
-                            if (Math.abs(last[0] - locations[i][0]) > 30 || Math.abs(last[1] - locations[i][1]) > 30) {
+                    var currentGroup = [];
+                    locations.forEach(function (loc) {
+                        if (currentGroup.length === 0) {
+                            currentGroup.push(loc);
+                        } else {
+                            var last = currentGroup[currentGroup.length - 1];
+                            if (Math.abs(last[0] - loc[0]) > 30 || Math.abs(last[1] - loc[1]) > 30) {
                                 if (currentGroup.length >= 2) allGroups.push(currentGroup);
-                                currentGroup = [locations[i]];
-                            } else currentGroup.push(locations[i]);
+                                currentGroup = [loc];
+                            } else {
+                                currentGroup.push(loc);
+                            }
                         }
-                    }
+                    });
                     if (currentGroup.length > 0) allGroups.push(currentGroup);
                 }
             });
             return allGroups;
         }
 
+        function decorateNotam(id, text) {
+            var isArea = /BOUNDED|LINE JOINING|AREA|POLYGON|\bWI\b|\bWI:|WITHIN/i.test(text);
+            var isCircle = /CIRCLE|RADIUS/i.test(text);
+            var qCenter = null, radiusMeters = null;
+            var qMatch = text.match(/Q\).*?\/(\d{4})(N|S)(\d{5})(E|W)(\d{3})/);
+            if (qMatch) {
+                qCenter = [calculateCoordinate(qMatch[1], qMatch[2]), calculateCoordinate(qMatch[3], qMatch[4])];
+                radiusMeters = parseFloat(qMatch[5]) * 1852.0;
+            }
+            var groups = parseCoordinateGroups(text);
+            if (groups.length === 0 && qCenter !== null && qCenter[0] !== null) groups.push([qCenter]);
+            return { id: id, text: text, groups: groups, isArea: isArea, isCircle: isCircle, radiusMeters: radiusMeters };
+        }
+
         function extractGeoJsonNotams(element) {
-            const list = [];
+            var list = [];
             try {
-                if (element?.data?.geojson) {
-                    element.data.geojson.forEach(item => {
-                        const notamObj = item.properties?.coreNOTAMData?.notam;
+                if (element && element.data && element.data.geojson) {
+                    element.data.geojson.forEach(function (item) {
+                        var notamObj = item.properties && item.properties.coreNOTAMData &&
+                                       item.properties.coreNOTAMData.notam;
                         if (!notamObj) return;
-                        
-                        let candidates = [
-                            item.properties?.rawText,
-                            item.properties?.rawNotam,
-                            item.properties?.traditionalMessage,
-                            notamObj.rawText,
-                            notamObj.rawNotam,
-                            notamObj.traditionalMessage
+
+                        var candidates = [
+                            item.properties.rawText, item.properties.rawNotam, item.properties.traditionalMessage,
+                            notamObj.rawText, notamObj.rawNotam, notamObj.traditionalMessage
                         ];
-                        let raw = candidates.find(c => c && typeof c === 'string' && c.includes('B)')) || "";
+                        var raw = candidates.find(function (c) {
+                            return c && typeof c === 'string' && c.indexOf('B)') !== -1;
+                        }) || '';
+                        var finalString = raw;
 
-                        let finalString = raw;
-
-                        if (!finalString || !finalString.includes('B)')) {
+                        if (!finalString || finalString.indexOf('B)') === -1) {
                             function fmtDate(dStr) {
-                                if (!dStr) return "";
-                                const d = new Date(dStr);
-                                if (isNaN(d.getTime())) return "";
-                                const yy = String(d.getUTCFullYear()).slice(-2);
-                                const mm = String(d.getUTCMonth() + 1).padStart(2, '0');
-                                const dd = String(d.getUTCDate()).padStart(2, '0');
-                                const hh = String(d.getUTCHours()).padStart(2, '0');
-                                const min = String(d.getUTCMinutes()).padStart(2, '0');
-                                return `${yy}${mm}${dd}${hh}${min}`;
+                                if (!dStr) return '';
+                                var d = new Date(dStr);
+                                return isNaN(d.getTime()) ? '' : fmtNotamDate(d);
                             }
+                            var q = notamObj.qLine || notamObj.qCode || notamObj.q || '';
+                            var a = notamObj.location || notamObj.aCode || notamObj.a || '';
+                            var b = notamObj.bCode || notamObj.b || fmtDate(notamObj.effectiveStart) || '';
+                            var c = notamObj.cCode || notamObj.c || fmtDate(notamObj.effectiveEnd) || '';
+                            if (c === '' && notamObj.effectiveEnd === null) c = 'PERM';
+                            var d = notamObj.dCode || notamObj.d || notamObj.schedule || '';
+                            var e = notamObj.eCode || notamObj.text || notamObj.e || '';
+                            var f = notamObj.fCode || notamObj.f || notamObj.lowerLimit || '';
+                            var g = notamObj.gCode || notamObj.g || notamObj.upperLimit || '';
 
-                            let q = notamObj.qLine || notamObj.qCode || notamObj.q || "";
-                            let a = notamObj.location || notamObj.aCode || notamObj.a || "";
-                            let b = notamObj.bCode || notamObj.b || fmtDate(notamObj.effectiveStart) || "";
-                            let c = notamObj.cCode || notamObj.c || fmtDate(notamObj.effectiveEnd) || "";
-                            if (c === "" && notamObj.effectiveEnd === null) c = "PERM";
-                            let d = notamObj.dCode || notamObj.d || notamObj.schedule || "";
-                            let e = notamObj.eCode || notamObj.text || notamObj.e || ""; 
-                            let f = notamObj.fCode || notamObj.f || notamObj.lowerLimit || "";
-                            let g = notamObj.gCode || notamObj.g || notamObj.upperLimit || "";
-
-                            let idStr = notamObj.number ? `${notamObj.number} ${notamObj.type || 'NOTAMN'}\n` : '';
-                            let qStr = q ? (q.startsWith('Q)') ? `${q}\n` : `Q) ${q}\n`) : '';
-                            let aStr = a ? (a.startsWith('A)') ? `${a}\n` : `A) ${a}\n`) : '';
-                            let bStr = b ? (b.startsWith('B)') ? `${b}` : `B) ${b}`) : '';
-                            let cStr = c ? (c.startsWith('C)') ? ` C) ${c}\n` : ` C) ${c}\n`) : '\n';
-                            let dStr = d ? (d.startsWith('D)') ? `${d}\n` : `D) ${d}\n`) : '';
-                            let eStr = e ? (e.startsWith('E)') ? `${e}\n` : `E) ${e}\n`) : '';
-                            let fStr = f ? (f.startsWith('F)') ? `${f}` : `F) ${f}`) : '';
-                            let gStr = g ? (g.startsWith('G)') ? ` G) ${g}\n` : ` G) ${g}\n`) : '\n';
-
-                            let bcGroup = (bStr || cStr.trim()) ? `${bStr}${cStr}` : '';
-                            let fgGroup = (fStr || gStr.trim()) ? `${fStr}${gStr}` : '';
-
-                            finalString = (idStr + qStr + aStr + bcGroup + dStr + eStr + fgGroup).trim();
-                        }
-                        
-                        let text = finalString || notamObj.text || "";
-                        
-                        let id = notamObj.number || "";
-                        if (!id || id.startsWith("NMS_ID")) {
-                            const match = text.match(/([A-Z]\d{4}\/\d{2})/);
-                            if (match) id = match[1];
-                            else id = notamObj.id || `NOTAM_${Math.floor(Math.random() * 1000000)}`;
-                        }
-
-                        if (text.trim() !== "") {
-                            const isArea = /BOUNDED|LINE JOINING|AREA|POLYGON|\bWI\b|\bWI:|WITHIN/i.test(text);
-                            const isCircle = /CIRCLE|RADIUS/i.test(text);
-                            let qCenter = null, radiusMeters = null;
-                            const qMatch = text.match(/Q\).*?\/(\d{4})(N|S)(\d{5})(E|W)(\d{3})/);
-                            if (qMatch) {
-                                qCenter = [calculateCoordinate(qMatch[1], qMatch[2]), calculateCoordinate(qMatch[3], qMatch[4])];
-                                radiusMeters = parseFloat(qMatch[5]) * 1852.0;
+                            function item2(label, val) {
+                                if (!val) return '';
+                                return val.indexOf(label + ')') === 0 ? val : label + ') ' + val;
                             }
-                            const groups = parseCoordinateGroups(text);
-                            if (groups.length === 0 && qCenter !== null && qCenter[0] !== null) groups.push([qCenter]);
-                            
-                            list.push({ id, text, groups, isArea, isCircle, radiusMeters });
+                            var idStr = notamObj.number ? notamObj.number + ' ' + (notamObj.type || 'NOTAMN') + '\n' : '';
+                            var bcGroup = (b || c) ? (item2('B', b) + (c ? ' ' + item2('C', c) : '') + '\n') : '';
+                            var fgGroup = (f || g) ? (item2('F', f) + (g ? ' ' + item2('G', g) : '') + '\n') : '';
+                            finalString = (idStr +
+                                (q ? item2('Q', q) + '\n' : '') +
+                                (a ? item2('A', a) + '\n' : '') +
+                                bcGroup +
+                                (d ? item2('D', d) + '\n' : '') +
+                                (e ? item2('E', e) + '\n' : '') +
+                                fgGroup).trim();
                         }
+
+                        var text = finalString || notamObj.text || '';
+                        var id = notamObj.number || '';
+                        if (!id || id.indexOf('NMS_ID') === 0) {
+                            var m = text.match(/([A-Z]\d{4}\/\d{2})/);
+                            id = m ? m[1] : (notamObj.id || 'NOTAM_' + Math.floor(Math.random() * 1000000));
+                        }
+                        if (text.trim() !== '') list.push(decorateNotam(id, text));
                     });
                 }
-            } catch (e) {}
+            } catch (e) { console.warn('NOTAM解析エラー', e); }
             return list;
         }
 
-        function renderUI(autoZoom = false) {
-            document.getElementById('welcome-guide').style.display = 'none';
-            document.getElementById('notam-list').style.display = 'flex';
-            
-            const listContainer = document.getElementById('notam-list');
+        /* ===== リスト・地図描画 ===== */
+        function renderUI(autoZoom) {
+            var listContainer = document.getElementById('notam-list');
             listContainer.innerHTML = '';
-            mapLayers.clearLayers();
-            
-            document.getElementById('list-title').innerText = isJa 
-                ? `NOTAMリスト (${displayedNotams.length}件)` 
-                : `NOTAM List (${displayedNotams.length} items)`;
-            
-            document.getElementById('selected-count').innerText = isJa
-                ? `[選択中: ${selectedIds.size}]`
-                : `[Selected: ${selectedIds.size}]`;
-            
+            if (mapLayers) mapLayers.clearLayers();
+
+            document.getElementById('list-title').textContent =
+                'NOTAMリスト (' + displayedNotams.length + '件)' + (isSampleData ? ' ※サンプル' : '');
+            document.getElementById('selected-count').textContent = '[選択中: ' + selectedIds.size + ']';
             document.getElementById('clear-selection-btn').style.display = selectedIds.size > 0 ? 'inline-block' : 'none';
             document.getElementById('show-all-btn').style.display = hiddenIds.size > 0 ? 'inline-block' : 'none';
-            
-            const bounds = L.latLngBounds();
-            let hasPoints = false;
 
-            const targetNotams = selectedIds.size > 0 
-                ? displayedNotams.filter(item => selectedIds.has(item.id) && !hiddenIds.has(item.id))
-                : displayedNotams.filter(item => !hiddenIds.has(item.id));
+            if (displayedNotams.length === 0) {
+                var empty = document.createElement('div');
+                empty.className = 'empty-state';
+                empty.textContent = allFetchedNotams.length === 0
+                    ? '該当するNOTAMが見つかりませんでした。ICAOコードを確認して、もう一度検索してください。'
+                    : 'フィルター条件に合うNOTAMがありません。キーワードや日付の条件を変えてみてください。';
+                listContainer.appendChild(empty);
+                return;
+            }
 
-            const fragment = document.createDocumentFragment();
-
-            displayedNotams.forEach(item => {
-                const isSelected = selectedIds.has(item.id);
-                const isHidden = hiddenIds.has(item.id);
-                
-                const card = document.createElement('div');
-                card.className = `notam-card ${isSelected ? 'selected' : ''} ${isHidden ? 'hidden' : ''}`;
-                card.innerHTML = `
-                    <div class="notam-id">[${item.id}]</div>
-                    <div class="notam-text">${item.text}</div>
-                    <button class="details-btn">${isJa ? '詳細' : 'Details'}</button>
-                `;
-                
-                card.querySelector('.details-btn').onclick = (e) => {
-                    e.stopPropagation();
+            var fragment = document.createDocumentFragment();
+            displayedNotams.forEach(function (item) {
+                var card = document.createElement('div');
+                card.className = 'notam-card' +
+                    (selectedIds.has(item.id) ? ' selected' : '') +
+                    (hiddenIds.has(item.id) ? ' hidden' : '');
+                // NOTAM本文は外部データのため、必ずエスケープしてから挿入する
+                card.innerHTML =
+                    '<div class="notam-id">[' + escapeHtml(item.id) + ']</div>' +
+                    '<div class="notam-text">' + escapeHtml(item.text) + '</div>' +
+                    '<button type="button" class="details-btn">詳細</button>';
+                card.querySelector('.details-btn').onclick = function (ev) {
+                    ev.stopPropagation();
                     openDetailsModal(item.id, item.text);
                 };
-
-                card.onclick = () => {
-                    if (selectedIds.has(item.id)) {
-                        selectedIds.delete(item.id);
-                    } else {
-                        selectedIds.add(item.id);
-                    }
-                    renderUI(false); 
+                card.onclick = function () {
+                    if (selectedIds.has(item.id)) selectedIds.delete(item.id);
+                    else selectedIds.add(item.id);
+                    renderUI(false);
                 };
-                
-                fragment.appendChild(card); 
+                fragment.appendChild(card);
             });
-            
-            listContainer.appendChild(fragment); 
+            listContainer.appendChild(fragment);
 
-            targetNotams.forEach(item => {
-                const isRoute = /RTE|ROUTE|AWY|AIRWAY|DCT /i.test(item.text);
-                item.groups.forEach(locs => {
-                    let layer = null;
+            if (!window.L || !map || !mapLayers) return;
+            var bounds = L.latLngBounds();
+            var hasPoints = false;
+            var targetNotams = displayedNotams.filter(function (item) {
+                return !hiddenIds.has(item.id) &&
+                       (selectedIds.size === 0 || selectedIds.has(item.id));
+            });
+            targetNotams.forEach(function (item) {
+                var isRoute = /RTE|ROUTE|AWY|AIRWAY|DCT /i.test(item.text);
+                item.groups.forEach(function (locs) {
+                    var layer = null;
                     if (isRoute && locs.length >= 2) {
-                        layer = L.polyline(locs, {color: '#ff9800', weight: 4});
-                        locs.forEach(ll => bounds.extend(ll));
-                        hasPoints = true;
+                        layer = L.polyline(locs, { color: '#ff9800', weight: 4 });
                     } else if (item.isArea && locs.length >= 3) {
-                        layer = L.polygon(locs, {color: '#ff9800', fillColor: '#ff9800', fillOpacity: 0.13});
-                        locs.forEach(ll => bounds.extend(ll));
-                        hasPoints = true;
+                        layer = L.polygon(locs, { color: '#ff9800', fillColor: '#ff9800', fillOpacity: 0.13 });
                     } else if (item.isCircle && locs.length === 1 && item.radiusMeters > 0) {
-                        layer = L.circle(locs[0], {radius: item.radiusMeters, color: '#ff9800', fillOpacity: 0.13});
-                        bounds.extend(locs[0]);
-                        hasPoints = true;
+                        layer = L.circle(locs[0], { radius: item.radiusMeters, color: '#ff9800', fillOpacity: 0.13 });
                     }
-
                     if (layer) {
-                        layer.on('click', () => {
-                            openDetailsModal(item.id, item.text);
-                        });
+                        locs.forEach(function (ll) { bounds.extend(ll); });
+                        hasPoints = true;
+                        layer.on('click', function () { openDetailsModal(item.id, item.text); });
                         layer.addTo(mapLayers);
                     }
                 });
             });
-
-            if (autoZoom && hasPoints) map.fitBounds(bounds, { padding: [50, 50], maxZoom: 12 });
+            if (autoZoom && hasPoints) {
+                map.fitBounds(bounds, { padding: [50, 50], maxZoom: 12 });
+            }
         }
     </script>
 </body>
