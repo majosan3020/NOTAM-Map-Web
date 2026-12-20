@@ -106,7 +106,7 @@ footer { background-color: var(--surface-color); border-top: 1px solid #333; pad
 <h1>SWIMとは？AISからAIMへ、日本の航空情報共有基盤とデジタルNOTAMの仕組み</h1>
 <p class="article-meta">著者：Majo ／ 公開日：2026年12月10日 ／ 更新日：2026年12月20日</p>
 
-<p>NOTAMやAIP、気象情報、飛行計画といった航空情報は、長らく「宛先ごとに電文を送る」方式でやり取りされてきました。これを、標準化された情報サービスとして関係者が必要なときに取得・購読できる形に変えようというのが、SWIM（System-Wide Information Management：航空情報共有基盤）です。日本では国土交通省航空局が2025年1月10日にSWIMの運用を開始し、従来の航空情報閲覧サービス「AIS Japan」は同年2月10日をもって閉鎖され、SWIMポータルサイトを通じた提供へ移行しました。</p>
+<p>NOTAMやAIP、気象情報、飛行計画といった航空情報は、長らく「宛先ごとに電文を送る」方式でやり取りされてきました。これを、標準化された情報サービスとして関係者が必要なときに取得・購読できる形に変えようというのが、SWIM（System-Wide Information Management：航空情報共有基盤）です。日本では国土交通省航空局が2025年1月10日にSWIMポータルの運用を開始し、2026年3月4日からNOTAM・AIS関連の情報サービスがSWIMで提供開始されました。これに伴い、従来の「AIS JAPAN」のNOTAM検索機能は同日に終了し、航空情報の確認はSWIMポータルを通じた提供へ移行しています。</p>
 <p>この記事では、SWIMの概念とICAO（国際民間航空機関）における位置づけ、AISからAIMへの移行の意味、日本の航空情報システムの現状、そしてデジタルNOTAMとの関係を整理します。あわせて、利用者側から見て何が変わり、何が変わらないのかも確認します。NOTAMそのものの読み方は<a href="https://www.majosystem.com/article-notam.html">NOTAMの基礎知識と読み方</a>を参照してください。</p>
 
 <h2>1. AISからAIMへ：何が変わるのか</h2>
@@ -155,13 +155,14 @@ Event: RunwayClosure
 <p>このように対象・期間・内容が項目化されていれば、「自分の経路・時刻に関係するNOTAMだけを抽出する」「地図上に正確な形状で描く」といった処理が、テキスト解析の当て推量なしに実現できます。当サイトのような地図表示ツールにとっても、座標や有効期間が機械可読であることは表示精度に直結します。</p>
 
 <h2>5. 日本の現状：Japan SWIMとAIS Japanからの移行</h2>
-<p>日本のSWIMは、国土交通省航空局（JCAB）が運用する「Japan SWIM」として、2025年1月10日にポータルサイトの運用が開始され、同年2月10日以降、情報サービスが順次提供開始されました。これに伴い、長年使われてきたAIS JapanのWebサイトは2025年2月10日をもって閉鎖され、AIPやNOTAMの閲覧はSWIMポータル経由へ移行しています。「AIS Japanで確認する」という旧来の案内を見かけた場合は、現在はSWIMポータルが入口である点に注意してください。</p>
+<p>日本のSWIMは、国土交通省航空局（JCAB）が運用する「Japan SWIM」として、2025年1月10日にポータルサイトの運用が開始されました。情報サービスは段階的に整備され、2026年3月4日にNOTAM・AIS関連サービス（デジタルノータムリクエスト、AIP閲覧・ダウンロード等）が開始され、同日をもって「AIS JAPAN」のNOTAM検索機能は終了しました。AIP等のその他の機能も同年3月10日で終了し、入口はSWIMポータルへ移行しています。「AIS JAPANで確認する」という旧来の案内を見かけた場合は、現在はSWIMポータルが入口である点に注意してください。</p>
 <p>Japan SWIMのサービスは大きく、航空情報サービス（飛行場・空域・航空路などの基礎情報と変更情報）、運航情報サービス（飛行計画や運航状況）、気象情報サービス、そして複合情報サービスの4カテゴリで構成されています。ブラウザでの閲覧に加え、自社システムからAPI等で利用する形態も想定されており、利用にはポータルでの登録や審査が必要なサービスもあります。関係者コミュニティとして「SWIMEE」が設けられ、航空会社や空港会社、ベンダーなどが改善意見を交換しています。</p>
 <div class="table-wrap">
 <table>
 <tr><th>時期</th><th>出来事</th></tr>
 <tr><td>2025年1月10日</td><td>航空情報共有基盤（SWIM）ポータルサイトの運用開始</td></tr>
-<tr><td>2025年2月10日</td><td>情報サービスの提供開始（順次）。AIS JapanのWebサイト閉鎖、SWIMポータルへ移行</td></tr>
+<tr><td>2026年3月4日</td><td>NOTAM・AIS関連の情報サービス提供開始。AIS JAPANのNOTAM検索機能終了</td></tr>
+<tr><td>2026年3月10日</td><td>AIS JAPANのその他の機能（AIP閲覧等）も終了</td></tr>
 <tr><td>2025年以降</td><td>デジタルNOTAM関連サービス等を順次拡充。SWIMEEコミュニティによる普及・改善活動</td></tr>
 </table>
 </div>
@@ -189,7 +190,7 @@ Event: RunwayClosure
 <h3>Q. SWIMは「航空業界のクラウド」なのですか？</h3>
 <p>比喩としては分かりやすいものの、正確ではありません。SWIMは単一のクラウドやデータベースではなく、標準・インフラ・ガバナンスからなる情報交換の枠組みです。各機関が自らの情報をサービスとして公開し、利用者が購読・取得する分散型の考え方です。</p>
 <h3>Q. AIS Japanはもう使えないのですか？</h3>
-<p>はい。AIS JapanのWebサイトは2025年2月10日をもって閉鎖され、航空情報の閲覧はSWIMポータルサイトを通じた提供へ移行しました。古いブックマークや解説記事のリンクは使えない場合があります。</p>
+<p>はい。AIS JAPANのNOTAM検索機能は2026年3月4日に終了し、その他の機能も同年3月10日で終了しました。航空情報の確認はSWIMポータルサイトを通じた提供へ移行しています。古いブックマークや解説記事のリンクは使えない場合があります。</p>
 <h3>Q. デジタルNOTAMになると、テキストNOTAMはなくなるのですか？</h3>
 <p>直ちにはなくなりません。移行期は構造化データとテキストNOTAMの併行提供が想定されており、人が読む形式も維持されます。将来的に機械可読データの比重が高まる方向ですが、略語の読み方を学ぶ意義は当面残ります。</p>
 <h3>Q. SWIMの情報は誰でも自由に使えますか？</h3>
@@ -201,7 +202,8 @@ Event: RunwayClosure
 
 <h2>出典・参考情報</h2>
 <ul>
-<li><a href="https://www.mlit.go.jp/report/press/kouku13_hh_000173.html" target="_blank" rel="noopener">国土交通省：航空情報共有基盤（SWIM）の運用を開始します</a>（2025年1月10日運用開始、AIS Japanの停止とSWIMポータルへの移行）</li>
+<li><a href="https://www.mlit.go.jp/report/press/kouku13_hh_000173.html" target="_blank" rel="noopener">国土交通省：航空情報共有基盤（SWIM）の運用を開始します</a>（2025年1月10日ポータル運用開始）</li>
+<li><a href="https://www.mlit.go.jp/report/press/content/001982794.pdf" target="_blank" rel="noopener">国土交通省：航空情報共有基盤（SWIM）による情報サービスの提供を開始します</a>（2026年3月4日から順次提供開始、AIS JAPANの終了）</li>
 <li><a href="https://www.mlit.go.jp/koku/koku_fr15_000037.html" target="_blank" rel="noopener">国土交通省：Japan SWIM</a>（サービスカテゴリ、SWIMポータル、SWIMEEコミュニティの案内）</li>
 <li><a href="https://www.icao.int/sites/default/files/APAC/Meetings/2024/2024%20AAITF-19/3-Working%20Papers/WP20-Implementation-Status-of-Digital-NOTAM-Service-in-Japan.pdf" target="_blank" rel="noopener">ICAO AAITF/19 WP/20：Implementation Status of Digital NOTAM Service in Japan</a>（日本のデジタルNOTAM開発・サービス計画）</li>
 <li><a href="http://store.icao.int/en/manual-on-the-system-wide-information-management-concept-doc-10039" target="_blank" rel="noopener">ICAO：Manual on the System-wide Information Management Concept (Doc 10039)</a>（SWIM概念マニュアル）</li>
