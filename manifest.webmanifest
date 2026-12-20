@@ -1,0 +1,13 @@
+{
+  "name": "NOTAM MAP View",
+  "short_name": "NOTAM MAP",
+  "description": "NOTAMを地図で確認できるICAOコード検索ツール",
+  "lang": "ja",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#121212",
+  "theme_color": "#121212",
+  "icons": [
+    { "src": "/icon.png", "sizes": "any", "type": "image/png", "purpose": "any" }
+  ]
+}
