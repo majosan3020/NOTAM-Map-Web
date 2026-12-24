@@ -1161,6 +1161,13 @@ F) SFC G) UNL</div>
                     var w = parseFloat(cm[1]);
                     corridorMeters = cm[2].toUpperCase() === 'NM' ? w * 1852 : (cm[2].toUpperCase() === 'KM' ? w * 1000 : w);
                 }
+                var blockRadiusMeters = null;
+                var brm = block.match(/(\d+(?:\.\d+)?)\s*(NM|KM|M|FT)\s+RADIUS/i) ||
+                          block.match(/RADIUS\s*(?:OF\s*)?(\d+(?:\.\d+)?)\s*(NM|KM|M|FT)/i);
+                if (brm) {
+                    var bv = parseFloat(brm[1]), bu = brm[2].toUpperCase();
+                    blockRadiusMeters = bu === 'NM' ? bv * 1852 : bu === 'KM' ? bv * 1000 : bu === 'FT' ? bv * 0.3048 : bv;
+                }
                 var cleanText = block.replace(/\s+/g, '');
                 var locations = [];
                 var match;
@@ -1184,14 +1191,14 @@ F) SFC G) UNL</div>
                         } else {
                             var last = currentGroup[currentGroup.length - 1];
                             if (Math.abs(last[0] - loc[0]) > 30 || Math.abs(last[1] - loc[1]) > 30) {
-                                if (currentGroup.length >= 2) { currentGroup.corridorMeters = corridorMeters; allGroups.push(currentGroup); }
+                                if (currentGroup.length >= 2) { currentGroup.corridorMeters = corridorMeters; currentGroup.radiusMeters = blockRadiusMeters; allGroups.push(currentGroup); }
                                 currentGroup = [loc];
                             } else {
                                 currentGroup.push(loc);
                             }
                         }
                     });
-                    if (currentGroup.length > 0) { currentGroup.corridorMeters = corridorMeters; allGroups.push(currentGroup); }
+                    if (currentGroup.length > 0) { currentGroup.corridorMeters = corridorMeters; currentGroup.radiusMeters = blockRadiusMeters; allGroups.push(currentGroup); }
                 }
             });
             return allGroups;
@@ -1206,7 +1213,21 @@ F) SFC G) UNL</div>
                 qCenter = [calculateCoordinate(qMatch[1], qMatch[2]), calculateCoordinate(qMatch[3], qMatch[4])];
                 radiusMeters = parseFloat(qMatch[5]) * 1852.0;
             }
+            // E項に明示された半径（例: 1 NM RADIUS OF 座標 / RADIUS 5NM CENTRED AT 座標）を優先する。
+            // Q行の半径は影響範囲の概数であり、Q行が無いNOTAMもあるため。
+            var rm = text.match(/(\d+(?:\.\d+)?)\s*(NM|KM|M|FT)\s+RADIUS/i) ||
+                     text.match(/RADIUS\s*(?:OF\s*)?(\d+(?:\.\d+)?)\s*(NM|KM|M|FT)/i);
+            var eRadiusMeters = null;
+            if (rm) {
+                var rv = parseFloat(rm[1]), ru = rm[2].toUpperCase();
+                eRadiusMeters = ru === 'NM' ? rv * 1852 : ru === 'KM' ? rv * 1000 : ru === 'FT' ? rv * 0.3048 : rv;
+            }
             var groups = parseCoordinateGroups(text);
+            // 多角形（3点以上）を含むNOTAMでは半径の言及で描画を変えない
+            if (eRadiusMeters !== null && !groups.some(function (g) { return g.length >= 3 && !g.corridorMeters; })) {
+                radiusMeters = eRadiusMeters;
+                isCircle = true;
+            }
             if (groups.length === 0 && qCenter !== null && qCenter[0] !== null) groups.push([qCenter]);
             return { id: id, text: text, groups: groups, isArea: isArea, isCircle: isCircle, radiusMeters: radiusMeters };
         }
@@ -1368,8 +1389,8 @@ F) SFC G) UNL</div>
                         layer = L.polyline(locs, { color: '#ff9800', weight: 4 });
                     } else if (item.isArea && locs.length >= 3) {
                         layer = L.polygon(locs, { color: '#ff9800', fillColor: '#ff9800', fillOpacity: 0.13 });
-                    } else if (item.isCircle && locs.length === 1 && item.radiusMeters > 0) {
-                        layer = L.circle(locs[0], { radius: item.radiusMeters, color: '#ff9800', fillOpacity: 0.13 });
+                    } else if ((item.isCircle || locs.radiusMeters) && locs.length === 1 && (locs.radiusMeters || item.radiusMeters) > 0) {
+                        layer = L.circle(locs[0], { radius: locs.radiusMeters || item.radiusMeters, color: '#ff9800', fillOpacity: 0.13 });
                     }
                     if (layer) {
                         locs.forEach(function (ll) { bounds.extend(ll); });

@@ -521,6 +521,13 @@ function parseCoordinateGroups(text){
       var w = parseFloat(cm[1]);
       corridorMeters = cm[2].toUpperCase() === 'NM' ? w * 1852 : (cm[2].toUpperCase() === 'KM' ? w * 1000 : w);
     }
+    var blockRadiusMeters = null;
+    var brm = block.match(/(\d+(?:\.\d+)?)\s*(NM|KM|M|FT)\s+RADIUS/i) ||
+              block.match(/RADIUS\s*(?:OF\s*)?(\d+(?:\.\d+)?)\s*(NM|KM|M|FT)/i);
+    if (brm){
+      var bv = parseFloat(brm[1]), bu = brm[2].toUpperCase();
+      blockRadiusMeters = bu === 'NM' ? bv * 1852 : bu === 'KM' ? bv * 1000 : bu === 'FT' ? bv * 0.3048 : bv;
+    }
     var clean = block.replace(/\s+/g, ''), locations = [], m;
     var reSuffix = /(\d{4,6}(?:\.\d+)?)(N|S)(\d{5,7}(?:\.\d+)?)(E|W)/g;
     while ((m = reSuffix.exec(clean)) !== null){
@@ -538,11 +545,11 @@ function parseCoordinateGroups(text){
       if (!group.length){ group.push(loc); return; }
       var last = group[group.length-1];
       if (Math.abs(last[0]-loc[0]) > 30 || Math.abs(last[1]-loc[1]) > 30){
-        if (group.length >= 2){ group.corridorMeters = corridorMeters; allGroups.push(group); }
+        if (group.length >= 2){ group.corridorMeters = corridorMeters; group.radiusMeters = blockRadiusMeters; allGroups.push(group); }
         group = [loc];
       } else group.push(loc);
     });
-    if (group.length){ group.corridorMeters = corridorMeters; allGroups.push(group); }
+    if (group.length){ group.corridorMeters = corridorMeters; group.radiusMeters = blockRadiusMeters; allGroups.push(group); }
   });
   return allGroups;
 }
@@ -556,7 +563,21 @@ function buildNotam(id, text){
     qCenter = [calculateCoordinate(qm[1], qm[2]), calculateCoordinate(qm[3], qm[4])];
     radiusMeters = parseFloat(qm[5]) * 1852;
   }
+  // Prefer an explicit radius in item E (e.g. "1 NM RADIUS OF <coord>").
+  // The Q-line radius is only an approximate influence radius, and some NOTAMs have no Q line.
+  var rm = text.match(/(\d+(?:\.\d+)?)\s*(NM|KM|M|FT)\s+RADIUS/i) ||
+           text.match(/RADIUS\s*(?:OF\s*)?(\d+(?:\.\d+)?)\s*(NM|KM|M|FT)/i);
+  var eRadiusMeters = null;
+  if (rm){
+    var rv = parseFloat(rm[1]), ru = rm[2].toUpperCase();
+    eRadiusMeters = ru === 'NM' ? rv * 1852 : ru === 'KM' ? rv * 1000 : ru === 'FT' ? rv * 0.3048 : rv;
+  }
   var groups = parseCoordinateGroups(text);
+  // Do not let a radius mention change drawing for polygon (3+ point) NOTAMs
+  if (eRadiusMeters !== null && !groups.some(function(g){ return g.length >= 3 && !g.corridorMeters; })){
+    radiusMeters = eRadiusMeters;
+    isCircle = true;
+  }
   if (!groups.length && qCenter && qCenter[0] !== null) groups.push([qCenter]);
   return { id:id, text:text, groups:groups, isArea:isArea, isCircle:isCircle, radiusMeters:radiusMeters };
 }
@@ -827,8 +848,8 @@ function renderUI(autoZoom){
         layer = L.polyline(locs, { color:'#ff9800', weight:4 });
       } else if (item.isArea && locs.length >= 3){
         layer = L.polygon(locs, { color:'#ff9800', fillColor:'#ff9800', fillOpacity:0.13 });
-      } else if (item.isCircle && locs.length === 1 && item.radiusMeters > 0){
-        layer = L.circle(locs[0], { radius:item.radiusMeters, color:'#ff9800', fillOpacity:0.13 });
+      } else if ((item.isCircle || locs.radiusMeters) && locs.length === 1 && (locs.radiusMeters || item.radiusMeters) > 0){
+        layer = L.circle(locs[0], { radius:(locs.radiusMeters || item.radiusMeters), color:'#ff9800', fillOpacity:0.13 });
       } else if (locs.length >= 3){
         layer = L.polygon(locs, { color:'#ff9800', fillColor:'#ff9800', fillOpacity:0.10 });
       }
