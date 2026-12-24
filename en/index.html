@@ -513,6 +513,14 @@ function parseCoordinateGroups(text){
   var blocks = noQ.split(/(?=\(\d+\)|\b\d+\.\s|\n\s*\n)/);
   var allGroups = [];
   blocks.forEach(function(block){
+    // Detect corridors such as "WI 5KM EITHER SIDE OF LINE:"
+    var corridorMeters = null;
+    var cm = block.match(/(?:WI|WITHIN)\s*(\d+(?:\.\d+)?)\s*(KM|NM|M)\s+EITHER SIDE OF (?:THE )?LINE/i) ||
+             block.match(/(\d+(?:\.\d+)?)\s*(KM|NM|M)\s+EITHER SIDE OF (?:THE )?(?:LINE|RTE|ROUTE)/i);
+    if (cm){
+      var w = parseFloat(cm[1]);
+      corridorMeters = cm[2].toUpperCase() === 'NM' ? w * 1852 : (cm[2].toUpperCase() === 'KM' ? w * 1000 : w);
+    }
     var clean = block.replace(/\s+/g, ''), locations = [], m;
     var reSuffix = /(\d{4,6}(?:\.\d+)?)(N|S)(\d{5,7}(?:\.\d+)?)(E|W)/g;
     while ((m = reSuffix.exec(clean)) !== null){
@@ -530,11 +538,11 @@ function parseCoordinateGroups(text){
       if (!group.length){ group.push(loc); return; }
       var last = group[group.length-1];
       if (Math.abs(last[0]-loc[0]) > 30 || Math.abs(last[1]-loc[1]) > 30){
-        if (group.length >= 2) allGroups.push(group);
+        if (group.length >= 2){ group.corridorMeters = corridorMeters; allGroups.push(group); }
         group = [loc];
       } else group.push(loc);
     });
-    if (group.length) allGroups.push(group);
+    if (group.length){ group.corridorMeters = corridorMeters; allGroups.push(group); }
   });
   return allGroups;
 }
@@ -813,7 +821,9 @@ function renderUI(autoZoom){
     var isRoute = /RTE|ROUTE|AWY|AIRWAY|DCT /i.test(item.text);
     item.groups.forEach(function(locs){
       var layer = null;
-      if (isRoute && locs.length >= 2){
+      if (locs.corridorMeters && locs.length >= 2){
+        layer = corridorLayer(locs, locs.corridorMeters);
+      } else if (isRoute && locs.length >= 2){
         layer = L.polyline(locs, { color:'#ff9800', weight:4 });
       } else if (item.isArea && locs.length >= 3){
         layer = L.polygon(locs, { color:'#ff9800', fillColor:'#ff9800', fillOpacity:0.13 });
@@ -825,12 +835,35 @@ function renderUI(autoZoom){
       if (layer){
         locs.forEach(function(ll){ bounds.extend(ll); });
         hasPoints = true;
-        layer.on('click', function(){ openDetailsModal(item.id, item.text); });
+        if (layer.eachLayer) layer.eachLayer(function(sub){ sub.on('click', function(){ openDetailsModal(item.id, item.text); }); });
+        else layer.on('click', function(){ openDetailsModal(item.id, item.text); });
         layer.addTo(mapLayers);
       }
     });
   });
   if (autoZoom && hasPoints && map) map.fitBounds(bounds, { padding:[50,50], maxZoom:12 });
+}
+
+/* ---------- Corridor drawing (width metres either side of the centre line) ---------- */
+function corridorLayer(locs, widthMeters){
+  var style = { color:'#ff9800', weight:2, fillColor:'#ff9800', fillOpacity:0.13 };
+  var group = L.layerGroup();
+  var lat0 = locs[0][0] * Math.PI / 180;
+  var mPerDegLat = 111320, mPerDegLon = 111320 * Math.cos(lat0);
+  function toXY(ll){ return [ll[1] * mPerDegLon, ll[0] * mPerDegLat]; }
+  function toLL(xy){ return [xy[1] / mPerDegLat, xy[0] / mPerDegLon]; }
+  for (var i = 0; i + 1 < locs.length; i++){
+    var a = toXY(locs[i]), b = toXY(locs[i+1]);
+    var dx = b[0]-a[0], dy = b[1]-a[1], len = Math.hypot(dx, dy);
+    if (!len) continue;
+    // One capsule (rectangle + semicircular caps) per segment, so out-and-back routes do not self-intersect
+    var pts = [], ang = Math.atan2(dy, dx), k, t;
+    for (k = 0; k <= 8; k++){ t = ang - Math.PI/2 + Math.PI*k/8; pts.push(toLL([b[0]+widthMeters*Math.cos(t), b[1]+widthMeters*Math.sin(t)])); }
+    for (k = 0; k <= 8; k++){ t = ang + Math.PI/2 + Math.PI*k/8; pts.push(toLL([a[0]+widthMeters*Math.cos(t), a[1]+widthMeters*Math.sin(t)])); }
+    L.polygon(pts, style).addTo(group);
+  }
+  locs.forEach(function(ll){ L.circle(ll, Object.assign({ radius:widthMeters }, style)).addTo(group); });
+  return group;
 }
 
 function clearSelection(){ selectedIds.clear(); renderUI(false); }

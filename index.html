@@ -1153,6 +1153,14 @@ F) SFC G) UNL</div>
             var blocks = textWithoutQLine.split(/(?=\(\d+\)|\b\d+\.\s|\n\s*\n)/);
             var allGroups = [];
             blocks.forEach(function (block) {
+                // 「WI 5KM EITHER SIDE OF LINE:」のような回廊（中心線の両側幅）を検出する
+                var corridorMeters = null;
+                var cm = block.match(/(?:WI|WITHIN)\s*(\d+(?:\.\d+)?)\s*(KM|NM|M)\s+EITHER SIDE OF (?:THE )?LINE/i) ||
+                         block.match(/(\d+(?:\.\d+)?)\s*(KM|NM|M)\s+EITHER SIDE OF (?:THE )?(?:LINE|RTE|ROUTE)/i);
+                if (cm) {
+                    var w = parseFloat(cm[1]);
+                    corridorMeters = cm[2].toUpperCase() === 'NM' ? w * 1852 : (cm[2].toUpperCase() === 'KM' ? w * 1000 : w);
+                }
                 var cleanText = block.replace(/\s+/g, '');
                 var locations = [];
                 var match;
@@ -1176,14 +1184,14 @@ F) SFC G) UNL</div>
                         } else {
                             var last = currentGroup[currentGroup.length - 1];
                             if (Math.abs(last[0] - loc[0]) > 30 || Math.abs(last[1] - loc[1]) > 30) {
-                                if (currentGroup.length >= 2) allGroups.push(currentGroup);
+                                if (currentGroup.length >= 2) { currentGroup.corridorMeters = corridorMeters; allGroups.push(currentGroup); }
                                 currentGroup = [loc];
                             } else {
                                 currentGroup.push(loc);
                             }
                         }
                     });
-                    if (currentGroup.length > 0) allGroups.push(currentGroup);
+                    if (currentGroup.length > 0) { currentGroup.corridorMeters = corridorMeters; allGroups.push(currentGroup); }
                 }
             });
             return allGroups;
@@ -1266,6 +1274,37 @@ F) SFC G) UNL</div>
             return list;
         }
 
+        /* ===== 回廊描画（中心線の両側 width メートル） ===== */
+        function corridorLayer(locs, widthMeters) {
+            var style = { color: '#ff9800', weight: 2, fillColor: '#ff9800', fillOpacity: 0.13 };
+            var group = L.layerGroup();
+            var lat0 = locs[0][0] * Math.PI / 180;
+            var mPerDegLat = 111320, mPerDegLon = 111320 * Math.cos(lat0);
+            function toXY(ll) { return [ll[1] * mPerDegLon, ll[0] * mPerDegLat]; }
+            function toLL(xy) { return [xy[1] / mPerDegLat, xy[0] / mPerDegLon]; }
+            for (var i = 0; i + 1 < locs.length; i++) {
+                var a = toXY(locs[i]), b = toXY(locs[i + 1]);
+                var dx = b[0] - a[0], dy = b[1] - a[1];
+                var len = Math.hypot(dx, dy);
+                if (len === 0) continue;
+                var nx = -dy / len * widthMeters, ny = dx / len * widthMeters;
+                // 区間ごとのカプセル（長方形＋両端の半円）で描き、往復路線でも自己交差しないようにする
+                var pts = [];
+                var ang = Math.atan2(dy, dx);
+                for (var k = 0; k <= 8; k++) {
+                    var t1 = ang - Math.PI / 2 + Math.PI * k / 8;
+                    pts.push(toLL([b[0] + widthMeters * Math.cos(t1), b[1] + widthMeters * Math.sin(t1)]));
+                }
+                for (var k2 = 0; k2 <= 8; k2++) {
+                    var t2 = ang + Math.PI / 2 + Math.PI * k2 / 8;
+                    pts.push(toLL([a[0] + widthMeters * Math.cos(t2), a[1] + widthMeters * Math.sin(t2)]));
+                }
+                L.polygon(pts, style).addTo(group);
+            }
+            locs.forEach(function (ll) { L.circle(ll, Object.assign({ radius: widthMeters }, style)).addTo(group); });
+            return group;
+        }
+
         /* ===== リスト・地図描画 ===== */
         function renderUI(autoZoom) {
             var listContainer = document.getElementById('notam-list');
@@ -1323,7 +1362,9 @@ F) SFC G) UNL</div>
                 var isRoute = /RTE|ROUTE|AWY|AIRWAY|DCT /i.test(item.text);
                 item.groups.forEach(function (locs) {
                     var layer = null;
-                    if (isRoute && locs.length >= 2) {
+                    if (locs.corridorMeters && locs.length >= 2) {
+                        layer = corridorLayer(locs, locs.corridorMeters);
+                    } else if (isRoute && locs.length >= 2) {
                         layer = L.polyline(locs, { color: '#ff9800', weight: 4 });
                     } else if (item.isArea && locs.length >= 3) {
                         layer = L.polygon(locs, { color: '#ff9800', fillColor: '#ff9800', fillOpacity: 0.13 });
@@ -1333,7 +1374,8 @@ F) SFC G) UNL</div>
                     if (layer) {
                         locs.forEach(function (ll) { bounds.extend(ll); });
                         hasPoints = true;
-                        layer.on('click', function () { openDetailsModal(item.id, item.text); });
+                        if (layer.eachLayer) layer.eachLayer(function (sub) { sub.on('click', function () { openDetailsModal(item.id, item.text); }); });
+                        else layer.on('click', function () { openDetailsModal(item.id, item.text); });
                         layer.addTo(mapLayers);
                     }
                 });
