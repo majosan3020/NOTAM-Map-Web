@@ -451,7 +451,7 @@
                     <a href="https://www.majosystem.com/en/" hreflang="en" lang="en" onclick="try{localStorage.setItem('lang_pref','en')}catch(e){}">English</a>
                 </nav>
                 <div class="brand-right">
-                    <div class="last-update-badge">Data Time: <span id="last-update-time">--/-- --:--</span></div>
+                    <div class="last-update-badge">Data Time: <span id="last-update-time">----- ----Z</span></div>
                     <a class="lang-link-mobile" href="https://www.majosystem.com/en/" hreflang="en" lang="en" onclick="try{localStorage.setItem('lang_pref','en')}catch(e){}">English</a>
                     <a class="guide-link-btn" href="#how-to-use">使い方 ↓</a>
                 </div>
@@ -1049,6 +1049,23 @@ F) SFC G) UNL</div>
             return texts.map(function (t) { return decorateNotam(t.id, t.text); });
         }
 
+        /* ===== Data Time表示（UTC/Z-timeのみ） ===== */
+        function renderDataTime(epochSec) {
+            var el = document.getElementById('last-update-time');
+            if (!epochSec) return;
+            var d = new Date(epochSec * 1000);
+            function p2(n) { return String(n).padStart(2, '0'); }
+            var MON = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+            el.textContent = p2(d.getUTCDate()) + MON[d.getUTCMonth()] + ' ' +
+                             p2(d.getUTCHours()) + p2(d.getUTCMinutes()) + 'Z';
+            var ageMin = Math.max(0, Math.floor((Date.now() - d.getTime()) / 60000));
+            el.title = 'データ取得時刻（UTC）: ' + d.toISOString().replace('T', ' ').slice(0, 16) + 'Z' +
+                       ' / 端末時刻: ' + (d.getMonth() + 1) + '/' + d.getDate() + ' ' +
+                       p2(d.getHours()) + ':' + p2(d.getMinutes()) + ' / ' + ageMin + '分前';
+            // 約4分周期のはずが12分以上古い場合は同期停止の可能性として警告色にする
+            el.style.color = ageMin >= 12 ? '#ff5252' : '';
+        }
+
         /* ===== データ取得 ===== */
         async function fetchNotams(isAutoLoad) {
             var rawInput = document.getElementById('search-input').value.trim().toUpperCase();
@@ -1068,6 +1085,7 @@ F) SFC G) UNL</div>
             isSampleData = false;
 
             var anySuccess = false;
+            var oldestDataTime = null;
             try {
                 for (var i = 0; i < icaos.length; i++) {
                     var response = await fetch('/api/notams?location=' + encodeURIComponent(icaos[i]) + '&_t=' + Date.now());
@@ -1075,11 +1093,10 @@ F) SFC G) UNL</div>
                     var json = await response.json();
                     anySuccess = true;
                     if (json.lastModified) {
-                        var updateDate = new Date(json.lastModified * 1000);
-                        document.getElementById('last-update-time').textContent =
-                            (updateDate.getMonth() + 1) + '/' + updateDate.getDate() + ' ' +
-                            String(updateDate.getHours()).padStart(2, '0') + ':' +
-                            String(updateDate.getMinutes()).padStart(2, '0');
+                        // 複数コード検索時は一番古いデータの取得時刻を表示する
+                        oldestDataTime = oldestDataTime === null ? json.lastModified
+                                                                 : Math.min(oldestDataTime, json.lastModified);
+                        renderDataTime(oldestDataTime);
                     }
                     extractGeoJsonNotams(json).forEach(function (p) {
                         if (!allFetchedNotams.some(function (existing) { return existing.id === p.id; })) {
@@ -1096,7 +1113,8 @@ F) SFC G) UNL</div>
                 // プレビュー環境などAPIが使えない場合は、サンプルである旨を明示して表示する
                 isSampleData = true;
                 allFetchedNotams = buildSampleNotams(icaos[0]);
-                document.getElementById('last-update-time').textContent = 'サンプル';
+                var sampleEl = document.getElementById('last-update-time');
+                sampleEl.textContent = 'サンプル'; sampleEl.title = ''; sampleEl.style.color = '';
                 banner.textContent = '⚠ サンプルデータを表示しています（実データではありません）。NOTAMデータの取得に失敗したため、表示確認用の架空データを表示中です。';
                 banner.style.display = 'block';
             } else {

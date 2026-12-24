@@ -208,7 +208,7 @@ footer{background:var(--surface);border-top:1px solid #333;padding:26px 20px 34p
         <a href="https://www.majosystem.com/?lang=ja" hreflang="ja" lang="ja">日本語</a>
       </nav>
       <div class="brand-right">
-        <div class="last-update-badge">Data Time: <span id="last-update-time">--/-- --:--</span></div>
+        <div class="last-update-badge">Data Time: <span id="last-update-time">----- ----Z</span></div>
         <a class="lang-link-mobile" href="https://www.majosystem.com/?lang=ja" hreflang="ja" lang="ja">日本語</a>
       </div>
     </div>
@@ -646,6 +646,23 @@ function setStatus(msg){
   else { el.textContent = ''; el.style.display = 'none'; }
 }
 
+/* ---------- Data Time display (UTC / Z-time only) ---------- */
+function renderDataTime(epochSec){
+  var el = $('last-update-time');
+  if (!epochSec) return;
+  var d = new Date(epochSec * 1000);
+  function p2(n){ return String(n).padStart(2,'0'); }
+  var MON = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+  el.textContent = p2(d.getUTCDate()) + MON[d.getUTCMonth()] + ' ' +
+                   p2(d.getUTCHours()) + p2(d.getUTCMinutes()) + 'Z';
+  var ageMin = Math.max(0, Math.floor((Date.now() - d.getTime()) / 60000));
+  el.title = 'Data acquired (UTC): ' + d.toISOString().replace('T',' ').slice(0,16) + 'Z' +
+             ' / device time: ' + (d.getMonth()+1) + '/' + d.getDate() + ' ' +
+             p2(d.getHours()) + ':' + p2(d.getMinutes()) + ' / ' + ageMin + ' min ago';
+  // Data syncs about every 4 minutes; warn if it is 12+ minutes old
+  el.style.color = ageMin >= 12 ? '#ff5252' : '';
+}
+
 function fetchNotams(isAutoLoad){
   var rawInput = $('search-input').value.trim().toUpperCase();
   var icaos = rawInput.split(/[\s,]+/).filter(Boolean);
@@ -660,7 +677,7 @@ function fetchNotams(isAutoLoad){
   selectedIds.clear(); hiddenIds.clear();
   setStatus('');
 
-  var anyOk = false, chain = Promise.resolve();
+  var anyOk = false, oldestDataTime = null, chain = Promise.resolve();
   icaos.forEach(function(icao){
     chain = chain.then(function(){
       return fetch('/api/notams?location=' + encodeURIComponent(icao) + '&_t=' + Date.now())
@@ -671,10 +688,10 @@ function fetchNotams(isAutoLoad){
         .then(function(json){
           anyOk = true;
           if (json && json.lastModified){
-            var d = new Date(json.lastModified * 1000);
-            $('last-update-time').textContent =
-              (d.getMonth()+1) + '/' + d.getDate() + ' ' +
-              String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+            // With multiple codes, show the oldest data acquisition time
+            oldestDataTime = oldestDataTime === null ? json.lastModified
+                                                     : Math.min(oldestDataTime, json.lastModified);
+            renderDataTime(oldestDataTime);
           }
           extractNotams(json).forEach(function(p){
             if (!allFetchedNotams.some(function(x){ return x.id === p.id && x.text === p.text; })) allFetchedNotams.push(p);
@@ -688,7 +705,8 @@ function fetchNotams(isAutoLoad){
     $('loading').style.display = 'none';
     if (!anyOk){
       allFetchedNotams = sampleNotams();
-      $('last-update-time').textContent = 'sample';
+      var sampleEl = $('last-update-time');
+      sampleEl.textContent = 'sample'; sampleEl.title = ''; sampleEl.style.color = '';
       setStatus('Live NOTAM data could not be loaded here, so clearly labelled sample NOTAMs are shown to demonstrate the map. On majosystem.com this search returns current data.');
     } else if (!allFetchedNotams.length){
       setStatus('No NOTAMs were returned for ' + icaos.join(', ') + '. Check the ICAO code, or try the surrounding FIR.');
