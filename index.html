@@ -234,12 +234,13 @@
         }
         #toggle-panel-btn:hover { background-color: #333; }
         #map-style-btn {
-            position: absolute; top: 10px; right: 10px; z-index: 1000;
+            position: absolute; top: 92px; left: 10px; z-index: 1000;
             background-color: var(--surface-variant); color: var(--primary-color);
             border: 1px solid var(--border); padding: 6px 12px; border-radius: 6px;
             font-size: 13px; font-weight: bold; cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.5);
         }
         #map-style-btn:hover { background-color: #333; }
+        #map.gray-map .leaflet-tile-pane { filter: grayscale(1) brightness(1.06) contrast(0.94); }
         #notam-panel {
             background-color: var(--surface-variant); display: flex; flex-direction: column;
             padding: 12px; box-shadow: 0 -4px 10px rgba(0,0,0,0.5); z-index: 1000; overflow: hidden;
@@ -707,11 +708,11 @@ F) SFC G) UNL</div>
                 .setView([35.5, 139.7], 5);
             L.control.zoom({ position: 'topleft' }).addTo(map);
             colorTileLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 });
-            grayTileLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { maxZoom: 20, subdomains: 'abcd' });
             var savedMapStyle = null;
             try { savedMapStyle = localStorage.getItem('notamMapStyle'); } catch (e) {}
             mapStyle = savedMapStyle === 'gray' ? 'gray' : 'color';
-            (mapStyle === 'gray' ? grayTileLayer : colorTileLayer).addTo(map);
+            colorTileLayer.addTo(map);
+            if (mapStyle === 'gray') document.getElementById('map').classList.add('gray-map');
             updateMapStyleUi();
             mapLayers = L.layerGroup().addTo(map);
             graticuleLayer = L.layerGroup().addTo(map);
@@ -724,18 +725,10 @@ F) SFC G) UNL</div>
         function updateMapStyleUi() {
             var btn = document.getElementById('map-style-btn');
             if (btn) btn.textContent = mapStyle === 'gray' ? 'カラー地図' : 'グレー地図';
-            var attr = document.getElementById('map-attribution');
-            if (attr) attr.innerHTML = mapStyle === 'gray'
-                ? '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'
-                : '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors';
         }
         function toggleMapStyle() {
-            if (!map || !colorTileLayer || !grayTileLayer) return;
-            if (mapStyle === 'gray') {
-                map.removeLayer(grayTileLayer); colorTileLayer.addTo(map); mapStyle = 'color';
-            } else {
-                map.removeLayer(colorTileLayer); grayTileLayer.addTo(map); mapStyle = 'gray';
-            }
+            mapStyle = mapStyle === 'gray' ? 'color' : 'gray';
+            document.getElementById('map').classList.toggle('gray-map', mapStyle === 'gray');
             try { localStorage.setItem('notamMapStyle', mapStyle); } catch (e) {}
             updateMapStyleUi();
         }
