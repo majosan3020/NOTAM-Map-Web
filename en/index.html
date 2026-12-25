@@ -212,7 +212,7 @@ footer{background:var(--surface);border-top:1px solid #333;padding:26px 20px 34p
       </nav>
       <div class="brand-right">
         <div class="last-update-badge">Data Time: <span id="last-update-time">----- ----Z</span></div>
-        <button type="button" id="map-style-btn" onclick="toggleMapStyle()" aria-label="Toggle map style">Gray</button>
+        <button type="button" id="map-style-btn" onclick="toggleMapStyle()" aria-label="Toggle map style">Map color</button>
         <a class="lang-link-mobile" href="https://www.majosystem.com/?lang=ja" hreflang="ja" lang="ja">日本語</a>
       </div>
     </div>
@@ -457,7 +457,7 @@ if (hasLeaflet){
 
 function updateMapStyleUi(){
   var btn = document.getElementById('map-style-btn');
-  if (btn) btn.textContent = mapStyle === 'gray' ? 'Color' : 'Gray';
+  if (btn) btn.textContent = 'Map color';
 }
 function toggleMapStyle(){
   mapStyle = mapStyle === 'gray' ? 'color' : 'gray';
