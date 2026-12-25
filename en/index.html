@@ -106,6 +106,8 @@ button,select{min-height:36px}
 #map{position:absolute;top:0;left:0;background:#aad3df}
 #toggle-panel-btn{position:absolute;top:10px;left:50px;z-index:1000;background:var(--surface2);color:var(--primary);border:1px solid #444;padding:8px 12px;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 2px 5px rgba(0,0,0,.5)}
 #toggle-panel-btn:hover{background:#333}
+#map-style-btn{position:absolute;top:10px;right:10px;z-index:1000;background:var(--surface2);color:var(--primary);border:1px solid #444;padding:8px 12px;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 2px 5px rgba(0,0,0,.5)}
+#map-style-btn:hover{background:#333}
 #notam-panel{background:var(--surface2);display:flex;flex-direction:column;padding:12px;box-shadow:0 -4px 10px rgba(0,0,0,.5);z-index:1000;overflow:hidden}
 @media(max-width:768px){
   #map{right:0;bottom:34dvh}
@@ -238,6 +240,7 @@ footer{background:var(--surface);border-top:1px solid #333;padding:26px 20px 34p
 
   <div id="main-container">
     <div id="map"></div>
+    <button type="button" id="map-style-btn" onclick="toggleMapStyle()" aria-label="Toggle map style">Gray Map</button>
     <button type="button" id="toggle-panel-btn" onclick="toggleNotamPanel()">⛶ Expand Map</button>
     <div id="notam-panel">
       <div class="panel-header">
@@ -431,17 +434,39 @@ function escapeHtml(s){
 /* ---------- Map ---------- */
 var hasLeaflet = (typeof L !== 'undefined');
 var map = null, mapLayers = null, graticuleLayer = null;
+var colorTileLayer = null, grayTileLayer = null, mapStyle = 'color';
 if (hasLeaflet){
   map = L.map('map', { zoomControl:false, preferCanvas:true, worldCopyJump:true }).setView([35.5, 139.7], 5);
   L.control.zoom({ position:'topleft' }).addTo(map);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  colorTileLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
-  }).addTo(map);
+  });
+  grayTileLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+    maxZoom: 20, subdomains: 'abcd',
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'
+  });
+  var savedMapStyle = null;
+  try { savedMapStyle = localStorage.getItem('notamMapStyle'); } catch (e) {}
+  mapStyle = savedMapStyle === 'gray' ? 'gray' : 'color';
+  (mapStyle === 'gray' ? grayTileLayer : colorTileLayer).addTo(map);
+  updateMapStyleUi();
   mapLayers = L.layerGroup().addTo(map);
   graticuleLayer = L.layerGroup().addTo(map);
 } else {
   $('map').innerHTML = '<div style="padding:70px 24px 24px;color:#333;font-size:14px;line-height:1.6">The map library could not be loaded, so shapes cannot be drawn here. The NOTAM list still works; on majosystem.com the map loads normally. Map data \u00a9 OpenStreetMap contributors.</div>';
+}
+
+function updateMapStyleUi(){
+  var btn = document.getElementById('map-style-btn');
+  if (btn) btn.textContent = mapStyle === 'gray' ? 'Color Map' : 'Gray Map';
+}
+function toggleMapStyle(){
+  if (!map || !colorTileLayer || !grayTileLayer) return;
+  if (mapStyle === 'gray'){ map.removeLayer(grayTileLayer); colorTileLayer.addTo(map); mapStyle = 'color'; }
+  else { map.removeLayer(colorTileLayer); grayTileLayer.addTo(map); mapStyle = 'gray'; }
+  try { localStorage.setItem('notamMapStyle', mapStyle); } catch (e) {}
+  updateMapStyleUi();
 }
 
 function gridStep(z){ return z<3?20 : z<4.5?10 : z<6.5?5 : z<8.5?2 : z<10?1 : 0.5; }
