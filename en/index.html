@@ -522,10 +522,10 @@ function parseCoordinateGroups(text){
       corridorMeters = cm[2].toUpperCase() === 'NM' ? w * 1852 : (cm[2].toUpperCase() === 'KM' ? w * 1000 : w);
     }
     var blockRadiusMeters = null;
-    var brm = block.match(/(\d+(?:\.\d+)?)\s*(NM|KM|M|FT)\s+RADIUS/i) ||
-              block.match(/RADIUS\s*(?:OF\s*)?(\d+(?:\.\d+)?)\s*(NM|KM|M|FT)/i);
+    var brm = block.match(/(\d[\d,]*(?:\.\d+)?)\s*(NM|KM|M|FT)\s+RADIUS/i) ||
+              block.match(/RADIUS\s*(?:OF\s*)?(\d[\d,]*(?:\.\d+)?)\s*(NM|KM|M|FT)/i);
     if (brm){
-      var bv = parseFloat(brm[1]), bu = brm[2].toUpperCase();
+      var bv = parseFloat(brm[1].replace(/,/g, '')), bu = brm[2].toUpperCase();
       blockRadiusMeters = bu === 'NM' ? bv * 1852 : bu === 'KM' ? bv * 1000 : bu === 'FT' ? bv * 0.3048 : bv;
     }
     var clean = block.replace(/\s+/g, ''), locations = [], m;
@@ -565,11 +565,11 @@ function buildNotam(id, text){
   }
   // Prefer an explicit radius in item E (e.g. "1 NM RADIUS OF <coord>").
   // The Q-line radius is only an approximate influence radius, and some NOTAMs have no Q line.
-  var rm = text.match(/(\d+(?:\.\d+)?)\s*(NM|KM|M|FT)\s+RADIUS/i) ||
-           text.match(/RADIUS\s*(?:OF\s*)?(\d+(?:\.\d+)?)\s*(NM|KM|M|FT)/i);
+  var rm = text.match(/(\d[\d,]*(?:\.\d+)?)\s*(NM|KM|M|FT)\s+RADIUS/i) ||
+           text.match(/RADIUS\s*(?:OF\s*)?(\d[\d,]*(?:\.\d+)?)\s*(NM|KM|M|FT)/i);
   var eRadiusMeters = null;
   if (rm){
-    var rv = parseFloat(rm[1]), ru = rm[2].toUpperCase();
+    var rv = parseFloat(rm[1].replace(/,/g, '')), ru = rm[2].toUpperCase();
     eRadiusMeters = ru === 'NM' ? rv * 1852 : ru === 'KM' ? rv * 1000 : ru === 'FT' ? rv * 0.3048 : rv;
   }
   var groups = parseCoordinateGroups(text);
