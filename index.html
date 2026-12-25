@@ -234,12 +234,12 @@
         }
         #toggle-panel-btn:hover { background-color: #333; }
         #map-style-btn {
-            position: absolute; top: 92px; left: 10px; z-index: 1000;
-            background-color: var(--surface-variant); color: var(--primary-color);
-            border: 1px solid var(--border); padding: 6px 12px; border-radius: 6px;
-            font-size: 13px; font-weight: bold; cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+            background-color: var(--surface-variant); color: var(--text-main);
+            border: 1px solid var(--border); padding: 6px 12px; border-radius: 16px;
+            font-size: 13px; font-weight: bold; white-space: nowrap; cursor: pointer;
+            display: inline-flex; align-items: center; min-height: 36px;
         }
-        #map-style-btn:hover { background-color: #333; }
+        #map-style-btn:hover { background-color: #333; color: var(--primary-color); }
         #map.gray-map .leaflet-tile-pane { filter: grayscale(1) brightness(1.06) contrast(0.94); }
         #notam-panel {
             background-color: var(--surface-variant); display: flex; flex-direction: column;
@@ -461,6 +461,7 @@
                 <div class="brand-right">
                     <div class="last-update-badge">Data Time: <span id="last-update-time">----- ----Z</span></div>
                     <a class="lang-link-mobile" href="https://www.majosystem.com/en/" hreflang="en" lang="en" onclick="try{localStorage.setItem('lang_pref','en')}catch(e){}">English</a>
+                    <button type="button" id="map-style-btn" onclick="toggleMapStyle()" aria-label="地図の色を切り替え">グレー</button>
                     <a class="guide-link-btn" href="#how-to-use">使い方 ↓</a>
                 </div>
             </div>
@@ -492,7 +493,6 @@
         <div id="main-container">
             <div id="map" aria-label="NOTAM地図"></div>
             <div id="map-attribution">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</div>
-            <button type="button" id="map-style-btn" onclick="toggleMapStyle()" aria-label="地図の色を切り替え">グレー地図</button>
             <button type="button" id="toggle-panel-btn" onclick="toggleNotamPanel()">⛶ 画面を広く</button>
 
             <div id="notam-panel">
@@ -724,7 +724,7 @@ F) SFC G) UNL</div>
 
         function updateMapStyleUi() {
             var btn = document.getElementById('map-style-btn');
-            if (btn) btn.textContent = mapStyle === 'gray' ? 'カラー地図' : 'グレー地図';
+            if (btn) btn.textContent = mapStyle === 'gray' ? 'カラー' : 'グレー';
         }
         function toggleMapStyle() {
             mapStyle = mapStyle === 'gray' ? 'color' : 'gray';
