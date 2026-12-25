@@ -233,6 +233,14 @@
             font-size: 13px; font-weight: bold; cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.5);
         }
         #toggle-panel-btn:hover { background-color: #333; }
+        #map-style-btn {
+            background-color: var(--surface-variant); color: var(--text-main);
+            border: 1px solid var(--border); padding: 6px 12px; border-radius: 16px;
+            font-size: 13px; font-weight: bold; white-space: nowrap; cursor: pointer;
+            display: inline-flex; align-items: center; min-height: 36px;
+        }
+        #map-style-btn:hover { background-color: #333; color: var(--primary-color); }
+        #map.gray-map .leaflet-tile-pane { filter: grayscale(1) brightness(1.06) contrast(0.94); }
         #notam-panel {
             background-color: var(--surface-variant); display: flex; flex-direction: column;
             padding: 12px; box-shadow: 0 -4px 10px rgba(0,0,0,0.5); z-index: 1000; overflow: hidden;
@@ -451,8 +459,9 @@
                     <a href="https://www.majosystem.com/en/" hreflang="en" lang="en" onclick="try{localStorage.setItem('lang_pref','en')}catch(e){}">English</a>
                 </nav>
                 <div class="brand-right">
-                    <div class="last-update-badge">Data Time: <span id="last-update-time">--/-- --:--</span></div>
+                    <div class="last-update-badge">Data Time: <span id="last-update-time">----- ----Z</span></div>
                     <a class="lang-link-mobile" href="https://www.majosystem.com/en/" hreflang="en" lang="en" onclick="try{localStorage.setItem('lang_pref','en')}catch(e){}">English</a>
+                    <button type="button" id="map-style-btn" onclick="toggleMapStyle()" aria-label="地図の色を切り替え">Map color</button>
                     <a class="guide-link-btn" href="#how-to-use">使い方 ↓</a>
                 </div>
             </div>
@@ -693,17 +702,35 @@ F) SFC G) UNL</div>
 
         /* ===== 地図初期化 ===== */
         var map = null, mapLayers = null, graticuleLayer = null;
+        var colorTileLayer = null, grayTileLayer = null, mapStyle = 'color';
         if (window.L) {
             map = L.map('map', { zoomControl: false, preferCanvas: true, worldCopyJump: true, attributionControl: false })
                 .setView([35.5, 139.7], 5);
             L.control.zoom({ position: 'topleft' }).addTo(map);
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(map);
+            colorTileLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 });
+            var savedMapStyle = null;
+            try { savedMapStyle = localStorage.getItem('notamMapStyle'); } catch (e) {}
+            mapStyle = savedMapStyle === 'gray' ? 'gray' : 'color';
+            colorTileLayer.addTo(map);
+            if (mapStyle === 'gray') document.getElementById('map').classList.add('gray-map');
+            updateMapStyleUi();
             mapLayers = L.layerGroup().addTo(map);
             graticuleLayer = L.layerGroup().addTo(map);
         } else {
             document.getElementById('map').innerHTML =
                 '<div style="padding:64px 20px 20px;color:#bdbdbd;font-size:14px;line-height:1.8;">' +
                 '地図ライブラリを読み込めませんでした。NOTAMリストは右側（スマホでは下部）に表示されます。</div>';
+        }
+
+        function updateMapStyleUi() {
+            var btn = document.getElementById('map-style-btn');
+            if (btn) btn.textContent = 'Map color';
+        }
+        function toggleMapStyle() {
+            mapStyle = mapStyle === 'gray' ? 'color' : 'gray';
+            document.getElementById('map').classList.toggle('gray-map', mapStyle === 'gray');
+            try { localStorage.setItem('notamMapStyle', mapStyle); } catch (e) {}
+            updateMapStyleUi();
         }
 
         /* ===== 緯度・経度グリッド ===== */
@@ -1049,6 +1076,23 @@ F) SFC G) UNL</div>
             return texts.map(function (t) { return decorateNotam(t.id, t.text); });
         }
 
+        /* ===== Data Time表示（UTC/Z-timeのみ） ===== */
+        function renderDataTime(epochSec) {
+            var el = document.getElementById('last-update-time');
+            if (!epochSec) return;
+            var d = new Date(epochSec * 1000);
+            function p2(n) { return String(n).padStart(2, '0'); }
+            var MON = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+            el.textContent = p2(d.getUTCDate()) + MON[d.getUTCMonth()] + ' ' +
+                             p2(d.getUTCHours()) + p2(d.getUTCMinutes()) + 'Z';
+            var ageMin = Math.max(0, Math.floor((Date.now() - d.getTime()) / 60000));
+            el.title = 'データ取得時刻（UTC）: ' + d.toISOString().replace('T', ' ').slice(0, 16) + 'Z' +
+                       ' / 端末時刻: ' + (d.getMonth() + 1) + '/' + d.getDate() + ' ' +
+                       p2(d.getHours()) + ':' + p2(d.getMinutes()) + ' / ' + ageMin + '分前';
+            // 約4分周期のはずが12分以上古い場合は同期停止の可能性として警告色にする
+            el.style.color = ageMin >= 12 ? '#ff5252' : '';
+        }
+
         /* ===== データ取得 ===== */
         async function fetchNotams(isAutoLoad) {
             var rawInput = document.getElementById('search-input').value.trim().toUpperCase();
@@ -1068,6 +1112,7 @@ F) SFC G) UNL</div>
             isSampleData = false;
 
             var anySuccess = false;
+            var oldestDataTime = null;
             try {
                 for (var i = 0; i < icaos.length; i++) {
                     var response = await fetch('/api/notams?location=' + encodeURIComponent(icaos[i]) + '&_t=' + Date.now());
@@ -1075,11 +1120,10 @@ F) SFC G) UNL</div>
                     var json = await response.json();
                     anySuccess = true;
                     if (json.lastModified) {
-                        var updateDate = new Date(json.lastModified * 1000);
-                        document.getElementById('last-update-time').textContent =
-                            (updateDate.getMonth() + 1) + '/' + updateDate.getDate() + ' ' +
-                            String(updateDate.getHours()).padStart(2, '0') + ':' +
-                            String(updateDate.getMinutes()).padStart(2, '0');
+                        // 複数コード検索時は一番古いデータの取得時刻を表示する
+                        oldestDataTime = oldestDataTime === null ? json.lastModified
+                                                                 : Math.min(oldestDataTime, json.lastModified);
+                        renderDataTime(oldestDataTime);
                     }
                     extractGeoJsonNotams(json).forEach(function (p) {
                         if (!allFetchedNotams.some(function (existing) { return existing.id === p.id; })) {
@@ -1096,7 +1140,8 @@ F) SFC G) UNL</div>
                 // プレビュー環境などAPIが使えない場合は、サンプルである旨を明示して表示する
                 isSampleData = true;
                 allFetchedNotams = buildSampleNotams(icaos[0]);
-                document.getElementById('last-update-time').textContent = 'サンプル';
+                var sampleEl = document.getElementById('last-update-time');
+                sampleEl.textContent = 'サンプル'; sampleEl.title = ''; sampleEl.style.color = '';
                 banner.textContent = '⚠ サンプルデータを表示しています（実データではありません）。NOTAMデータの取得に失敗したため、表示確認用の架空データを表示中です。';
                 banner.style.display = 'block';
             } else {
@@ -1135,6 +1180,21 @@ F) SFC G) UNL</div>
             var blocks = textWithoutQLine.split(/(?=\(\d+\)|\b\d+\.\s|\n\s*\n)/);
             var allGroups = [];
             blocks.forEach(function (block) {
+                // 「WI 5KM EITHER SIDE OF LINE:」のような回廊（中心線の両側幅）を検出する
+                var corridorMeters = null;
+                var cm = block.match(/(?:WI|WITHIN)\s*(\d+(?:\.\d+)?)\s*(KM|NM|M)\s+EITHER SIDE OF (?:THE )?LINE/i) ||
+                         block.match(/(\d+(?:\.\d+)?)\s*(KM|NM|M)\s+EITHER SIDE OF (?:THE )?(?:LINE|RTE|ROUTE)/i);
+                if (cm) {
+                    var w = parseFloat(cm[1]);
+                    corridorMeters = cm[2].toUpperCase() === 'NM' ? w * 1852 : (cm[2].toUpperCase() === 'KM' ? w * 1000 : w);
+                }
+                var blockRadiusMeters = null;
+                var brm = block.match(/(\d[\d,]*(?:\.\d+)?)\s*(NM|KM|M|FT)\s+RADIUS/i) ||
+                          block.match(/RADIUS\s*(?:OF\s*)?(\d[\d,]*(?:\.\d+)?)\s*(NM|KM|M|FT)/i);
+                if (brm) {
+                    var bv = parseFloat(brm[1].replace(/,/g, '')), bu = brm[2].toUpperCase();
+                    blockRadiusMeters = bu === 'NM' ? bv * 1852 : bu === 'KM' ? bv * 1000 : bu === 'FT' ? bv * 0.3048 : bv;
+                }
                 var cleanText = block.replace(/\s+/g, '');
                 var locations = [];
                 var match;
@@ -1158,14 +1218,14 @@ F) SFC G) UNL</div>
                         } else {
                             var last = currentGroup[currentGroup.length - 1];
                             if (Math.abs(last[0] - loc[0]) > 30 || Math.abs(last[1] - loc[1]) > 30) {
-                                if (currentGroup.length >= 2) allGroups.push(currentGroup);
+                                if (currentGroup.length >= 2) { currentGroup.corridorMeters = corridorMeters; currentGroup.radiusMeters = blockRadiusMeters; allGroups.push(currentGroup); }
                                 currentGroup = [loc];
                             } else {
                                 currentGroup.push(loc);
                             }
                         }
                     });
-                    if (currentGroup.length > 0) allGroups.push(currentGroup);
+                    if (currentGroup.length > 0) { currentGroup.corridorMeters = corridorMeters; currentGroup.radiusMeters = blockRadiusMeters; allGroups.push(currentGroup); }
                 }
             });
             return allGroups;
@@ -1180,7 +1240,21 @@ F) SFC G) UNL</div>
                 qCenter = [calculateCoordinate(qMatch[1], qMatch[2]), calculateCoordinate(qMatch[3], qMatch[4])];
                 radiusMeters = parseFloat(qMatch[5]) * 1852.0;
             }
+            // E項に明示された半径（例: 1 NM RADIUS OF 座標 / RADIUS 5NM CENTRED AT 座標）を優先する。
+            // Q行の半径は影響範囲の概数であり、Q行が無いNOTAMもあるため。
+            var rm = text.match(/(\d[\d,]*(?:\.\d+)?)\s*(NM|KM|M|FT)\s+RADIUS/i) ||
+                     text.match(/RADIUS\s*(?:OF\s*)?(\d[\d,]*(?:\.\d+)?)\s*(NM|KM|M|FT)/i);
+            var eRadiusMeters = null;
+            if (rm) {
+                var rv = parseFloat(rm[1].replace(/,/g, '')), ru = rm[2].toUpperCase();
+                eRadiusMeters = ru === 'NM' ? rv * 1852 : ru === 'KM' ? rv * 1000 : ru === 'FT' ? rv * 0.3048 : rv;
+            }
             var groups = parseCoordinateGroups(text);
+            // 多角形（3点以上）を含むNOTAMでは半径の言及で描画を変えない
+            if (eRadiusMeters !== null && !groups.some(function (g) { return g.length >= 3 && !g.corridorMeters; })) {
+                radiusMeters = eRadiusMeters;
+                isCircle = true;
+            }
             if (groups.length === 0 && qCenter !== null && qCenter[0] !== null) groups.push([qCenter]);
             return { id: id, text: text, groups: groups, isArea: isArea, isCircle: isCircle, radiusMeters: radiusMeters };
         }
@@ -1248,6 +1322,37 @@ F) SFC G) UNL</div>
             return list;
         }
 
+        /* ===== 回廊描画（中心線の両側 width メートル） ===== */
+        function corridorLayer(locs, widthMeters) {
+            var style = { color: '#ff9800', weight: 2, fillColor: '#ff9800', fillOpacity: 0.13 };
+            var group = L.layerGroup();
+            var lat0 = locs[0][0] * Math.PI / 180;
+            var mPerDegLat = 111320, mPerDegLon = 111320 * Math.cos(lat0);
+            function toXY(ll) { return [ll[1] * mPerDegLon, ll[0] * mPerDegLat]; }
+            function toLL(xy) { return [xy[1] / mPerDegLat, xy[0] / mPerDegLon]; }
+            for (var i = 0; i + 1 < locs.length; i++) {
+                var a = toXY(locs[i]), b = toXY(locs[i + 1]);
+                var dx = b[0] - a[0], dy = b[1] - a[1];
+                var len = Math.hypot(dx, dy);
+                if (len === 0) continue;
+                var nx = -dy / len * widthMeters, ny = dx / len * widthMeters;
+                // 区間ごとのカプセル（長方形＋両端の半円）で描き、往復路線でも自己交差しないようにする
+                var pts = [];
+                var ang = Math.atan2(dy, dx);
+                for (var k = 0; k <= 8; k++) {
+                    var t1 = ang - Math.PI / 2 + Math.PI * k / 8;
+                    pts.push(toLL([b[0] + widthMeters * Math.cos(t1), b[1] + widthMeters * Math.sin(t1)]));
+                }
+                for (var k2 = 0; k2 <= 8; k2++) {
+                    var t2 = ang + Math.PI / 2 + Math.PI * k2 / 8;
+                    pts.push(toLL([a[0] + widthMeters * Math.cos(t2), a[1] + widthMeters * Math.sin(t2)]));
+                }
+                L.polygon(pts, style).addTo(group);
+            }
+            locs.forEach(function (ll) { L.circle(ll, Object.assign({ radius: widthMeters }, style)).addTo(group); });
+            return group;
+        }
+
         /* ===== リスト・地図描画 ===== */
         function renderUI(autoZoom) {
             var listContainer = document.getElementById('notam-list');
@@ -1305,17 +1410,20 @@ F) SFC G) UNL</div>
                 var isRoute = /RTE|ROUTE|AWY|AIRWAY|DCT /i.test(item.text);
                 item.groups.forEach(function (locs) {
                     var layer = null;
-                    if (isRoute && locs.length >= 2) {
+                    if (locs.corridorMeters && locs.length >= 2) {
+                        layer = corridorLayer(locs, locs.corridorMeters);
+                    } else if (isRoute && locs.length >= 2) {
                         layer = L.polyline(locs, { color: '#ff9800', weight: 4 });
                     } else if (item.isArea && locs.length >= 3) {
                         layer = L.polygon(locs, { color: '#ff9800', fillColor: '#ff9800', fillOpacity: 0.13 });
-                    } else if (item.isCircle && locs.length === 1 && item.radiusMeters > 0) {
-                        layer = L.circle(locs[0], { radius: item.radiusMeters, color: '#ff9800', fillOpacity: 0.13 });
+                    } else if ((item.isCircle || locs.radiusMeters) && locs.length === 1 && (locs.radiusMeters || item.radiusMeters) > 0) {
+                        layer = L.circle(locs[0], { radius: locs.radiusMeters || item.radiusMeters, color: '#ff9800', fillOpacity: 0.13 });
                     }
                     if (layer) {
                         locs.forEach(function (ll) { bounds.extend(ll); });
                         hasPoints = true;
-                        layer.on('click', function () { openDetailsModal(item.id, item.text); });
+                        if (layer.eachLayer) layer.eachLayer(function (sub) { sub.on('click', function () { openDetailsModal(item.id, item.text); }); });
+                        else layer.on('click', function () { openDetailsModal(item.id, item.text); });
                         layer.addTo(mapLayers);
                     }
                 });

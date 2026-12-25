@@ -106,6 +106,9 @@ button,select{min-height:36px}
 #map{position:absolute;top:0;left:0;background:#aad3df}
 #toggle-panel-btn{position:absolute;top:10px;left:50px;z-index:1000;background:var(--surface2);color:var(--primary);border:1px solid #444;padding:8px 12px;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 2px 5px rgba(0,0,0,.5)}
 #toggle-panel-btn:hover{background:#333}
+#map-style-btn{background:var(--surface2);color:var(--text);border:1px solid #444;padding:6px 12px;border-radius:16px;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;min-height:36px}
+#map-style-btn:hover{background:#333;color:var(--primary)}
+#map.gray-map .leaflet-tile-pane{filter:grayscale(1) brightness(1.06) contrast(.94)}
 #notam-panel{background:var(--surface2);display:flex;flex-direction:column;padding:12px;box-shadow:0 -4px 10px rgba(0,0,0,.5);z-index:1000;overflow:hidden}
 @media(max-width:768px){
   #map{right:0;bottom:34dvh}
@@ -208,7 +211,8 @@ footer{background:var(--surface);border-top:1px solid #333;padding:26px 20px 34p
         <a href="https://www.majosystem.com/?lang=ja" hreflang="ja" lang="ja">日本語</a>
       </nav>
       <div class="brand-right">
-        <div class="last-update-badge">Data Time: <span id="last-update-time">--/-- --:--</span></div>
+        <div class="last-update-badge">Data Time: <span id="last-update-time">----- ----Z</span></div>
+        <button type="button" id="map-style-btn" onclick="toggleMapStyle()" aria-label="Toggle map style">Map color</button>
         <a class="lang-link-mobile" href="https://www.majosystem.com/?lang=ja" hreflang="ja" lang="ja">日本語</a>
       </div>
     </div>
@@ -431,17 +435,35 @@ function escapeHtml(s){
 /* ---------- Map ---------- */
 var hasLeaflet = (typeof L !== 'undefined');
 var map = null, mapLayers = null, graticuleLayer = null;
+var colorTileLayer = null, grayTileLayer = null, mapStyle = 'color';
 if (hasLeaflet){
   map = L.map('map', { zoomControl:false, preferCanvas:true, worldCopyJump:true }).setView([35.5, 139.7], 5);
   L.control.zoom({ position:'topleft' }).addTo(map);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  colorTileLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
-  }).addTo(map);
+  });
+  var savedMapStyle = null;
+  try { savedMapStyle = localStorage.getItem('notamMapStyle'); } catch (e) {}
+  mapStyle = savedMapStyle === 'gray' ? 'gray' : 'color';
+  colorTileLayer.addTo(map);
+  if (mapStyle === 'gray') document.getElementById('map').classList.add('gray-map');
+  updateMapStyleUi();
   mapLayers = L.layerGroup().addTo(map);
   graticuleLayer = L.layerGroup().addTo(map);
 } else {
   $('map').innerHTML = '<div style="padding:70px 24px 24px;color:#333;font-size:14px;line-height:1.6">The map library could not be loaded, so shapes cannot be drawn here. The NOTAM list still works; on majosystem.com the map loads normally. Map data \u00a9 OpenStreetMap contributors.</div>';
+}
+
+function updateMapStyleUi(){
+  var btn = document.getElementById('map-style-btn');
+  if (btn) btn.textContent = 'Map color';
+}
+function toggleMapStyle(){
+  mapStyle = mapStyle === 'gray' ? 'color' : 'gray';
+  document.getElementById('map').classList.toggle('gray-map', mapStyle === 'gray');
+  try { localStorage.setItem('notamMapStyle', mapStyle); } catch (e) {}
+  updateMapStyleUi();
 }
 
 function gridStep(z){ return z<3?20 : z<4.5?10 : z<6.5?5 : z<8.5?2 : z<10?1 : 0.5; }
@@ -513,6 +535,21 @@ function parseCoordinateGroups(text){
   var blocks = noQ.split(/(?=\(\d+\)|\b\d+\.\s|\n\s*\n)/);
   var allGroups = [];
   blocks.forEach(function(block){
+    // Detect corridors such as "WI 5KM EITHER SIDE OF LINE:"
+    var corridorMeters = null;
+    var cm = block.match(/(?:WI|WITHIN)\s*(\d+(?:\.\d+)?)\s*(KM|NM|M)\s+EITHER SIDE OF (?:THE )?LINE/i) ||
+             block.match(/(\d+(?:\.\d+)?)\s*(KM|NM|M)\s+EITHER SIDE OF (?:THE )?(?:LINE|RTE|ROUTE)/i);
+    if (cm){
+      var w = parseFloat(cm[1]);
+      corridorMeters = cm[2].toUpperCase() === 'NM' ? w * 1852 : (cm[2].toUpperCase() === 'KM' ? w * 1000 : w);
+    }
+    var blockRadiusMeters = null;
+    var brm = block.match(/(\d[\d,]*(?:\.\d+)?)\s*(NM|KM|M|FT)\s+RADIUS/i) ||
+              block.match(/RADIUS\s*(?:OF\s*)?(\d[\d,]*(?:\.\d+)?)\s*(NM|KM|M|FT)/i);
+    if (brm){
+      var bv = parseFloat(brm[1].replace(/,/g, '')), bu = brm[2].toUpperCase();
+      blockRadiusMeters = bu === 'NM' ? bv * 1852 : bu === 'KM' ? bv * 1000 : bu === 'FT' ? bv * 0.3048 : bv;
+    }
     var clean = block.replace(/\s+/g, ''), locations = [], m;
     var reSuffix = /(\d{4,6}(?:\.\d+)?)(N|S)(\d{5,7}(?:\.\d+)?)(E|W)/g;
     while ((m = reSuffix.exec(clean)) !== null){
@@ -530,11 +567,11 @@ function parseCoordinateGroups(text){
       if (!group.length){ group.push(loc); return; }
       var last = group[group.length-1];
       if (Math.abs(last[0]-loc[0]) > 30 || Math.abs(last[1]-loc[1]) > 30){
-        if (group.length >= 2) allGroups.push(group);
+        if (group.length >= 2){ group.corridorMeters = corridorMeters; group.radiusMeters = blockRadiusMeters; allGroups.push(group); }
         group = [loc];
       } else group.push(loc);
     });
-    if (group.length) allGroups.push(group);
+    if (group.length){ group.corridorMeters = corridorMeters; group.radiusMeters = blockRadiusMeters; allGroups.push(group); }
   });
   return allGroups;
 }
@@ -548,7 +585,21 @@ function buildNotam(id, text){
     qCenter = [calculateCoordinate(qm[1], qm[2]), calculateCoordinate(qm[3], qm[4])];
     radiusMeters = parseFloat(qm[5]) * 1852;
   }
+  // Prefer an explicit radius in item E (e.g. "1 NM RADIUS OF <coord>").
+  // The Q-line radius is only an approximate influence radius, and some NOTAMs have no Q line.
+  var rm = text.match(/(\d[\d,]*(?:\.\d+)?)\s*(NM|KM|M|FT)\s+RADIUS/i) ||
+           text.match(/RADIUS\s*(?:OF\s*)?(\d[\d,]*(?:\.\d+)?)\s*(NM|KM|M|FT)/i);
+  var eRadiusMeters = null;
+  if (rm){
+    var rv = parseFloat(rm[1].replace(/,/g, '')), ru = rm[2].toUpperCase();
+    eRadiusMeters = ru === 'NM' ? rv * 1852 : ru === 'KM' ? rv * 1000 : ru === 'FT' ? rv * 0.3048 : rv;
+  }
   var groups = parseCoordinateGroups(text);
+  // Do not let a radius mention change drawing for polygon (3+ point) NOTAMs
+  if (eRadiusMeters !== null && !groups.some(function(g){ return g.length >= 3 && !g.corridorMeters; })){
+    radiusMeters = eRadiusMeters;
+    isCircle = true;
+  }
   if (!groups.length && qCenter && qCenter[0] !== null) groups.push([qCenter]);
   return { id:id, text:text, groups:groups, isArea:isArea, isCircle:isCircle, radiusMeters:radiusMeters };
 }
@@ -646,6 +697,23 @@ function setStatus(msg){
   else { el.textContent = ''; el.style.display = 'none'; }
 }
 
+/* ---------- Data Time display (UTC / Z-time only) ---------- */
+function renderDataTime(epochSec){
+  var el = $('last-update-time');
+  if (!epochSec) return;
+  var d = new Date(epochSec * 1000);
+  function p2(n){ return String(n).padStart(2,'0'); }
+  var MON = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+  el.textContent = p2(d.getUTCDate()) + MON[d.getUTCMonth()] + ' ' +
+                   p2(d.getUTCHours()) + p2(d.getUTCMinutes()) + 'Z';
+  var ageMin = Math.max(0, Math.floor((Date.now() - d.getTime()) / 60000));
+  el.title = 'Data acquired (UTC): ' + d.toISOString().replace('T',' ').slice(0,16) + 'Z' +
+             ' / device time: ' + (d.getMonth()+1) + '/' + d.getDate() + ' ' +
+             p2(d.getHours()) + ':' + p2(d.getMinutes()) + ' / ' + ageMin + ' min ago';
+  // Data syncs about every 4 minutes; warn if it is 12+ minutes old
+  el.style.color = ageMin >= 12 ? '#ff5252' : '';
+}
+
 function fetchNotams(isAutoLoad){
   var rawInput = $('search-input').value.trim().toUpperCase();
   var icaos = rawInput.split(/[\s,]+/).filter(Boolean);
@@ -660,7 +728,7 @@ function fetchNotams(isAutoLoad){
   selectedIds.clear(); hiddenIds.clear();
   setStatus('');
 
-  var anyOk = false, chain = Promise.resolve();
+  var anyOk = false, oldestDataTime = null, chain = Promise.resolve();
   icaos.forEach(function(icao){
     chain = chain.then(function(){
       return fetch('/api/notams?location=' + encodeURIComponent(icao) + '&_t=' + Date.now())
@@ -671,10 +739,10 @@ function fetchNotams(isAutoLoad){
         .then(function(json){
           anyOk = true;
           if (json && json.lastModified){
-            var d = new Date(json.lastModified * 1000);
-            $('last-update-time').textContent =
-              (d.getMonth()+1) + '/' + d.getDate() + ' ' +
-              String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+            // With multiple codes, show the oldest data acquisition time
+            oldestDataTime = oldestDataTime === null ? json.lastModified
+                                                     : Math.min(oldestDataTime, json.lastModified);
+            renderDataTime(oldestDataTime);
           }
           extractNotams(json).forEach(function(p){
             if (!allFetchedNotams.some(function(x){ return x.id === p.id && x.text === p.text; })) allFetchedNotams.push(p);
@@ -688,7 +756,8 @@ function fetchNotams(isAutoLoad){
     $('loading').style.display = 'none';
     if (!anyOk){
       allFetchedNotams = sampleNotams();
-      $('last-update-time').textContent = 'sample';
+      var sampleEl = $('last-update-time');
+      sampleEl.textContent = 'sample'; sampleEl.title = ''; sampleEl.style.color = '';
       setStatus('Live NOTAM data could not be loaded here, so clearly labelled sample NOTAMs are shown to demonstrate the map. On majosystem.com this search returns current data.');
     } else if (!allFetchedNotams.length){
       setStatus('No NOTAMs were returned for ' + icaos.join(', ') + '. Check the ICAO code, or try the surrounding FIR.');
@@ -795,24 +864,49 @@ function renderUI(autoZoom){
     var isRoute = /RTE|ROUTE|AWY|AIRWAY|DCT /i.test(item.text);
     item.groups.forEach(function(locs){
       var layer = null;
-      if (isRoute && locs.length >= 2){
+      if (locs.corridorMeters && locs.length >= 2){
+        layer = corridorLayer(locs, locs.corridorMeters);
+      } else if (isRoute && locs.length >= 2){
         layer = L.polyline(locs, { color:'#ff9800', weight:4 });
       } else if (item.isArea && locs.length >= 3){
         layer = L.polygon(locs, { color:'#ff9800', fillColor:'#ff9800', fillOpacity:0.13 });
-      } else if (item.isCircle && locs.length === 1 && item.radiusMeters > 0){
-        layer = L.circle(locs[0], { radius:item.radiusMeters, color:'#ff9800', fillOpacity:0.13 });
+      } else if ((item.isCircle || locs.radiusMeters) && locs.length === 1 && (locs.radiusMeters || item.radiusMeters) > 0){
+        layer = L.circle(locs[0], { radius:(locs.radiusMeters || item.radiusMeters), color:'#ff9800', fillOpacity:0.13 });
       } else if (locs.length >= 3){
         layer = L.polygon(locs, { color:'#ff9800', fillColor:'#ff9800', fillOpacity:0.10 });
       }
       if (layer){
         locs.forEach(function(ll){ bounds.extend(ll); });
         hasPoints = true;
-        layer.on('click', function(){ openDetailsModal(item.id, item.text); });
+        if (layer.eachLayer) layer.eachLayer(function(sub){ sub.on('click', function(){ openDetailsModal(item.id, item.text); }); });
+        else layer.on('click', function(){ openDetailsModal(item.id, item.text); });
         layer.addTo(mapLayers);
       }
     });
   });
   if (autoZoom && hasPoints && map) map.fitBounds(bounds, { padding:[50,50], maxZoom:12 });
+}
+
+/* ---------- Corridor drawing (width metres either side of the centre line) ---------- */
+function corridorLayer(locs, widthMeters){
+  var style = { color:'#ff9800', weight:2, fillColor:'#ff9800', fillOpacity:0.13 };
+  var group = L.layerGroup();
+  var lat0 = locs[0][0] * Math.PI / 180;
+  var mPerDegLat = 111320, mPerDegLon = 111320 * Math.cos(lat0);
+  function toXY(ll){ return [ll[1] * mPerDegLon, ll[0] * mPerDegLat]; }
+  function toLL(xy){ return [xy[1] / mPerDegLat, xy[0] / mPerDegLon]; }
+  for (var i = 0; i + 1 < locs.length; i++){
+    var a = toXY(locs[i]), b = toXY(locs[i+1]);
+    var dx = b[0]-a[0], dy = b[1]-a[1], len = Math.hypot(dx, dy);
+    if (!len) continue;
+    // One capsule (rectangle + semicircular caps) per segment, so out-and-back routes do not self-intersect
+    var pts = [], ang = Math.atan2(dy, dx), k, t;
+    for (k = 0; k <= 8; k++){ t = ang - Math.PI/2 + Math.PI*k/8; pts.push(toLL([b[0]+widthMeters*Math.cos(t), b[1]+widthMeters*Math.sin(t)])); }
+    for (k = 0; k <= 8; k++){ t = ang + Math.PI/2 + Math.PI*k/8; pts.push(toLL([a[0]+widthMeters*Math.cos(t), a[1]+widthMeters*Math.sin(t)])); }
+    L.polygon(pts, style).addTo(group);
+  }
+  locs.forEach(function(ll){ L.circle(ll, Object.assign({ radius:widthMeters }, style)).addTo(group); });
+  return group;
 }
 
 function clearSelection(){ selectedIds.clear(); renderUI(false); }
